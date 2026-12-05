@@ -17,7 +17,8 @@ const handleGet = (env) =>
     ok: true,
     WHOP_API_KEY_set: !!(env.WHOP_API_KEY && env.WHOP_API_KEY.trim()),
     WHOP_COMPANY_ID_looks_right: /^biz_/.test((env.WHOP_COMPANY_ID || '').trim()),
-    SITE_URL_looks_right: /^https:\/\//.test((env.SITE_URL || '').trim())
+    SITE_URL_looks_right: /^https:\/\//.test((env.SITE_URL || '').trim()),
+    WHOP_PRODUCT_ID_set: !!(env.WHOP_PRODUCT_ID && env.WHOP_PRODUCT_ID.trim())
   });
 
 const handlePost = async (request, env) => {
@@ -31,6 +32,7 @@ const handlePost = async (request, env) => {
     const key = (env.WHOP_API_KEY || '').trim();
     const company = (env.WHOP_COMPANY_ID || '').trim();
     const site = (env.SITE_URL || '').trim();
+    const product = (env.WHOP_PRODUCT_ID || '').trim();
     if (!key || !company || !site) return json({ error: 'Server settings missing', detail: 'Add WHOP_API_KEY, WHOP_COMPANY_ID and SITE_URL in Cloudflare.' }, 500);
 
     const total = Math.round((p.price + ship) * 100) / 100;
@@ -39,8 +41,15 @@ const handlePost = async (request, env) => {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        plan: { company_id: company, currency: 'usd', initial_price: total, plan_type: 'one_time', title: p.name + ' (' + o.size + ')' },
+        account_id: company,
         mode: 'payment',
+        variant: Object.assign({
+          billing_type: 'one_time',
+          currency: 'usd',
+          initial_price: total,
+          title: p.name + ' (' + o.size + ')',
+          visibility: 'hidden'
+        }, product ? { product_id: product } : {}),
         redirect_url: site,
         metadata: {
           product: p.name, size: o.size, shipping_method: o.shipping,
