@@ -100,6 +100,7 @@ const handlePost = async (request, env) => {
         metadata: {
           flow: express ? 'express' : 'standard',
           product: p.name, size: o.size, shipping_method: shipId,
+          name: [o.firstName, o.lastName].filter(Boolean).map(String).join(' ').slice(0, 120),
           email: String(o.email || ''), phone: String(o.phone || ''),
           ship_to: [a.line1, a.line2, a.city, a.state, a.zip, a.country].filter(Boolean).join(', ')
         }
