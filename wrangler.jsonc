@@ -3,7 +3,13 @@
   "main": "src/worker.js",
   "compatibility_date": "2025-01-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
-  // Required by `npx wrangler preview`. Empty because the Preview uses the
-  // same top-level settings (assets and compatibility_date stay top-level).
-  "previews": {}
+  // Workers AI powers the free "Sam – Brand Owner" chat assistant (POST /api/chat).
+  // Free plan: 10,000 neurons/day, no API key or secret needed. Remove this line to turn AI off;
+  // the assistant then answers from the built-in FAQ in src/worker.js.
+  "ai": { "binding": "AI" },
+  // Required by `npx wrangler preview`. Previews don't inherit top-level bindings, so the AI
+  // binding is repeated here (assets and compatibility_date stay top-level).
+  "previews": {
+    "ai": { "binding": "AI" }
+  }
 }

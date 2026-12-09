@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Store</title>
+<title>Shop · Sixxo</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js"></script>
 <style>
 :root{--bg:#fff;--surface:#f6f6f4;--ink:#111;--muted:#6b6b66;--line:#e4e4df;--accent:#111;--accent-ink:#fff;--warn:#b42318;--ok:#157f3b;--r:14px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--surface:#1b1b1a;--ink:#f4f4f1;--muted:#a1a19b;--line:#2e2e2b;--accent:#f4f4f1;--accent-ink:#111;--warn:#ff8a7a;--ok:#5fd18a;color-scheme:dark}}
@@ -17,7 +20,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
 /* ribbon */
-.ribbon{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:var(--bg);text-align:center;font-size:13px;font-weight:600;padding:9px 12px;letter-spacing:.01em}
+.ribbon{background:var(--ink);color:var(--bg);text-align:center;font-size:13px;font-weight:600;padding:9px 12px;letter-spacing:.01em}
 .ribbon b{font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);border-radius:6px;padding:1px 7px;margin-left:6px}
 header.top{display:flex;justify-content:center;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .logo{font-weight:800;letter-spacing:.14em;font-size:15px;text-transform:uppercase;cursor:pointer}
@@ -25,7 +28,11 @@ h1{font-size:clamp(22px,4vw,32px);line-height:1.15;margin:18px 0 4px;letter-spac
 .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
 /* shop */
 .opts{display:grid;gap:12px;grid-template-columns:1fr}
-@media(min-width:640px){.opts{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:640px){.opts{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.opts{grid-template-columns:repeat(4,1fr)}}
+.opt{min-width:0}.opt>*{min-width:0}
+.opt.test .ph{background:repeating-linear-gradient(45deg,var(--surface) 0 10px,var(--line) 10px 20px)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:middle;color:var(--muted)}
 .opt{position:relative;border:2px solid var(--line);border-radius:var(--r);background:var(--bg);padding:10px;display:grid;gap:8px;text-align:left;transition:border-color .15s}
 .opt[aria-checked="true"]{border-color:var(--ink)}
 .opt .tick{position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);display:none;place-items:center;font-size:13px;z-index:2}
@@ -69,7 +76,11 @@ h1{font-size:clamp(22px,4vw,32px);line-height:1.15;margin:18px 0 4px;letter-spac
 .stars{font-size:12px;color:var(--muted)}
 /* checkout */
 .co{display:grid;gap:20px;padding:16px 0 40px}
-@media(min-width:860px){.co{grid-template-columns:1.2fr 1fr;gap:40px}.co .sum{position:sticky;top:70px;align-self:start;order:2}}
+.co .sum .mini{padding:8px 0;border-bottom:1px solid var(--line)}
+.co .sum .mini:last-of-type{border-bottom:0}
+.co .sum [data-gift]{margin-bottom:12px}
+.editcart{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px 0}
+@media(min-width:860px){.co{grid-template-columns:1.2fr 1fr;gap:40px}.co .sum{position:sticky;top:110px;align-self:start;order:2}}
 .co h2{font-size:17px;margin:22px 0 10px}
 .fld{display:grid;gap:4px;margin-bottom:10px}
 .fld label{font-size:13px;font-weight:600}
@@ -108,22 +119,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
 </head>
 <body>
 <div class="ribbon" role="status">Limited stock — offer ends in <b id="timer">30:00</b></div>
-<header class="top"><span class="logo" data-go="shop">Brand</span></header>
 
 <main class="wrap">
 <!-- VIEW 1: SHOP -->
 <section data-view="shop" class="shopbox">
   <h1>Choose your style</h1>
-  <p class="sub">Pick one, select your size, check out in seconds.</p>
+  <p class="sub">Pick one, select your size, check out in seconds. Every order unlocks a free secret gift 🎁</p>
   <div class="opts" role="radiogroup" aria-label="Product options" id="opts"></div>
   <div class="cta">
-    <div class="label"><span>Size</span><a data-go="product">Details</a></div>
+    <div class="label"><span id="size-label">Size</span><a data-go="product">Details</a></div>
     <div class="chips" role="radiogroup" aria-label="Size" data-sizes></div>
     <button class="btn primary" data-atc>Add to cart</button>
     <div class="or">or pay faster</div>
     <div class="xhost" data-xhost></div>
   </div>
-  <div class="trust"><span>🔒 Secure checkout</span><span>↩ Easy returns</span><span>🚚 Fast dispatch</span></div>
+  <div class="trust"><span>🔒 Secure checkout</span><span>↩ <a href="/shipping-returns" style="color:inherit">14-day returns</a></span><span>🚚 24–48h delivery to MY, SG &amp; UK</span></div>
 </section>
 
 <!-- VIEW 2: PRODUCT -->
@@ -137,7 +147,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
       <div class="stars">★★★★★ 4.9 · 1,200+ reviews</div>
       <h1 id="p-title">Product</h1>
       <div class="price" id="p-price"></div>
-      <p class="desc">Short product description goes here. Two lines max keeps the page inside one mobile screen.</p>
+      <p class="desc" id="p-desc">Short product description goes here. Two lines max keeps the page inside one mobile screen.</p>
       <div class="label"><span>Size</span></div>
       <div class="chips" role="radiogroup" aria-label="Size" data-sizes></div>
       <button class="btn primary" data-atc>Add to cart</button>
@@ -150,8 +160,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
 <section data-view="checkout" hidden>
   <div class="co">
     <div class="sum">
-      <div class="mini"><div class="ph">Item</div><div><b id="s-title"></b><div class="price" id="s-meta"></div></div></div>
-      <div style="margin-top:12px">
+      <div data-gift></div>
+      <div id="s-lines"></div>
+      <button type="button" class="editcart" data-sx="cart">Edit cart</button>
+      <div style="margin-top:8px">
         <div class="line"><span>Subtotal</span><span id="s-sub"></span></div>
         <div class="line"><span>Shipping</span><span id="s-ship"></span></div>
         <div class="line tot"><span>Total</span><span id="s-tot"></span></div>
@@ -175,7 +187,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
         <div class="fld"><label for="state">State / region *</label><input id="state" name="address-level1" type="text" autocomplete="address-level1" required></div>
         <div class="fld"><label for="zip">ZIP / postcode *</label><input id="zip" name="postal-code" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" required></div>
       </div>
-      <div class="fld"><label for="country">Country *</label><select id="country" name="country" autocomplete="country"><option value="US">United States</option><option value="CA">Canada</option><option value="GB">United Kingdom</option><option value="AU">Australia</option><option value="MY">Malaysia</option><option value="SG">Singapore</option></select></div>
+      <div class="fld"><label for="country">Country *</label><select id="country" name="country" autocomplete="country"><option value="GB">United Kingdom</option><option value="MY">Malaysia</option><option value="SG">Singapore</option><option value="US">United States</option><option value="IE">Ireland</option><option value="FR">France</option><option value="DE">Germany</option><option value="NL">Netherlands</option><option value="BE">Belgium</option><option value="ES">Spain</option><option value="IT">Italy</option><option value="PT">Portugal</option><option value="AT">Austria</option><option value="DK">Denmark</option><option value="SE">Sweden</option><option value="FI">Finland</option><option value="PL">Poland</option><option value="CA">Canada</option><option value="AU">Australia</option></select></div>
       <h2>Shipping method</h2>
       <div id="ships"></div>
       </form>
@@ -194,36 +206,38 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
 <!-- VIEW 5: RESULT -->
 <section data-view="thanks" hidden><div class="res" id="res"></div></section>
 </main>
-<footer>© Brand · Secure checkout</footer>
 <div class="popup-root" id="popups"></div>
 
 <script>
 /* ==== CONFIG — edit here ==== */
 const CONFIG={
-  currency:'$',
+  currency:SIXXO.currency, /* set in /assets/site.js (GBP) */
   timerMinutes:30,
   ribbonText:'Limited stock — offer ends in',
   /* Whop: paste your Plan ID (and embed URL if you use one). Never put secret API keys in this file;
      keep them on a server and have startWhopCheckout call that server. */
   whop:{planId:'plan_XXXXXXXX',embedScript:'',serverEndpoint:'/api/checkout'},
   expressShipping:'std', /* shipping used for the Apple/Google Pay buttons on page 1 (must match worker.js) */
-  sizes:['XS','S','M','L','XL'],
-  products:[
-    {id:'p1',name:'Option One',price:49,was:79,slides:4},
-    {id:'p2',name:'Option Two',price:49,was:79,slides:4},
-    {id:'p3',name:'Option Three',price:49,was:79,slides:4}
-  ],
+  products:SIXXO.products, /* catalogue lives in /assets/site.js so the cart, /cart and this page share it */
+  /* eta text gets the delivery time for the chosen country appended (see etaFor) */
   shipping:[
-    {id:'std',name:'Standard',eta:'5–8 business days',price:4.99},
-    {id:'exp',name:'Express',eta:'2–3 business days',price:9.99},
-    {id:'pri',name:'Priority + tracking',eta:'1–2 business days, insured',price:14.99,badge:'Most popular',default:true}
+    {id:'std',name:'Standard',eta:'Tracked delivery',price:4.99},
+    {id:'exp',name:'Express',eta:'Same-day dispatch',price:9.99},
+    {id:'pri',name:'Priority + tracking',eta:'Same-day dispatch, insured',price:14.99,badge:'Most popular',default:true}
   ]
 };
+/* Delivery promise by market: MY, SG, UK 24–48 hours; EU and US 3–5 days */
+const FAST=['GB','MY','SG'],EU=['IE','FR','DE','NL','BE','ES','IT','PT','AT','DK','SE','FI','PL'];
+function etaFor(cc){return FAST.includes(cc)?'24–48 hours':(cc==='US'||EU.includes(cc))?'3–5 days':'5–10 days'}
+/* An order made only of free test items ships free (the worker applies the same rule) */
+const freeOrder=()=>SIXXO.cart.count()>0&&SIXXO.cart.subtotal()===0;
+const shipPrice=sh=>freeOrder()?0:sh.price;
 /* ==== STATE ==== */
 const S={pid:0,size:'M',ship:CONFIG.shipping.find(s=>s.default).id};
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const money=n=>CONFIG.currency+n.toFixed(2);
 const cur=()=>CONFIG.products[S.pid];
+const sizeOf=p=>p.sizes.includes(S.size)?S.size:(p.sizes.includes('M')?'M':p.sizes[0]);
 /* ==== POPUP HOOK (future): Popups.show('id') ==== */
 const Popups={registry:{},register(id,fn){this.registry[id]=fn},show(id,ctx){const f=this.registry[id];f&&f($('#popups'),ctx)},emit(ev,ctx){/* e.g. exit-intent, timer-low */}};
 /* ==== TIMER (resets every N min on the clock) ==== */
@@ -236,16 +250,23 @@ setInterval(tick,1000);tick();
 function renderOpts(){
   $('#opts').innerHTML=CONFIG.products.map((p,i)=>`<div class="opt" role="radio" tabindex="0" aria-checked="${i===S.pid}" data-i="${i}">
     <span class="tick">✓</span><div class="ph" data-go="product" data-i="${i}">Image</div>
-    <div><button class="title" data-go="product" data-i="${i}">${p.name}</button><div class="price">${money(p.price)}<s>${money(p.was)}</s></div></div></div>`).join('')}
-function renderSizes(){$$('[data-sizes]').forEach(w=>w.innerHTML=CONFIG.sizes.map(z=>`<button class="chip" role="radio" aria-checked="${S.size===z}" data-size="${z}">${z}</button>`).join(''))}
-function renderProduct(){const p=cur();$('#p-title').textContent=p.name;$('#p-price').innerHTML=money(p.price)+'<s>'+money(p.was)+'</s>';
+    <div><button class="title" data-go="product" data-i="${i}">${p.name}</button>${p.kind==='test'?'<span class="tag">Test</span>':''}<div class="price">${p.price?money(p.price):'Free'}${p.was?`<s>${money(p.was)}</s>`:''}</div></div></div>`).join('');
+  $$('.opt').forEach((o,i)=>o.classList.toggle('test',CONFIG.products[i].kind==='test'))}
+function renderSizes(){const p=cur(),z0=sizeOf(p);S.size=z0;const sl=$('#size-label');if(sl)sl.textContent=p.sizes.length>1?'Size':'Size: one size';
+  $$('[data-sizes]').forEach(w=>w.innerHTML=p.sizes.map(z=>`<button class="chip" role="radio" aria-checked="${z0===z}" data-size="${z}">${z}</button>`).join(''))}
+function renderProduct(){const p=cur();$('#p-title').textContent=p.name;$('#p-price').innerHTML=(p.price?money(p.price):'Free')+(p.was?'<s>'+money(p.was)+'</s>':'');
+  $('#p-desc').textContent=p.blurb||'Short product description goes here. Two lines max keeps the page inside one mobile screen.';renderSizes();
   $('#car').innerHTML=Array.from({length:p.slides},(_,i)=>`<div class="ph">Photo ${i+1}</div>`).join('');
   $('#dots').innerHTML=Array.from({length:p.slides},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}
-function renderShips(){$('#ships').innerHTML=CONFIG.shipping.map(s=>`<label class="ship">${s.badge?`<span class="badge">${s.badge}</span>`:''}
-  <input type="radio" name="ship" value="${s.id}" ${s.id===S.ship?'checked':''}><span class="t"><b>${s.name}</b><small>${s.eta}</small></span><b>${money(s.price)}</b></label>`).join('')}
-function renderSummary(){const p=cur(),sh=CONFIG.shipping.find(s=>s.id===S.ship);
-  $('#s-title').textContent=p.name;$('#s-meta').textContent='Size '+(S.size||'—')+' · Qty 1';
-  $('#s-sub').textContent=money(p.price);$('#s-ship').textContent=money(sh.price);$('#s-tot').textContent=money(p.price+sh.price)}
+function renderShips(){const eta=etaFor($('#country').value);$('#ships').innerHTML=CONFIG.shipping.map(s=>`<label class="ship">${s.badge?`<span class="badge">${s.badge}</span>`:''}
+  <input type="radio" name="ship" value="${s.id}" ${s.id===S.ship?'checked':''}><span class="t"><b>${s.name}</b><small>${s.eta} · arrives in ${eta}</small></span><b>${shipPrice(s)?money(shipPrice(s)):'Free'}</b></label>`).join('')}
+function renderSummary(){const sh=CONFIG.shipping.find(s=>s.id===S.ship),lines=SIXXO.cart.lines(),sub=SIXXO.cart.subtotal(),sp=lines.length?shipPrice(sh):0;
+  $('#s-lines').innerHTML=lines.length?lines.map(l=>`<div class="mini"><div class="ph">${l.product.kind==='test'?'Test':'Item'}</div><div style="flex:1"><b>${SIXXO.esc(l.product.name)}</b><div class="price">${l.product.sizes.length>1?'Size '+l.size:l.size} · Qty ${l.qty}</div></div><b>${money(l.total)}</b></div>`).join('')
+    +'<div class="mini"><div class="ph" style="font-size:20px">🎁</div><div style="flex:1"><b>Secret gift</b><div class="price">Free surprise, packed with your order</div></div><b>Free</b></div>'
+    :'<p class="sub" style="margin:8px 0">Your cart is empty. <a href="#shop" style="color:inherit">Choose a style</a> to continue.</p>';
+  $('#s-sub').textContent=money(sub);$('#s-ship').textContent=sp?money(sp):'Free';$('#s-tot').textContent=money(sub+sp);
+  $('#pay').disabled=!lines.length}
+document.addEventListener('sixxo:cart',()=>{if(!$('[data-view="checkout"]').hidden){renderShips();renderSummary();stale()}});
 /* ==== ROUTER (#shop | #product | #checkout) ==== */
 function route(){const v=(location.hash.slice(1)||'shop');const view=['shop','product','checkout','thanks'].includes(v)?v:'shop';
   $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==view);
@@ -258,14 +279,15 @@ window.addEventListener('hashchange',route);
 function needSize(){if(!S.size){S.size='M'}return true} /* default size keeps friction low; change to block if preferred */
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');
-  if(g){if(g.dataset.i!==undefined){S.pid=+g.dataset.i;renderOpts()}go(g.dataset.go);return}
-  const o=e.target.closest('.opt');if(o){S.pid=+o.dataset.i;renderOpts();return}
+  if(g){if(g.dataset.i!==undefined){S.pid=+g.dataset.i;renderOpts();renderSizes()}go(g.dataset.go);return}
+  const o=e.target.closest('.opt');if(o){S.pid=+o.dataset.i;renderOpts();renderSizes();return}
   const z=e.target.closest('[data-size]');if(z){S.size=z.dataset.size;renderSizes();return}
-  if(e.target.closest('[data-atc]')){needSize();Popups.emit('add_to_cart',{...S});go('checkout');return}
+  /* Add to cart: item goes in the cart, the cart pops up (gift bar unlocks), buyer picks Checkout or View cart */
+  if(e.target.closest('[data-atc]')){needSize();SIXXO.cart.add(cur().id,sizeOf(cur()));Popups.emit('add_to_cart',{...S});SIXXO.openCart();return}
   const x=e.target.closest('[data-express]');if(x){needSize();S.express=x.dataset.express;go('checkout');return}
 });
-document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('.opt');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.pid=+o.dataset.i;renderOpts()}});
-document.addEventListener('change',e=>{if(e.target.name==='ship'){S.ship=e.target.value;renderSummary()}});
+document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('.opt');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.pid=+o.dataset.i;renderOpts();renderSizes()}});
+document.addEventListener('change',e=>{if(e.target.name==='ship'){S.ship=e.target.value;renderSummary()}if(e.target.id==='country')renderShips()});
 $('#car').addEventListener('scroll',e=>{const c=e.target,i=Math.round(c.scrollLeft/c.clientWidth);$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))});
 /* ==== WHOP ==== */
 async function createWhopCheckout(order){
@@ -282,19 +304,22 @@ async function createWhopCheckout(order){
 const XC={};let xTimer,xHandle;
 function refreshExpress(){
   const host=$$('[data-xhost]').find(h=>!h.closest('[data-view]').hidden);if(!host)return;
-  const key=cur().id+'|'+(S.size||'M');
+  const key=cur().id+'|'+sizeOf(cur());
   if(host.dataset.key===key&&host.firstChild)return;
+  /* Apple/Google Pay can't run a £0.00 payment: free test items go through Add to cart */
+  if(!cur().price){try{xHandle&&xHandle.destroy()}catch(e){}xHandle=null;clearTimeout(xTimer);host.dataset.key=key;
+    host.innerHTML='<p class="xnote">Free test item: tap Add to cart, then Checkout, to run it through Whop.</p>';return}
   host.dataset.key=key;host.innerHTML='<div class="btn skel">Loading express checkout…</div>';
   try{xHandle&&xHandle.destroy()}catch(e){}xHandle=null;
   clearTimeout(xTimer);
   xTimer=setTimeout(async()=>{
     try{
       let id=XC[key];
-      if(!id){const j=await createWhopCheckout({express:true,product:cur().id,size:S.size||'M'});id=XC[key]=j.id}
+      if(!id){const j=await createWhopCheckout({express:true,product:cur().id,size:sizeOf(cur())});id=XC[key]=j.id}
       if(host.dataset.key!==key)return;
       host.innerHTML='<div class="xmount"></div>';
       const mountEl=host.firstChild;
-      xHandle=window.WhopElements().checkout.create({checkoutConfiguration:id,returnUrl:location.origin+'/',
+      xHandle=window.WhopElements().checkout.create({checkoutConfiguration:id,returnUrl:location.origin+'/shop',
         onComplete:c=>{if(c&&c.result==='payment')showResult('succeeded',c.paymentId)}});
       xHandle.create('expressCheckout').mount(mountEl);
       const sh=CONFIG.shipping.find(x=>x.id===CONFIG.expressShipping);
@@ -309,7 +334,7 @@ document.addEventListener('click',()=>setTimeout(refreshExpress,0));
    Whop Elements accepts buyerEmail + defaultValues (phone, shippingAddress, billingDetails), so the
    buyer doesn't retype what they entered above. The billing address defaults to the shipping address;
    the buyer can still edit it inside Whop. */
-const DIAL={US:'1',CA:'1',GB:'44',AU:'61',MY:'60',SG:'65'};
+const DIAL={US:'1',CA:'1',GB:'44',AU:'61',MY:'60',SG:'65',IE:'353',FR:'33',DE:'49',NL:'31',BE:'32',ES:'34',IT:'39',PT:'351',AT:'43',DK:'45',SE:'46',FI:'358',PL:'48'};
 function toE164(raw,cc){
   const t=String(raw||'').trim();if(!t)return '';
   let d=t.replace(/[^\d]/g,'');
@@ -338,8 +363,8 @@ function mountPay(){
   const box=$('#whop-checkout');box.innerHTML='';$('#pv-wallet').href=S.cfg.url;
   $('#paybox').hidden=false;$('#pay').hidden=true;
   try{
-    payHandle=window.WhopElements().checkout.create(Object.assign({checkoutConfiguration:S.cfg.id,returnUrl:location.origin+'/',
-      onComplete:c=>{if(c&&c.result==='payment')showResult('succeeded',c.paymentId)}},whopPrefill(S.order)));
+    payHandle=window.WhopElements().checkout.create(Object.assign({checkoutConfiguration:S.cfg.id,returnUrl:location.origin+'/shop?cart=1',
+      onComplete:c=>{if(c&&c.result==='payment'){SIXXO.cart.clear();showResult('succeeded',c.paymentId)}}},whopPrefill(S.order)));
     payHandle.create('checkout').mount('#whop-checkout');
   }catch(e){box.innerHTML='<a class="btn primary" href="'+S.cfg.url+'">Continue to secure payment</a>'}
   setTimeout(()=>$('#paybox').scrollIntoView({behavior:'smooth',block:'start'}),100);
@@ -351,7 +376,7 @@ $('#details').addEventListener('change',stale);
 /* Result page */
 function renderResult(status){
   const ok=status==='succeeded',pend=!ok&&status!=='failed'&&status!=='canceled';
-  $('#res').innerHTML=ok?'<div class="big">✓</div><h1>Thank you!</h1><p class="sub">Your order is confirmed. A receipt is on its way to your email.</p>'
+  $('#res').innerHTML=ok?'<div class="big">✓</div><h1>Thank you!</h1><p class="sub">Your order is confirmed. A receipt is on its way to your email, and your secret gift is packed with it 🎁</p><a class="btn alt" href="/home">Back to home</a>'
    :pend?'<h1>Confirming your payment</h1><p class="sub">Your payment is still processing. We’ll email you once it’s confirmed.</p>'
    :'<h1>Payment didn’t go through</h1><p class="sub">You weren’t charged. You can try again.</p><button class="btn primary" data-go="checkout">Back to checkout</button>';
 }
@@ -363,9 +388,10 @@ $('#details').addEventListener('submit',async e=>{
   const req=['email','fn','ln','addr','city','state','zip'].filter(id=>!$('#'+id).value.trim());
   if(req.length){show('Please complete the required fields.');$('#'+req[0]).focus();return}
   if(!/^\S+@\S+\.\S+$/.test($('#email').value)){show('Enter a valid email address.');return}
-  const p=cur(),sh=CONFIG.shipping.find(s=>s.id===S.ship);
+  const items=SIXXO.cart.items();if(!items.length){show('Your cart is empty.');return}
+  const sh=CONFIG.shipping.find(s=>s.id===S.ship);
   const c=$('#country'),v=id=>$('#'+id).value.trim();
-  const order={product:p.id,size:S.size||'M',shipping:sh.id,
+  const order={items:items.map(l=>({product:l.id,size:l.size,qty:l.qty})),shipping:sh.id,
     email:v('email'),phone:v('phone'),firstName:v('fn'),lastName:v('ln'),
     address:{line1:v('addr'),line2:v('addr2'),city:v('city'),state:v('state'),zip:v('zip'),
       country:c.selectedOptions[0]?c.selectedOptions[0].text:c.value,country_code:/^[A-Z]{2}$/.test(c.value)?c.value:''}};
@@ -420,7 +446,7 @@ $('#details').addEventListener('submit',async e=>{
 const DKEY='checkout-details-v1',DFIELDS=['email','phone','fn','ln','addr','addr2','city','state','zip','country'];
 function saveDetails(){try{const d={};DFIELDS.forEach(id=>d[id]=$('#'+id).value);localStorage.setItem(DKEY,JSON.stringify(d))}catch(e){}}
 function loadDetails(){try{const d=JSON.parse(localStorage.getItem(DKEY)||'null');if(!d)return;
-  DFIELDS.forEach(id=>{const el=$('#'+id);if(d[id]==null||el.value)return;
+  DFIELDS.forEach(id=>{const el=$('#'+id);if(d[id]==null||(el.tagName!=='SELECT'&&el.value))return;
     if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===d[id]))return;el.value=d[id]})}catch(e){}}
 let saveT;
 $('#details').addEventListener('input',()=>{clearTimeout(saveT);saveT=setTimeout(saveDetails,300)});
@@ -428,7 +454,7 @@ $('#details').addEventListener('change',saveDetails);
 loadDetails();
 /* ==== INIT ==== */
 renderOpts();renderSizes();
-(function(){const q=new URLSearchParams(location.search);if(q.get('status')){renderResult(q.get('status'));history.replaceState(null,'',location.pathname+'#thanks')}})();
+(function(){const q=new URLSearchParams(location.search);if(q.get('status')){if(q.get('status')==='succeeded'&&q.get('cart'))SIXXO.cart.clear();renderResult(q.get('status'));history.replaceState(null,'',location.pathname+'#thanks')}})();
 route();
 </script>
 </body>

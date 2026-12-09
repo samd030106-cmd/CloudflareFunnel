@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sixxo</title>
+<meta name="description" content="Sixxo: streetwear from Malaysia and Singapore, shipped to the UK, US and EU.">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js"></script>
+</head>
+<body data-no-footer>
+<style>
+.hm{min-height:calc(100dvh - 61px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px 40px;gap:8px}
+.hm .sx-mark{height:clamp(200px,42vh,380px);color:var(--ink);animation:hmIn .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hmIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.hm .word{font-weight:800;letter-spacing:.32em;text-transform:uppercase;font-size:clamp(20px,4vw,28px);margin:14px 0 0;padding-left:.32em}
+.hm .tag{color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 22px}
+.hm nav{display:grid;gap:10px;width:100%;max-width:400px}
+.hm nav a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px;transition:background .15s,color .15s}
+.hm nav a:hover{background:var(--ink);color:var(--bg)}
+.hm nav a.primary{background:var(--ink);color:var(--bg)}
+.hm nav a.primary:hover{opacity:.9}
+.hm .gift{margin-top:18px;font-size:13px;color:var(--muted)}
+</style>
+<main class="hm">
+  <span class="sx-mark" role="img" aria-label="Sixxo logo"></span>
+  <h1 class="word">Sixxo</h1>
+  <p class="tag">Malaysia · Singapore · Worldwide</p>
+  <nav aria-label="Home">
+    <a href="/contact">Contact us</a>
+    <a href="/shipping-returns">Shipping &amp; Returns</a>
+    <a class="primary" href="/shop">Shop</a>
+  </nav>
+  <p class="gift">🎁 Every order unlocks a free secret gift</p>
+</main>
+</body>
+</html>

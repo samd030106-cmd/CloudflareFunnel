@@ -1,13 +1,18 @@
 // Cloudflare Worker: serves the site and creates Whop checkouts.
 // Prices live HERE (server-side) so customers can't tamper with the total.
+// Keep names/prices in sync with the display catalogue in public/assets/site.js.
+const TEE_SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 const PRODUCTS = {
-  p1: { name: 'Option One', price: 49 },
-  p2: { name: 'Option Two', price: 49 },
-  p3: { name: 'Option Three', price: 49 }
+  p1: { name: 'Option One', price: 49, sizes: TEE_SIZES },
+  p2: { name: 'Option Two', price: 49, sizes: TEE_SIZES },
+  p3: { name: 'Option Three', price: 49, sizes: TEE_SIZES },
+  // £0.00 test item: lets you run a real order through Whop without paying. Remove when you go live.
+  p4: { name: 'Sixxo Sticker Pack (Test item)', price: 0, sizes: ['One size'] }
 };
+const CURRENCY = 'gbp'; // Whop currency code; the site shows £ (SIXXO.currency in site.js)
 const SHIPPING = { std: 4.99, exp: 9.99, pri: 14.99 };
-const EXPRESS_SHIPPING = 'std'; // shipping used for Apple/Google Pay on page 1 (keep in sync with index.html)
-const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+const EXPRESS_SHIPPING = 'std'; // shipping used for Apple/Google Pay on the shop page (keep in sync with shop.html)
+const MAX_QTY = 10, MAX_LINES = 10;
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
@@ -65,15 +70,32 @@ const handleAddress = async (url, env) => {
   }
 };
 
+// Cart orders send items: [{ product, size, qty }]. Express (wallet) orders send one product + size.
+const readItems = (o) => {
+  const raw = Array.isArray(o.items) ? o.items : [{ product: o.product, size: o.size, qty: 1 }];
+  if (!raw.length || raw.length > MAX_LINES) return null;
+  const out = [];
+  for (const it of raw) {
+    const p = PRODUCTS[it && it.product];
+    const qty = Number(it && it.qty);
+    if (!p || !p.sizes.includes(it.size) || !Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return null;
+    out.push({ id: it.product, p, size: it.size, qty });
+  }
+  return out;
+};
+
 const handlePost = async (request, env) => {
   try {
     const o = await request.json().catch(() => ({}));
     const express = !!o.express;
     const shipId = express ? EXPRESS_SHIPPING : o.shipping;
-    const p = PRODUCTS[o.product];
-    const ship = SHIPPING[shipId];
-    if (!p || ship === undefined || !SIZES.includes(o.size)) return json({ error: 'Invalid order' }, 400);
+    const items = readItems(o);
+    if (!items || SHIPPING[shipId] === undefined) return json({ error: 'Invalid order' }, 400);
     if (!express && !/^\S+@\S+\.\S+$/.test(String(o.email || ''))) return json({ error: 'Invalid email' }, 400);
+    const subtotal = items.reduce((n, l) => n + l.p.price * l.qty, 0);
+    if (express && subtotal === 0) return json({ error: 'Free items go through the cart checkout' }, 400);
+    // An order made only of free test items ships free, so the whole test order is £0.00.
+    const ship = subtotal === 0 ? 0 : SHIPPING[shipId];
 
     const key = (env.WHOP_API_KEY || '').trim();
     const company = (env.WHOP_COMPANY_ID || '').trim();
@@ -81,7 +103,8 @@ const handlePost = async (request, env) => {
     const product = (env.WHOP_PRODUCT_ID || '').trim();
     if (!key || !company || !site) return json({ error: 'Server settings missing', detail: 'Add WHOP_API_KEY, WHOP_COMPANY_ID and SITE_URL in Cloudflare.' }, 500);
 
-    const total = Math.round((p.price + ship) * 100) / 100;
+    const total = Math.round((subtotal + ship) * 100) / 100;
+    const summary = items.map((l) => l.p.name + ' (' + l.size + ')' + (l.qty > 1 ? ' x' + l.qty : '')).join(', ');
     const a = o.address || {};
     const r = await fetch((env.WHOP_API_BASE || 'https://api.whop.com/api/v1') + '/checkout_configurations', {
       method: 'POST',
@@ -91,15 +114,18 @@ const handlePost = async (request, env) => {
         mode: 'payment',
         variant: Object.assign({
           billing_type: 'one_time',
-          currency: 'usd',
+          currency: CURRENCY,
           initial_price: total,
-          title: p.name + ' (' + o.size + ')',
+          title: (summary.length > 80 ? summary.slice(0, 77) + '...' : summary),
           visibility: 'hidden'
         }, product ? { product_id: product } : {}),
-        redirect_url: site + '/',
+        redirect_url: site + '/shop',
         metadata: {
           flow: express ? 'express' : 'standard',
-          product: p.name, size: o.size, shipping_method: shipId,
+          items: summary.slice(0, 480),
+          item_count: String(items.reduce((n, l) => n + l.qty, 0)),
+          secret_gift: 'yes', // every order includes the free secret gift
+          shipping_method: subtotal === 0 ? 'free (test order)' : shipId,
           name: [o.firstName, o.lastName].filter(Boolean).map(String).join(' ').slice(0, 120),
           email: String(o.email || ''), phone: String(o.phone || ''),
           ship_to: [a.line1, a.line2, a.city, a.state, a.zip, a.country].filter(Boolean).join(', ')
@@ -117,9 +143,82 @@ const handlePost = async (request, env) => {
   }
 };
 
+// ==== "Sam – Brand Owner" chat assistant (POST /api/chat) ====
+// Free option: Cloudflare Workers AI (10,000 free "neurons" a day on the Workers Free plan, no API key needed).
+// It is switched on by the "ai" binding in wrangler.jsonc. Without the binding, or if the daily free
+// allowance runs out, the assistant answers common questions from the FAQ below and points to WhatsApp.
+const CHAT_MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8-fast';
+const WHATSAPP = '+44 7414 164435';
+const SHOP_FACTS = `Sixxo is a streetwear brand from Malaysia and Singapore that also sells to the UK, US and EU.
+Products: three t-shirts (Option One, Option Two, Option Three), £49 each (usually £79), sizes XS–XL, plus a free test item.
+Delivery: 24–48 hours to Malaysia, Singapore and the UK; 3–5 days to the EU and US. Orders are dispatched the same or next working day. Tracking is emailed when the order ships.
+Shipping options at checkout: Standard £4.99, Express £9.99, Priority + tracking £14.99.
+Secret gift: every order gets a free surprise gift packed in the parcel, unlocked as soon as anything is added to the cart. No code needed. It's a secret, so don't reveal what it is.
+Returns: 14 days from delivery for unworn items with tags. Wrong or faulty items are replaced or refunded free. Refunds go back to the original payment method within 5–10 working days of the return arriving.
+Sizing: regular fit; size up for an oversized look. If between sizes, message on WhatsApp for advice.
+Payment: secure checkout by Whop with card, Apple Pay and Google Pay. Prices in GBP.
+Contact: WhatsApp ${WHATSAPP} (https://wa.me/447414164435). Pages: /shop, /cart, /contact, /shipping-returns, /policies/refund-policy.`;
+const SAM_PROMPT = `You are "Sam – Brand Owner", the automated shop assistant on the Sixxo website, speaking on behalf of Sam, who owns Sixxo.
+Be warm, upbeat and brief: at most 3 short sentences, plain text, no markdown. Use British spelling.
+Only use the facts below. If you don't know something (order status, stock, discounts, anything personal), say so and suggest messaging Sam on WhatsApp at ${WHATSAPP}.
+If asked whether you are a human or a bot, say honestly that you are an automated assistant and Sam reads WhatsApp messages personally.
+Never invent prices, dates, discount codes or policies. Never ask for card details or passwords.
+
+FACTS:
+${SHOP_FACTS}`;
+
+const FAQ = [
+  [/(deliver|shipping|ship|arriv|how long|when will)/i, 'Delivery takes 24–48 hours to Malaysia, Singapore and the UK, and 3–5 days to the EU and US. You’ll get a tracking link by email as soon as it ships.'],
+  [/(return|refund|exchange|money back)/i, 'You can return unworn items with tags within 14 days of delivery. Wrong or faulty items are replaced or refunded free. Full details are on the Shipping & Returns page (/shipping-returns).'],
+  [/(size|sizing|fit|small|large|xl|xs)/i, 'Our tees are a regular fit in XS–XL. Size up for an oversized look. Between sizes? Message Sam on WhatsApp for a quick recommendation.'],
+  [/(gift|secret|free|surprise)/i, 'Every order unlocks a free secret gift, packed right in your parcel. Just add anything to your cart. No code needed, and it stays a surprise 🎁'],
+  [/(pay|card|apple|google|whop|checkout)/i, 'Checkout is secured by Whop and takes card, Apple Pay and Google Pay. Prices are in GBP.'],
+  [/(track|order status|where is my order|my order)/i, 'For order updates, message Sam on WhatsApp with your order email and we’ll check it for you.'],
+  [/(human|real person|bot|ai|robot)/i, 'I’m Sixxo’s automated assistant. For Sam personally, tap “Continue on WhatsApp” below.'],
+  [/(hi|hello|hey|yo|hiya)\b/i, 'Hey! 👋 Ask me about sizing, delivery, returns or the secret gift. Or tap “Continue on WhatsApp” to message Sam directly.']
+];
+const faqReply = (text) => {
+  const hit = FAQ.find(([re]) => re.test(text));
+  return hit ? hit[1] : 'Good question! I don’t have the answer to that one here. Tap “Continue on WhatsApp” below and Sam will get back to you.';
+};
+
+const handleChat = async (request, env) => {
+  const o = await request.json().catch(() => ({}));
+  const msgs = (Array.isArray(o.messages) ? o.messages : [])
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+    .slice(-10)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, 500) }));
+  const last = [...msgs].reverse().find((m) => m.role === 'user');
+  if (!last) return json({ error: 'No message' }, 400);
+  if (env.AI && typeof env.AI.run === 'function') {
+    try {
+      const r = await env.AI.run(CHAT_MODEL, {
+        messages: [{ role: 'system', content: SAM_PROMPT }, ...msgs],
+        max_tokens: 200,
+        temperature: 0.4
+      });
+      const reply = String((r && r.response) || '').trim();
+      if (reply) return json({ reply: reply.slice(0, 800), source: 'ai' });
+    } catch (e) {
+      // Free allowance used up or AI unavailable: fall through to the FAQ answers.
+    }
+  }
+  return json({ reply: faqReply(last.content), source: 'faq' });
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // "/" has no page of its own: send visitors to the homepage, and payment returns to the shop.
+    if (url.pathname === '/') {
+      const to = url.searchParams.has('status') ? '/shop' + url.search : '/home';
+      return Response.redirect(url.origin + to, 302);
+    }
+    if (url.pathname === '/api/chat') {
+      if (request.method === 'POST') return handleChat(request, env);
+      if (request.method === 'GET') return json({ ok: true, ai_connected: !!(env.AI && typeof env.AI.run === 'function'), model: CHAT_MODEL });
+      return json({ error: 'Method not allowed' }, 405);
+    }
     if (url.pathname === '/api/checkout') {
       if (request.method === 'GET') return handleGet(env);
       if (request.method === 'POST') return handlePost(request, env);
