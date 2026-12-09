@@ -2,5 +2,8 @@
   "name": "cloudflarefunnel",
   "main": "src/worker.js",
   "compatibility_date": "2025-01-01",
-  "assets": { "directory": "./public", "binding": "ASSETS" }
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Required by `npx wrangler preview`. Empty because the Preview uses the
+  // same top-level settings (assets and compatibility_date stay top-level).
+  "previews": {}
 }
