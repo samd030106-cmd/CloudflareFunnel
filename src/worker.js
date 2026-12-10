@@ -96,7 +96,7 @@ const handlePost = async (request, env) => {
     const subtotal = items.reduce((n, l) => n + l.p.price * l.qty, 0);
     if (express && subtotal === 0) return json({ error: 'Free items go through the cart checkout' }, 400);
     const ship = SHIPPING[shipId];
-    const insured = !express && o.insurance === true;
+    const insured = o.insurance === true;
 
     const key = (env.WHOP_API_KEY || '').trim();
     const company = (env.WHOP_COMPANY_ID || '').trim();

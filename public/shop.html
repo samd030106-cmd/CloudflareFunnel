@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shop · Sixxo</title>
 <link rel="icon" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/azeret-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
 <style>
@@ -13,7 +14,7 @@
 :root[data-theme="dark"]{--bg:#111;--surface:#1b1b1a;--ink:#f4f4f1;--muted:#a1a19b;--line:#2e2e2b;--accent:#f4f4f1;--accent-ink:#111;--warn:#ff8a7a;--ok:#5fd18a;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Azeret Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -23,8 +24,8 @@ button{cursor:pointer}
 .ribbon{background:var(--ink);color:var(--bg);text-align:center;font-size:13px;font-weight:600;padding:9px 12px;letter-spacing:.01em}
 .ribbon b{font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);border-radius:6px;padding:1px 7px;margin-left:6px}
 header.top{display:flex;justify-content:center;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.logo{font-weight:800;letter-spacing:.14em;font-size:15px;text-transform:uppercase;cursor:pointer}
-h1{font-size:clamp(20px,3.4vw,26px);line-height:1.2;margin:22px 0 6px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.logo{font-weight:800;letter-spacing:.08em;font-size:15px;text-transform:uppercase;cursor:pointer}
+h1{font-size:clamp(20px,3.4vw,26px);line-height:1.2;margin:22px 0 6px;letter-spacing:.07em;text-transform:uppercase;font-weight:600}
 .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
 /* shop */
 .opts{display:grid;gap:12px;grid-template-columns:1fr}
@@ -42,12 +43,12 @@ h1{font-size:clamp(20px,3.4vw,26px);line-height:1.2;margin:22px 0 6px;letter-spa
 .title{font-weight:600;letter-spacing:.02em;cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .price{color:var(--muted);font-size:14px}
 .price s{margin-left:6px;opacity:.7}
-.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px;display:flex;justify-content:space-between}
+.label{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin:18px 0 8px;display:flex;justify-content:space-between}
 .label a{color:var(--muted);font-weight:500;text-decoration:underline;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-width:48px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:var(--bg);font-weight:500;font-size:14px}
 .chip[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:3px;border:0;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:3px;border:0;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn.apple{background:#000;color:#fff;border:1px solid #333}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);text-decoration:none}
@@ -81,7 +82,7 @@ h1{font-size:clamp(20px,3.4vw,26px);line-height:1.2;margin:22px 0 6px;letter-spa
 .co .sum [data-gift]{margin-bottom:12px}
 .editcart{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px 0}
 @media(min-width:860px){.co{grid-template-columns:1.2fr 1fr;gap:40px}.co .sum{position:sticky;top:110px;align-self:start;order:2}}
-.co h2{font-size:13px;margin:24px 0 10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.co h2{font-size:13px;margin:24px 0 10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .fld{display:grid;gap:4px;margin-bottom:10px}
 .fld label{font-size:13px;font-weight:600}
 .fld input,.fld select{min-height:48px;border:1px solid var(--line);border-radius:3px;font-size:16px;padding:0 12px;background:var(--bg);width:100%}
@@ -113,7 +114,34 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
 #paybox{margin-top:8px;scroll-margin-top:70px}
 #ac .em{padding:12px;font-size:13px;color:var(--muted)}
 .skel{background:var(--surface);color:var(--muted);border:1px dashed var(--line);font-weight:600;font-size:14px}
-.xhost{min-height:52px;margin-top:10px}
+.xhost{min-height:52px;margin-top:10px;position:relative}
+.xguard{position:absolute;inset:0;z-index:3;background:transparent;border:0;cursor:pointer}
+/* Shipping insurance popup */
+.insm{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);animation:insFade .2s ease}
+@keyframes insFade{from{opacity:0}}
+.insm-card{position:relative;width:min(400px,100%);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:insUp .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes insUp{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.insm-rec{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:2px;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.insm-rec svg{width:12px;height:12px}
+.insm-ico{width:140px;height:92px;margin:4px auto 6px;color:var(--ink)}
+.insm-ico .van{animation:insBob .6s ease-in-out infinite alternate}
+.insm-ico .road{stroke-dasharray:10 8;animation:insRoad .5s linear infinite}
+.insm-ico .wheel{transform-box:fill-box;transform-origin:center;animation:insSpin .5s linear infinite}
+.insm-ico .shield{transform-box:fill-box;transform-origin:center;animation:insShield 2s ease-in-out infinite}
+.insm-ico .tick{stroke-dasharray:20;stroke-dashoffset:20;animation:insTick .5s .45s ease forwards}
+@keyframes insBob{to{transform:translateY(-1.5px)}}
+@keyframes insRoad{to{stroke-dashoffset:-18}}
+@keyframes insSpin{to{transform:rotate(360deg)}}
+@keyframes insShield{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes insTick{to{stroke-dashoffset:0}}
+.insm h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:6px 0 6px;font-weight:700}
+.insm p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.insm ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px;text-align:left;font-size:13px}
+.insm li{display:flex;gap:8px;align-items:center}
+.insm li::before{content:"✓";color:var(--ok);font-weight:700}
+.insm .btn{margin-top:4px}
+.insm-no{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:12px 8px 4px;width:100%}
+@media (prefers-reduced-motion:reduce){.insm *,.insm{animation:none!important}.insm-ico .tick{stroke-dashoffset:0}}
 .xhost .xmount{width:100%;min-height:48px}
 .xnote{color:var(--muted);font-size:12px;text-align:center;margin:8px 0 0}
 .xnote a{color:inherit;text-decoration:underline}
@@ -198,7 +226,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
       <div class="fld"><label for="country">Country *</label><select id="country" name="country" autocomplete="country"><option value="GB">United Kingdom</option><option value="MY">Malaysia</option><option value="SG">Singapore</option><option value="US">United States</option><option value="IE">Ireland</option><option value="FR">France</option><option value="DE">Germany</option><option value="NL">Netherlands</option><option value="BE">Belgium</option><option value="ES">Spain</option><option value="IT">Italy</option><option value="PT">Portugal</option><option value="AT">Austria</option><option value="DK">Denmark</option><option value="SE">Sweden</option><option value="FI">Finland</option><option value="PL">Poland</option><option value="CA">Canada</option><option value="AU">Australia</option></select></div>
       <h2>Shipping method</h2>
       <div id="ships"></div>
-      <label class="ins"><input type="checkbox" id="ins" name="insurance"><span class="t"><b id="ins-label">Shipping insurance</b><small id="ins-note"></small></span><b id="ins-price"></b></label>
       </form>
       <div id="saved" class="saved" hidden></div>
       <p class="xnote" style="text-align:left;margin-top:16px">Next step: secure payment with card, Apple Pay or Google Pay.</p>
@@ -217,6 +244,31 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
 <section data-view="thanks" hidden><div class="res" id="res"></div></section>
 </main>
 <div class="popup-root" id="popups"></div>
+<div class="insm" id="insm" role="dialog" aria-modal="true" aria-labelledby="insm-t" hidden>
+  <div class="insm-card">
+    <span class="insm-rec"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7z"/></svg>Recommended</span>
+    <svg class="insm-ico" viewBox="0 0 140 92" fill="none" aria-hidden="true">
+      <path class="road" d="M6 84H134" stroke="currentColor" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+      <g class="van">
+        <path d="M14 34h56v38H14z" fill="currentColor"/>
+        <path d="M70 44h18l12 13v15H70z" fill="currentColor" opacity=".85"/>
+        <path d="M74 48h12l8 9H74z" fill="var(--bg)" opacity=".85"/>
+        <text x="42" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="var(--bg)" font-family="Azeret Mono,monospace" letter-spacing=".5">SIXXO</text>
+      </g>
+      <circle class="wheel" cx="30" cy="74" r="7" fill="var(--bg)" stroke="currentColor" stroke-width="4" stroke-dasharray="3 2"/>
+      <circle class="wheel" cx="86" cy="74" r="7" fill="var(--bg)" stroke="currentColor" stroke-width="4" stroke-dasharray="3 2"/>
+      <g class="shield">
+        <path d="M112 8l18 7v13c0 12-8 20-18 24-10-4-18-12-18-24V15z" fill="#157f3b" stroke="var(--bg)" stroke-width="3"/>
+        <path class="tick" d="M104 29l6 6 11-12" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <h3 id="insm-t">Protect your order</h3>
+    <p id="insm-note"></p>
+    <ul><li>Lost or missing parcels</li><li>Damage in transit</li><li>Theft after delivery</li></ul>
+    <button class="btn primary" type="button" data-ins="yes" id="insm-yes">Add protection</button>
+    <button class="insm-no" type="button" data-ins="no">No thanks</button>
+  </div>
+</div>
 
 <script>
 /* ==== CONFIG — edit here ==== */
@@ -241,8 +293,24 @@ const CONFIG={
 const FAST=['GB','MY','SG'],EU=['IE','FR','DE','NL','BE','ES','IT','PT','AT','DK','SE','FI','PL'];
 function etaFor(cc){return FAST.includes(cc)?'24–48 hours':(cc==='US'||EU.includes(cc))?'3–5 days':'5–10 days'}
 const shipPrice=sh=>sh.price;
+/* ==== SHIPPING INSURANCE POPUP ====
+   Shown when the buyer presses "Continue to payment", or before the Apple Pay / Google Pay buttons
+   the first time. Resolves true (add) or false (no thanks). */
+function askInsurance(){
+  return new Promise(res=>{
+    const m=$('#insm'),last=document.activeElement;
+    $('#insm-note').textContent=CONFIG.insurance.note;
+    $('#insm-yes').textContent='Add protection · '+money(CONFIG.insurance.price);
+    m.hidden=false;document.documentElement.classList.add('sx-lock');setTimeout(()=>$('#insm-yes').focus(),30);
+    const done=v=>{m.hidden=true;document.documentElement.classList.remove('sx-lock');m.removeEventListener('click',onClick);document.removeEventListener('keydown',onKey);
+      Popups.emit('insurance',{added:v});try{last&&last.focus()}catch(e){}res(v)};
+    const onClick=e=>{const b=e.target.closest('[data-ins]');if(b)done(b.dataset.ins==='yes');else if(e.target===m)done(false)};
+    const onKey=e=>{if(e.key==='Escape')done(false)};
+    m.addEventListener('click',onClick);document.addEventListener('keydown',onKey);
+  });
+}
 /* ==== STATE ==== */
-const S={pid:0,size:'M',ship:CONFIG.shipping.find(s=>s.default).id,ins:false};
+const S={pid:0,size:'M',ship:CONFIG.shipping.find(s=>s.default).id,ins:false,insAsked:false,xins:undefined};
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const money=n=>CONFIG.currency+n.toFixed(2);
 const cur=()=>CONFIG.products[S.pid];
@@ -297,8 +365,8 @@ document.addEventListener('click',e=>{
   const x=e.target.closest('[data-express]');if(x){needSize();S.express=x.dataset.express;go('checkout');return}
 });
 document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('.opt');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.pid=+o.dataset.i;renderOpts();renderSizes()}});
-document.addEventListener('change',e=>{if(e.target.name==='ship'){S.ship=e.target.value;renderSummary()}if(e.target.id==='ins'){S.ins=e.target.checked;renderSummary()}if(e.target.id==='country')renderShips()});
-$('#ins-note').textContent=CONFIG.insurance.note;$('#ins-price').textContent='+'+money(CONFIG.insurance.price);
+document.addEventListener('change',e=>{if(e.target.name==='ship'){S.ship=e.target.value;renderSummary()}if(e.target.id==='country')renderShips()});
+
 $('#car').addEventListener('scroll',e=>{const c=e.target,i=Math.round(c.scrollLeft/c.clientWidth);$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))});
 /* ==== WHOP ==== */
 async function createWhopCheckout(order){
@@ -315,7 +383,7 @@ async function createWhopCheckout(order){
 const XC={};let xTimer,xHandle;
 function refreshExpress(){
   const host=$$('[data-xhost]').find(h=>!h.closest('[data-view]').hidden);if(!host)return;
-  const key=cur().id+'|'+sizeOf(cur());
+  const key=cur().id+'|'+sizeOf(cur())+'|'+(S.xins===undefined?'ask':S.xins?'ins':'no');
   if(host.dataset.key===key&&host.firstChild)return;
   /* Apple/Google Pay can't run a £0.00 payment: free test items go through Add to cart */
   if(!cur().price){try{xHandle&&xHandle.destroy()}catch(e){}xHandle=null;clearTimeout(xTimer);host.dataset.key=key;
@@ -326,7 +394,7 @@ function refreshExpress(){
   xTimer=setTimeout(async()=>{
     try{
       let id=XC[key];
-      if(!id){const j=await createWhopCheckout({express:true,product:cur().id,size:sizeOf(cur())});id=XC[key]=j.id}
+      if(!id){const j=await createWhopCheckout({express:true,product:cur().id,size:sizeOf(cur()),insurance:S.xins===true});id=XC[key]=j.id}
       if(host.dataset.key!==key)return;
       host.innerHTML='<div class="xmount"></div>';
       const mountEl=host.firstChild;
@@ -334,7 +402,9 @@ function refreshExpress(){
         onComplete:c=>{if(c&&c.result==='payment')showResult('succeeded',c.paymentId)}});
       xHandle.create('expressCheckout').mount(mountEl);
       const sh=CONFIG.shipping.find(x=>x.id===CONFIG.expressShipping);
-      host.insertAdjacentHTML('beforeend','<p class="xnote">Express checkout includes '+sh.name+' shipping ('+money(sh.price)+').</p>');
+      host.insertAdjacentHTML('beforeend','<p class="xnote">Express checkout includes '+sh.name+' shipping ('+money(sh.price)+')'+(S.xins?' and shipping insurance ('+money(CONFIG.insurance.price)+')':'')+'.'+(S.xins!==undefined&&S.xjust?' Tap the button again to pay.':'')+'</p>');
+      if(S.xins===undefined){const g=document.createElement('button');g.type='button';g.className='xguard';g.setAttribute('aria-label','Pay with Apple Pay or Google Pay');
+        g.addEventListener('click',async()=>{S.xins=await askInsurance();S.xjust=true;refreshExpress()});host.appendChild(g)}
       /* Whop renders nothing when the device has no wallet or the domain isn't verified */
       setTimeout(()=>{if(host.dataset.key===key&&mountEl.offsetHeight<20){host.innerHTML='<p class="xnote">No Apple Pay or Google Pay on this device. Tap Add to cart to pay by card.</p>'}},5000);
     }catch(e){host.innerHTML=''}
@@ -406,6 +476,7 @@ $('#details').addEventListener('submit',async e=>{
   const req=['email','fn','ln','addr','city','state','zip'].filter(id=>!$('#'+id).value.trim());
   if(req.length){show('Please complete the required fields.');$('#'+req[0]).focus();return}
   if(!/^\S+@\S+\.\S+$/.test($('#email').value)){show('Enter a valid email address.');return}
+  if(!S.insAsked){S.ins=await askInsurance();S.insAsked=true;renderSummary()}
   const items=SIXXO.cart.items();if(!items.length){show('Your cart is empty.');return}
   const sh=CONFIG.shipping.find(s=>s.id===S.ship);
   const c=$('#country'),v=id=>$('#'+id).value.trim();

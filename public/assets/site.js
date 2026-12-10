@@ -186,7 +186,7 @@
     lastFocus = document.activeElement; opened = d;
     d.removeAttribute('inert'); d.classList.add('on'); $('.sx-scrim').classList.add('on'); document.documentElement.classList.add('sx-lock');
     $$('[aria-controls="' + id + '"]').forEach((x) => x.setAttribute('aria-expanded', 'true'));
-    if (id === 'sx-cart') paintGifts(true);
+    if (id === 'sx-cart') { paintGifts(true); recLast = 0; if (!recRAF) recRAF = requestAnimationFrame(stepRecs); }
     setTimeout(() => { const f = $('[data-sx="close"].sx-ib', d); f && f.focus(); }, 50);
   }
   function closeDrawer(silent) {
@@ -220,14 +220,67 @@
       L.innerHTML = lines.length ? lines.map(lineHTML).join('')
         : '<div class="sx-empty"><p>Your cart is empty.</p><a class="sx-btn alt" href="/shop">Shop the collection</a></div>';
       $('[data-sx-foot]').innerHTML = lines.length ?
+        recsHTML() +
         '<div class="sx-row tot"><span>Subtotal</span><span>' + money(cart.subtotal()) + '</span></div>' +
         '<p class="sx-note">Shipping is chosen at checkout. Your secret gift is included free.</p>' +
         '<a class="sx-btn" href="/shop#checkout" data-sx="checkout">Checkout</a>' +
         '<a class="sx-btn alt" href="/cart">View cart</a>' : '';
     }
     paintGifts(animateGift);
+    startRecs();
   }
   SIXXO.renderCartUI = renderCartUI;
+
+  /* ==== CART RECOMMENDATIONS (auto-swiping strip above the subtotal) ====
+     Glides on its own; stops the moment the shopper touches, drags, scrolls or hovers it,
+     and starts again 2.5 s after they let go. */
+  function recsHTML() {
+    const inCart = new Set(items.map((l) => l.id));
+    let recs = SIXXO.products.filter((p) => p.kind !== 'test' && !inCart.has(p.id));
+    if (!recs.length) recs = SIXXO.products.filter((p) => p.kind !== 'test');
+    const card = (p, dup) => '<div class="sx-rec"' + (dup ? ' aria-hidden="true"' : '') + '><div class="sx-thumb">Item</div><div class="ri"><b>' + esc(p.name) + '</b>' +
+      '<small>' + money(p.price) + (p.was ? ' <s>' + money(p.was) + '</s>' : '') + '</small>' +
+      '<span class="rr"><select aria-label="Size for ' + esc(p.name) + '"' + (dup ? ' tabindex="-1"' : '') + '>' + p.sizes.map((z) => '<option' + (z === 'M' ? ' selected' : '') + '>' + esc(z) + '</option>').join('') + '</select>' +
+      '<button data-rec-add="' + p.id + '"' + (dup ? ' tabindex="-1"' : '') + '>+ Add</button></span></div></div>';
+    /* The list is repeated so the strip can loop without a visible jump */
+    const loop = recs.length > 1;
+    return '<div class="sx-recs"><div class="sx-recs-h">You might also like</div><div class="sx-recs-track" data-recs>' +
+      recs.map((p) => card(p, false)).join('') + (loop ? recs.map((p) => card(p, true)).join('') : '') + '</div></div>';
+  }
+  let recPos = 0, recHold = 0, recRAF = 0, recLast = 0;
+  const RECS_SPEED = 22; // pixels per second
+  function startRecs() {
+    const t = $('[data-recs]'); if (!t) return;
+    t.scrollLeft = recPos;
+    const hold = () => { recHold = Infinity; };
+    const release = () => { recPos = t.scrollLeft; recHold = performance.now() + 2500; };
+    t.addEventListener('pointerdown', hold); t.addEventListener('touchstart', hold, { passive: true });
+    t.addEventListener('pointerup', release); t.addEventListener('touchend', release); t.addEventListener('pointercancel', release);
+    t.addEventListener('mouseenter', hold); t.addEventListener('mouseleave', release);
+    t.addEventListener('focusin', hold); t.addEventListener('focusout', release);
+    t.addEventListener('wheel', () => { recHold = performance.now() + 2500; recPos = t.scrollLeft; }, { passive: true });
+    t.addEventListener('scroll', () => { if (recHold > performance.now()) recPos = t.scrollLeft; }, { passive: true });
+    if (!recRAF) recRAF = requestAnimationFrame(stepRecs);
+  }
+  function stepRecs(now) {
+    recRAF = 0;
+    const t = $('#sx-cart.on [data-recs]');
+    if (t) {
+      const dt = Math.min(64, now - (recLast || now)); recLast = now;
+      const half = t.scrollWidth / 2;
+      if (!reduceMotion() && now > recHold && t.scrollWidth > t.clientWidth + 4 && t.children.length > 1) {
+        recPos += RECS_SPEED * dt / 1000;
+        if (recPos >= half) recPos -= half;
+        t.scrollLeft = recPos;
+      } else if (recPos >= half && half > 0) { recPos -= half; t.scrollLeft = recPos; }
+      recRAF = requestAnimationFrame(stepRecs);
+    } else recLast = 0;
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rec-add]'); if (!b) return;
+    const sel = b.parentNode.querySelector('select');
+    cart.add(b.dataset.recAdd, sel ? sel.value : undefined);
+  });
 
   /* ==== CHAT WIDGET (WhatsApp + "Sam" assistant) ==== */
   const HKEY = 'sixxo-chat-v1';
