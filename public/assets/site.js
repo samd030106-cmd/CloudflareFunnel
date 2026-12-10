@@ -12,21 +12,50 @@
     whatsappDisplay: '+44 7414 164435',
     assistantName: 'Sam – Brand Owner',
     chatEndpoint: '/api/chat',
-    /* Prices here are for display only: src/worker.js has the real prices used at checkout. */
+    /* Defaults. The owner can change names, prices, shipping and texts live at /admin;
+       those values arrive in window.SIXXO_SETTINGS (served by the worker at /assets/settings.js).
+       Prices here are for display only: the worker uses the same settings to charge at checkout. */
     products: [
-      { id: 'p1', name: 'Option One', price: 49, was: 79, sizes: ['XS', 'S', 'M', 'L', 'XL'], slides: 4, kind: 'tee' },
-      { id: 'p2', name: 'Option Two', price: 49, was: 79, sizes: ['XS', 'S', 'M', 'L', 'XL'], slides: 4, kind: 'tee' },
-      { id: 'p3', name: 'Option Three', price: 49, was: 79, sizes: ['XS', 'S', 'M', 'L', 'XL'], slides: 4, kind: 'tee' },
-      { id: 'p4', name: 'Sixxo Sticker Pack (Test item)', price: 0, was: 0, sizes: ['One size'], slides: 1, kind: 'test',
-        blurb: 'Free test item. Use it to run a real order through checkout without paying anything.' }
-    ]
+      { id: 'p1', name: '01 Tee — Camo', price: 49, was: 79, sizes: ['XS', 'S', 'M', 'L', 'XL'], kind: 'tee', img: '/assets/products/camo' },
+      { id: 'p2', name: '01 Tee — Washed Black', price: 49, was: 79, sizes: ['XS', 'S', 'M', 'L', 'XL'], kind: 'tee', img: '/assets/products/washed' },
+      { id: 'p3', name: '01 Tee — Black / Red Stitch', price: 49, was: 79, sizes: ['XS', 'S', 'M', 'L', 'XL'], kind: 'tee', img: '/assets/products/redstitch' },
+      { id: 'p4', name: 'Sixxo Sticker Pack (Test item)', price: 0, was: 0, sizes: ['One size'], kind: 'test',
+        blurb: 'Free test item. Use it to run a real order through checkout.' }
+    ],
+    shipping: { std: 4.99, exp: 9.99, pri: 14.99 },
+    insurance: 2.49,
+    texts: {
+      ribbon: 'Limited stock — offer ends in',
+      timerMinutes: 30,
+      tagline: 'Malaysia · Singapore · Worldwide',
+      giftTitle: 'Secret gift unlocked!',
+      giftBody: 'A free surprise is packed with your order. No code needed.',
+      giftLockedTitle: 'Unlock a free secret gift',
+      giftLockedBody: 'Add any item and we’ll slip a surprise into your order.',
+      chatGreeting: 'Hey, welcome to Sixxo! 👋 Ask me anything about sizing, delivery, returns or your secret gift.'
+    }
   });
+  (function applySettings(o) {
+    if (!o || typeof o !== 'object') return;
+    const P = o.products || {};
+    SIXXO.products = SIXXO.products.map((p) => {
+      const x = P[p.id] || {};
+      return Object.assign({}, p, typeof x.name === 'string' && x.name.trim() ? { name: x.name.trim() } : {},
+        Number.isFinite(x.price) ? { price: x.price } : {}, Number.isFinite(x.was) ? { was: x.was } : {}, { hidden: !!x.hidden });
+    }).filter((p) => !p.hidden);
+    if (o.shipping) ['std', 'exp', 'pri'].forEach((k) => { if (Number.isFinite(o.shipping[k])) SIXXO.shipping[k] = o.shipping[k]; });
+    if (Number.isFinite(o.insurance)) SIXXO.insurance = o.insurance;
+    if (o.texts) Object.keys(SIXXO.texts).forEach((k) => { const v = o.texts[k]; if (v !== undefined && v !== '' && v !== null) SIXXO.texts[k] = v; });
+  })(window.SIXXO_SETTINGS);
+  SIXXO.imgThumb = (p) => (p.img ? p.img + '-360.webp' : '');
 
   const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (n) => SIXXO.currency + Number(n || 0).toFixed(2);
   const product = (id) => SIXXO.products.find((p) => p.id === id);
   const reduceMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const thumbHTML = (p) => '<div class="sx-thumb' + (p.img ? ' img' : '') + '">' + (p.img ? '<img src="' + SIXXO.imgThumb(p) + '" alt="" loading="lazy" decoding="async" width="360" height="360">' : (p.kind === 'test' ? 'Test' : 'Item')) + '</div>';
+  SIXXO.thumbHTML = thumbHTML;
   SIXXO.money = money; SIXXO.product = product; SIXXO.esc = esc;
 
   /* ==== CART (localStorage, this device only) ==== */
@@ -74,8 +103,8 @@
     const won = cart.count() > 0;
     return '<div class="sx-gift' + (won ? ' won' : '') + '" role="status" aria-live="polite">' +
       '<div class="gtop"><div class="gico" aria-hidden="true">🎁</div><div class="gtxt">' +
-      (won ? '<b>Secret gift unlocked!</b><small>A free surprise is packed with your order. No code needed.</small>'
-           : '<b>Unlock a free secret gift</b><small>Add any item and we’ll slip a surprise into your order.</small>') +
+      (won ? '<b>' + esc(SIXXO.texts.giftTitle) + '</b><small>' + esc(SIXXO.texts.giftBody) + '</small>'
+           : '<b>' + esc(SIXXO.texts.giftLockedTitle) + '</b><small>' + esc(SIXXO.texts.giftLockedBody) + '</small>') +
       '</div></div><div class="gbar"><div class="gfill" data-fill="' + (won ? 100 : 4) + '"></div></div>' +
       '<div class="gsteps"><span>' + (won ? '✓ Item added' : 'Add 1 item') + '</span><span>' + (won ? 'Gift unlocked 🎉' : 'Secret gift 🔒') + '</span></div></div>';
   };
@@ -159,7 +188,8 @@
       '<aside class="sx-drawer left" id="sx-menu" role="dialog" aria-modal="true" aria-label="Menu" inert>' +
         '<div class="sx-dhead"><span class="sx-brand"><span class="sx-mark" aria-hidden="true"></span></span><button class="sx-ib" data-sx="close" aria-label="Close menu">' + I.close + '</button></div>' +
         '<div class="sx-dbody"><nav class="sx-nav" aria-label="Main">' + navHTML + '</nav>' +
-        '<div class="sx-navlabel">Help</div><nav class="sx-nav small" aria-label="Policies">' + polHTML + '</nav>' +
+        '<details class="sx-help"><summary>Help</summary><nav class="sx-nav small" aria-label="Help">' +
+          '<a href="/tracking">Track your order</a><a href="/shipping-returns">Shipping &amp; Returns</a>' + polHTML + '<a href="/contact">Contact us</a></nav></details>' +
         '<a class="sx-btn wa" href="' + SIXXO.waLink('Hi Sixxo 👋') + '" target="_blank" rel="noopener">' + I.wa.replace('<svg', '<svg width="22" height="22"') + ' WhatsApp ' + SIXXO.whatsappDisplay + '</a></div>' +
       '</aside>' +
       '<aside class="sx-drawer right" id="sx-cart" role="dialog" aria-modal="true" aria-label="Cart" inert>' +
@@ -175,6 +205,7 @@
         '<div>© ' + new Date().getFullYear() + ' Sixxo · Malaysia · Singapore · UK · US · EU · Secure checkout by Whop</div>';
       b.appendChild(f);
     }
+    $$('[data-text]').forEach((el) => { const v = SIXXO.texts[el.dataset.text]; if (v) el.textContent = v; });
     mountChat();
     renderCartUI(false);
   }
@@ -202,7 +233,7 @@
 
   function lineHTML(l) {
     const p = l.product;
-    return '<div class="sx-line"><div class="sx-thumb">' + (p.kind === 'test' ? 'Test' : 'Item') + '</div>' +
+    return '<div class="sx-line">' + thumbHTML(p) +
       '<div><b>' + esc(p.name) + '</b><small>' + (p.sizes.length > 1 ? 'Size ' + esc(l.size) : esc(l.size)) + ' · ' + money(p.price) + '</small><br>' +
       '<span class="sx-qty"><button data-q="-1" data-i="' + l.i + '" aria-label="Decrease quantity">−</button><span aria-live="polite">' + l.qty + '</span>' +
       '<button data-q="1" data-i="' + l.i + '" aria-label="Increase quantity">+</button></span> ' +
@@ -222,7 +253,8 @@
       $('[data-sx-foot]').innerHTML = lines.length ?
         recsHTML() +
         '<div class="sx-row tot"><span>Subtotal</span><span>' + money(cart.subtotal()) + '</span></div>' +
-        '<p class="sx-note">Shipping is chosen at checkout. Your secret gift is included free.</p>' +
+        '<div class="sx-giftline"><span class="sx-giftbox" aria-hidden="true"><i class="lid"></i><i class="box"></i><i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">✦</i></span>' +
+          '<span>Secret gift included free · shipping chosen at checkout</span></div>' +
         '<a class="sx-btn" href="/shop#checkout" data-sx="checkout">Checkout</a>' +
         '<a class="sx-btn alt" href="/cart">View cart</a>' : '';
     }
@@ -238,7 +270,7 @@
     const inCart = new Set(items.map((l) => l.id));
     let recs = SIXXO.products.filter((p) => p.kind !== 'test' && !inCart.has(p.id));
     if (!recs.length) recs = SIXXO.products.filter((p) => p.kind !== 'test');
-    const card = (p, dup) => '<div class="sx-rec"' + (dup ? ' aria-hidden="true"' : '') + '><div class="sx-thumb">Item</div><div class="ri"><b>' + esc(p.name) + '</b>' +
+    const card = (p, dup) => '<div class="sx-rec"' + (dup ? ' aria-hidden="true"' : '') + '>' + thumbHTML(p) + '<div class="ri"><b>' + esc(p.name) + '</b>' +
       '<small>' + money(p.price) + (p.was ? ' <s>' + money(p.was) + '</s>' : '') + '</small>' +
       '<span class="rr"><select aria-label="Size for ' + esc(p.name) + '"' + (dup ? ' tabindex="-1"' : '') + '>' + p.sizes.map((z) => '<option' + (z === 'M' ? ' selected' : '') + '>' + esc(z) + '</option>').join('') + '</select>' +
       '<button data-rec-add="' + p.id + '"' + (dup ? ' tabindex="-1"' : '') + '>+ Add</button></span></div></div>';
@@ -260,6 +292,23 @@
     t.addEventListener('focusin', hold); t.addEventListener('focusout', release);
     t.addEventListener('wheel', () => { recHold = performance.now() + 2500; recPos = t.scrollLeft; }, { passive: true });
     t.addEventListener('scroll', () => { if (recHold > performance.now()) recPos = t.scrollLeft; }, { passive: true });
+    let drag = null;
+    t.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('select')) return;
+      drag = { x: e.clientX, left: t.scrollLeft, moved: false, id: e.pointerId };
+    });
+    t.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; t.classList.add('dragging'); try { t.setPointerCapture(drag.id); } catch (er) {} }
+      if (drag.moved) { let L = drag.left - dx; const half = t.scrollWidth / 2; if (t.children.length > 1) { if (L < 0) { L += half; drag.left += half; } if (L >= half) { L -= half; drag.left -= half; } } t.scrollLeft = L; recPos = L; }
+    });
+    const endDrag = (e) => {
+      if (!drag) return;
+      if (drag.moved) { t.classList.remove('dragging'); const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; t.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => t.removeEventListener('click', stop, true), 0); }
+      drag = null; release();
+    };
+    t.addEventListener('pointerup', endDrag); t.addEventListener('pointercancel', endDrag); t.addEventListener('lostpointercapture', endDrag);
     if (!recRAF) recRAF = requestAnimationFrame(stepRecs);
   }
   function stepRecs(now) {
@@ -284,7 +333,9 @@
 
   /* ==== CHAT WIDGET (WhatsApp + "Sam" assistant) ==== */
   const HKEY = 'sixxo-chat-v1';
-  let hist = [];
+  let hist = [], chatSince = 0, pollT = 0;
+  const sid = (() => { try { let v = sessionStorage.getItem('sixxo-chat-sid'); if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, '').slice(0, 24); sessionStorage.setItem('sixxo-chat-sid', v); } return v; } catch (e) { return 'anon'; } })();
+  try { chatSince = +sessionStorage.getItem('sixxo-chat-since') || 0; } catch (e) {}
   try { hist = JSON.parse(sessionStorage.getItem(HKEY) || '[]'); if (!Array.isArray(hist)) hist = []; } catch (e) { hist = []; }
   function mountChat() {
     const seen = (() => { try { return sessionStorage.getItem('sixxo-chat-seen') === '1'; } catch (e) { return false; } })();
@@ -300,6 +351,7 @@
         '<div class="sx-cfoot" data-chat-foot></div>' +
       '</section>');
     showChatHome();
+    schedulePoll(4000);
   }
   let chatMode = 'home';
   function chatBody() { return $('[data-chat-body]'); }
@@ -333,8 +385,8 @@
     $('[data-chat-sub]').textContent = 'Owner online';
     $('[data-sx="chat-back"]').hidden = false; $('[data-chat-form]').hidden = false;
     const body = chatBody(); body.innerHTML = '';
-    bubble('them', 'Hey, welcome to Sixxo! 👋 Ask me anything about sizing, delivery, returns or your secret gift.');
-    hist.forEach((m) => bubble(m.role === 'user' ? 'me' : 'them', m.content));
+    bubble('them', SIXXO.texts.chatGreeting);
+    hist.forEach((m) => bubble(m.role === 'user' ? 'me' : 'them', m.content, m.owner ? 'owner' : ''));
     if (!hist.length) {
       const q = document.createElement('div'); q.className = 'sx-opts';
       q.innerHTML = ['Delivery times', 'Returns', 'Sizing help', 'What’s the secret gift?'].map((t) => '<button class="sx-opt" data-chat-q="' + esc(t) + '">' + esc(t) + '</button>').join('');
@@ -354,20 +406,46 @@
     const t = bubble('them', 'typing…', 'typing');
     let reply;
     try {
-      const r = await fetch(SIXXO.chatEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-10), page: here() }) });
+      const r = await fetch(SIXXO.chatEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sid, messages: hist.slice(-10).map((m) => ({ role: m.role, content: m.content })), page: here() }) });
       const j = await r.json(); reply = j.reply;
+      if (j.t) setSince(j.t);
+      if (j.source === 'owner') reply = null, t.remove(); /* Sam has taken over this chat: the reply will arrive from Sam */
     } catch (e) {}
-    if (!reply) reply = 'Sorry, I can’t reply right now. Tap “Message Sam on WhatsApp” below and Sam will help you there.';
-    t.remove(); bubble('them', reply); hist.push({ role: 'assistant', content: reply });
-    hist = hist.slice(-20);
-    try { sessionStorage.setItem(HKEY, JSON.stringify(hist)); } catch (e) {}
-    paintChatFoot(); busy = false;
+    if (t.isConnected) {
+      if (!reply) reply = 'Sorry, I can’t reply right now. Tap “Message Sam on WhatsApp” below and Sam will help you there.';
+      t.remove(); bubble('them', reply); hist.push({ role: 'assistant', content: reply });
+    }
+    saveHist(); paintChatFoot(); busy = false; schedulePoll(3000);
   }
+  function saveHist() { hist = hist.slice(-30); try { sessionStorage.setItem(HKEY, JSON.stringify(hist)); } catch (e) {} }
+  function setSince(t) { chatSince = Math.max(chatSince, t); try { sessionStorage.setItem('sixxo-chat-since', String(chatSince)); } catch (e) {} }
+  /* Replies typed by Sam in the /admin inbox arrive here. Checks every 6 s while the chat is open, every 30 s otherwise. */
+  function schedulePoll(ms) {
+    clearTimeout(pollT);
+    if (!hist.some((m) => m.role === 'user')) return;
+    pollT = setTimeout(poll, ms || ($('#sx-chat.on') ? 6000 : 30000));
+  }
+  async function poll() {
+    if (document.hidden) return schedulePoll();
+    try {
+      const j = await (await fetch(SIXXO.chatEndpoint + '?sid=' + encodeURIComponent(sid) + '&since=' + chatSince)).json();
+      (j.messages || []).forEach((m) => {
+        setSince(m.t); hist.push({ role: 'assistant', content: m.content, owner: true });
+        if (chatMode === 'sam' && $('#sx-chat.on')) bubble('them', m.content, 'owner');
+        else { const d = $('.sx-fab .dot'); if (d) d.hidden = false; }
+      });
+      if ((j.messages || []).length) saveHist();
+    } catch (e) {}
+    schedulePoll();
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) schedulePoll(1000); });
   function toggleChat(force) {
     const c = $('#sx-chat'), on = force !== undefined ? force : !c.classList.contains('on');
     c.classList.toggle('on', on); on ? c.removeAttribute('inert') : c.setAttribute('inert', '');
     $('.sx-fab').setAttribute('aria-expanded', String(on));
-    if (on) { $('.sx-fab .dot').hidden = true; try { sessionStorage.setItem('sixxo-chat-seen', '1'); } catch (e) {} }
+    if (on) { $('.sx-fab .dot').hidden = true; try { sessionStorage.setItem('sixxo-chat-seen', '1'); } catch (e) {} if (hist.length && chatMode !== 'sam') showSam(); }
+    schedulePoll(on ? 1500 : 0);
   }
   SIXXO.openChat = (mode) => { toggleChat(true); if (mode === 'sam') showSam(); else if (chatMode !== 'home') showChatHome(); };
 

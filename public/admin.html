@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Owner · Sixxo</title>
+<meta name="description" content="Owner area.">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/azeret-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/settings.js"></script>
+<script src="/assets/site.js"></script>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body data-no-footer>
+<main class="sx-page ad">
+  <h1>Owner</h1>
+  <section id="ad-login" hidden>
+    <p class="lead">Sign in to change the shop live and answer chats.</p>
+    <form id="ad-lf" class="ad-row"><input type="password" name="password" autocomplete="current-password" placeholder="Admin password" required aria-label="Admin password"><button class="sx-btn" style="margin:0;width:auto;padding:0 22px">Sign in</button></form>
+    <p class="ad-err" id="ad-lerr" role="alert"></p>
+  </section>
+
+  <section id="ad-app" hidden>
+    <div class="ad-tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="inbox">Chat inbox <span id="ad-unread" class="ad-badge" hidden></span></button>
+      <button role="tab" aria-selected="false" data-tab="settings">Shop settings</button>
+      <button type="button" id="ad-out" class="ad-link">Sign out</button>
+    </div>
+    <p class="ad-warn" id="ad-kv" hidden>Storage isn’t connected on this deployment (previews use default settings). Use your live site’s /admin.</p>
+
+    <div data-pane="inbox">
+      <div class="ad-inbox">
+        <div class="ad-list" id="ad-list"><p class="sx-updated">No chats yet.</p></div>
+        <div class="ad-conv" id="ad-conv">
+          <p class="sx-updated">Pick a chat on the left. When you reply, the automatic assistant pauses for that chat and your message appears in the customer’s chat window within a few seconds.</p>
+        </div>
+      </div>
+      <p class="sx-updated" id="ad-alerts"></p>
+    </div>
+
+    <form data-pane="settings" id="ad-sf" hidden>
+      <h2>Products</h2>
+      <div id="ad-products"></div>
+      <h2>Shipping (GBP)</h2>
+      <div class="ad-grid">
+        <label>Standard<input name="shipping.std" type="number" step="0.01" min="0"></label>
+        <label>Express<input name="shipping.exp" type="number" step="0.01" min="0"></label>
+        <label>Priority + tracking<input name="shipping.pri" type="number" step="0.01" min="0"></label>
+        <label>Shipping insurance<input name="insurance" type="number" step="0.01" min="0"></label>
+      </div>
+      <h2>Texts</h2>
+      <div class="ad-grid wide">
+        <label>Top ribbon<input name="texts.ribbon" maxlength="80"></label>
+        <label>Countdown length (minutes)<input name="texts.timerMinutes" type="number" min="1" max="1440"></label>
+        <label>Homepage tagline<input name="texts.tagline" maxlength="80"></label>
+        <label>Gift bar: unlocked title<input name="texts.giftTitle" maxlength="60"></label>
+        <label>Gift bar: unlocked text<input name="texts.giftBody" maxlength="140"></label>
+        <label>Gift bar: locked title<input name="texts.giftLockedTitle" maxlength="60"></label>
+        <label>Gift bar: locked text<input name="texts.giftLockedBody" maxlength="140"></label>
+        <label>Chat greeting<input name="texts.chatGreeting" maxlength="240"></label>
+      </div>
+      <p class="sx-updated">Leave a box empty to use the default. Changes go live within about 15 seconds, for display and for the prices charged at checkout.</p>
+      <button class="sx-btn" id="ad-save">Save and publish</button>
+      <p class="ad-ok" id="ad-saved" role="status"></p>
+    </form>
+  </section>
+</main>
+<style>
+.ad{max-width:980px}
+.ad-row{display:flex;gap:8px}.ad-row input{flex:1}
+.ad input,.ad textarea{min-height:44px;border:1px solid var(--line);border-radius:3px;padding:8px 12px;background:var(--bg);font-size:15px;width:100%}
+.ad-err{color:var(--warn);font-size:13px;min-height:18px}
+.ad-ok{color:var(--ok);font-size:13px;min-height:18px}
+.ad-warn{background:var(--surface);border-left:3px solid var(--gift);padding:10px 12px;font-size:13px}
+.ad-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;align-items:flex-end}
+.ad-tabs [role=tab]{background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ad-tabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.ad-link{margin-left:auto;background:none;border:0;color:var(--muted);text-decoration:underline;font-size:12px;padding:10px 0}
+.ad-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:99px;background:#ef2d2d;color:#fff;font-size:10px;padding:0 5px;margin-left:4px}
+.ad-inbox{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.ad-inbox{grid-template-columns:300px 1fr}}
+.ad-list{border:1px solid var(--line);border-radius:3px;max-height:520px;overflow:auto}
+.ad-list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px;font-size:13px}
+.ad-list button[aria-current=true]{background:var(--surface)}
+.ad-list b{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ad-list .u b::before{content:"● ";color:#ef2d2d}
+.ad-list span{display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-conv{border:1px solid var(--line);border-radius:3px;padding:12px;display:flex;flex-direction:column;min-height:360px}
+.ad-msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;max-height:420px;padding-bottom:8px}
+.ad-m{max-width:80%;padding:8px 10px;border-radius:8px;font-size:13px;white-space:pre-wrap;word-wrap:break-word}
+.ad-m small{display:block;font-size:10px;opacity:.65;margin-top:2px}
+.ad-m.user{background:var(--surface);align-self:flex-start}
+.ad-m.bot{border:1px dashed var(--line);align-self:flex-end}
+.ad-m.owner{background:#d9fdd3;color:#111;align-self:flex-end}
+.ad-reply{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.ad-reply textarea{min-height:44px;resize:vertical}
+.ad-reply .sx-btn{margin:0;width:auto;padding:0 18px}
+.ad-mode{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:8px;gap:8px}
+.ad-mode button{background:none;border:1px solid var(--line);border-radius:3px;padding:6px 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.ad-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.ad-grid.wide{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.ad-grid label,.ad-p label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.ad-p{display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr auto;align-items:end;border-bottom:1px solid var(--line);padding:10px 0}
+.ad-p .chk{display:flex;gap:6px;align-items:center;font-size:12px;min-height:44px}
+.ad-p .chk input{width:18px;min-height:18px}
+@media(max-width:600px){.ad-p{grid-template-columns:1fr 1fr}.ad-p label:first-child{grid-column:1/-1}}
+</style>
+<script>
+(function(){
+  const $=q=>document.querySelector(q),esc=SIXXO.esc;let D=null,cur=null,poll=0,listPoll=0;
+  const api=async(path,opt={})=>{const r=await fetch('/api/admin/'+path,Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt));
+    const j=await r.json().catch(()=>({}));if(r.status===401&&path!=='login'){show(false,j.error);throw new Error('auth')}if(!r.ok)throw new Error(j.error||('Error '+r.status));return j};
+  function show(ok,msg){$('#ad-login').hidden=ok;$('#ad-app').hidden=!ok;if(!ok){$('#ad-lerr').textContent=msg&&msg!=='Not signed in'?msg:'';clearInterval(listPoll)}}
+  $('#ad-lf').addEventListener('submit',async e=>{e.preventDefault();$('#ad-lerr').textContent='';
+    try{await api('login',{method:'POST',body:JSON.stringify({password:e.target.password.value})});e.target.reset();start()}catch(er){$('#ad-lerr').textContent=er.message}});
+  $('#ad-out').addEventListener('click',async()=>{await api('logout',{method:'POST',body:'{}'}).catch(()=>{});show(false)});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+    document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)}));
+  async function start(){
+    try{D=await api('settings')}catch(e){if(e.message!=='auth')show(false,e.message);return}
+    show(true);$('#ad-kv').hidden=D.kv;
+    $('#ad-alerts').textContent=D.telegram?'Phone alerts: on (Telegram).':'Phone alerts: off. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets in Cloudflare to get a Telegram message for every new chat.';
+    fillSettings();loadList();clearInterval(listPoll);listPoll=setInterval(loadList,10000);
+    const m=location.hash.match(/chat=([a-z0-9]+)/i);if(m)openChat(m[1]);
+  }
+  /* ---- settings ---- */
+  function fillSettings(){const st=D.settings||{},df=D.defaults;
+    $('#ad-products').innerHTML=Object.keys(df.products).map(id=>{const d=df.products[id],x=(st.products||{})[id]||{};
+      return '<div class="ad-p"><label>Name<input name="p.'+id+'.name" placeholder="'+esc(d.name)+'" value="'+esc(x.name||'')+'"></label>'+
+        '<label>Price<input name="p.'+id+'.price" type="number" step="0.01" min="0" placeholder="'+d.price+'" value="'+(x.price??'')+'"></label>'+
+        '<label>Was<input name="p.'+id+'.was" type="number" step="0.01" min="0" placeholder="'+d.was+'" value="'+(x.was??'')+'"></label>'+
+        '<label class="chk"><input type="checkbox" name="p.'+id+'.hidden"'+(x.hidden?' checked':'')+'> Hide</label></div>'}).join('');
+    const f=$('#ad-sf');['std','exp','pri'].forEach(k=>{const i=f.elements['shipping.'+k];i.placeholder=df.shipping[k];i.value=(st.shipping||{})[k]??''});
+    f.elements.insurance.placeholder=df.insurance;f.elements.insurance.value=st.insurance??'';
+    [...f.querySelectorAll('[name^="texts."]')].forEach(i=>{const k=i.name.slice(6);i.placeholder=SIXXO.texts[k]??'';i.value=(st.texts||{})[k]??''});
+  }
+  $('#ad-sf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,o={products:{},shipping:{},texts:{}};const n=v=>v===''?undefined:Number(v);
+    [...f.elements].forEach(i=>{if(!i.name)return;const [a,b,c]=i.name.split('.');
+      if(a==='p'){o.products[b]=o.products[b]||{};o.products[b][c]=c==='hidden'?i.checked:(c==='name'?i.value:n(i.value))}
+      else if(a==='shipping')o.shipping[b]=n(i.value);else if(a==='insurance')o.insurance=n(i.value);
+      else if(a==='texts')o.texts[b]=b==='timerMinutes'?n(i.value):i.value});
+    $('#ad-saved').textContent='Saving…';
+    try{const j=await api('settings',{method:'PUT',body:JSON.stringify(o)});D.settings=j.settings;fillSettings();$('#ad-saved').textContent='Saved. Live within about 15 seconds.'}
+    catch(er){$('#ad-saved').textContent='';alert(er.message)}});
+  /* ---- inbox ---- */
+  const when=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  async function loadList(){if(!D||!D.kv)return;let j;try{j=await api('chats')}catch(e){return}
+    const L=j.chats||[],u=L.filter(c=>c.unread).length;$('#ad-unread').hidden=!u;$('#ad-unread').textContent=u;
+    $('#ad-list').innerHTML=L.length?L.map(c=>'<button data-sid="'+c.sid+'" class="'+(c.unread?'u':'')+'" aria-current="'+(c.sid===cur)+'"><b><span>'+when(c.updated)+'</span>'+(c.owner?'You':'Assistant')+'</b><span>'+esc(c.preview||'…')+'</span></button>').join(''):'<p class="sx-updated" style="padding:12px">No chats yet.</p>';
+    if(cur)refreshChat()}
+  $('#ad-list').addEventListener('click',e=>{const b=e.target.closest('[data-sid]');if(b)openChat(b.dataset.sid)});
+  async function openChat(sid){cur=sid;history.replaceState(null,'','#chat='+sid);
+    document.querySelectorAll('#ad-list [data-sid]').forEach(b=>b.setAttribute('aria-current',b.dataset.sid===sid));
+    $('#ad-conv').innerHTML='<div class="ad-mode"><span id="ad-who"></span><button type="button" id="ad-bot"></button></div><div class="ad-msgs" id="ad-msgs"></div>'+
+      '<form class="ad-reply" id="ad-rf"><textarea name="t" rows="2" maxlength="1000" placeholder="Reply as Sam…" aria-label="Reply"></textarea><button class="sx-btn">Send</button></form>';
+    $('#ad-rf').addEventListener('submit',async e=>{e.preventDefault();const t=e.target.t.value.trim();if(!t)return;e.target.t.value='';
+      paint((await api('chat',{method:'POST',body:JSON.stringify({sid:cur,text:t})})).chat)});
+    $('#ad-rf').t.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#ad-rf').requestSubmit()}});
+    $('#ad-bot').addEventListener('click',async()=>{paint((await api('chat',{method:'POST',body:JSON.stringify({sid:cur,bot:!$('#ad-bot').dataset.owner?false:true})})).chat)});
+    refreshChat()}
+  async function refreshChat(){if(!cur)return;try{paint((await api('chat?sid='+cur)).chat)}catch(e){}}
+  function paint(c){const box=$('#ad-msgs');if(!box)return;const atEnd=box.scrollTop+box.clientHeight>=box.scrollHeight-20;
+    box.innerHTML=c.msgs.map(m=>'<div class="ad-m '+m.r+'">'+esc(m.c)+'<small>'+(m.r==='user'?'Customer':m.r==='bot'?'Assistant':'You')+' · '+when(m.t)+'</small></div>').join('')||'<p class="sx-updated">No messages.</p>';
+    if(atEnd)box.scrollTop=1e6;
+    $('#ad-who').textContent=c.owner?'You are answering this chat. The assistant is paused.':'The assistant is answering. Reply to take over.';
+    const b=$('#ad-bot');b.dataset.owner=c.owner?'1':'';b.textContent=c.owner?'Let assistant reply':'Pause assistant'}
+  start();
+})();
+</script>
+</body>
+</html>

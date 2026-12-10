@@ -8,6 +8,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preload" href="/assets/fonts/azeret-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/settings.js"></script>
 <script src="/assets/site.js"></script>
 </head>
 <body>
@@ -76,7 +77,7 @@
       const sizesIn=inCart.filter(l=>l.id===p.id).map(l=>l.size);
       const sel=pick[p.id]||(p.sizes.find(z=>z==='M'&&!sizesIn.includes(z))||p.sizes.find(z=>!sizesIn.includes(z))||'M');pick[p.id]=sel;
       return '<div class="cp-card'+(sizesIn.length?' in':'')+'">'+(sizesIn.length?'<span class="incart">In cart: '+sizesIn.map(esc).join(', ')+'</span>':'')+
-        '<div class="sx-thumb">Image</div><div><b>'+esc(p.name)+'</b><div class="pr">'+money(p.price)+(p.was?'<s>'+money(p.was)+'</s>':'')+'</div></div>'+
+        SIXXO.thumbHTML(p)+'<div><b>'+esc(p.name)+'</b><div class="pr">'+money(p.price)+(p.was?'<s>'+money(p.was)+'</s>':'')+'</div></div>'+
         '<div class="cp-sizes" role="radiogroup" aria-label="Size for '+esc(p.name)+'">'+p.sizes.map(z=>'<button role="radio" aria-checked="'+(z===sel)+'" data-pid="'+p.id+'" data-z="'+z+'">'+z+'</button>').join('')+'</div>'+
         '<button class="cp-add" data-add="'+p.id+'">+ Add size '+esc(sel)+'</button></div>';
     }).join('');
