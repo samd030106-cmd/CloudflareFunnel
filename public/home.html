@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sixxo</title>
+<meta name="description" content="Sixxo: streetwear from Malaysia and Singapore, shipped to the UK, US and EU.">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/azeret-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/settings.js"></script>
+<script src="/assets/site.js"></script>
+</head>
+<body data-no-footer>
+<style>
+.hm{position:relative;min-height:calc(100dvh - 65px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px 56px;gap:6px;overflow:hidden;isolation:isolate;color:#f4f4f1}
+.hm-bg{position:absolute;inset:0;z-index:-2;background:#111 url(/assets/home-bg.jpg) center/cover no-repeat}
+/* No CSS filter or scale on the video: the blur is baked into the file, and a live blur on a full-screen video is what made desktops lag. */
+.hm-bg video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .8s}
+.hm-bg video.on{opacity:1}
+.hm::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.62) 60%,rgba(0,0,0,.8))}
+.hm .sx-mark{height:clamp(180px,38vh,340px);color:#fff;filter:drop-shadow(0 4px 24px rgba(0,0,0,.5));animation:hmIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hmIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.hm .tag{color:rgba(255,255,255,.75);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:22px 0 26px;padding-left:.2em}
+.hm nav{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hm nav a{color:#fff;text-decoration:none;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:13px;padding:10px 4px 8px;padding-left:calc(4px + .08em);border-bottom:1px solid transparent;transition:border-color .2s,opacity .2s;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hm nav a:hover,.hm nav a:focus-visible{border-color:#fff}
+.hm nav a.primary{font-weight:700;border-color:rgba(255,255,255,.7);margin-top:8px}
+.hm .gift{margin-top:26px;font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.7)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.hm-bg video{display:none}}
+</style>
+<main class="hm">
+  <div class="hm-bg" aria-hidden="true">
+    <video muted playsinline loop preload="none" poster="/assets/home-bg.jpg" disablepictureinpicture>
+      <source src="/assets/home-bg.mp4" type="video/mp4">
+      <source src="/assets/home-bg.webm" type="video/webm">
+    </video>
+  </div>
+  <h1 class="sr">Sixxo</h1>
+  <span class="sx-mark" role="img" aria-label="Sixxo logo"></span>
+  <p class="tag" data-text="tagline">Malaysia · Singapore · Worldwide</p>
+  <nav aria-label="Home">
+    <a href="/contact">Contact us</a>
+    <a href="/shipping-returns">Shipping &amp; Returns</a>
+    <a class="primary" href="/shop">Shop</a>
+  </nav>
+  <p class="gift">🎁 Every order unlocks a free secret gift</p>
+</main>
+<script>
+/* Start the muted background video only after the page has loaded, and skip it for reduced motion or data saver. */
+(function(){var v=document.querySelector('.hm-bg video');if(!v)return;
+  var c=navigator.connection;if((c&&c.saveData)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  function go(){v.muted=true;v.preload='auto';v.addEventListener('playing',function(){v.classList.add('on')},{once:true});var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  if(document.readyState==='complete')go();else window.addEventListener('load',go);
+  /* Pause while the tab is in the background so it isn't decoding frames nobody sees. */
+  document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else if(v.preload==='auto'){var p=v.play();if(p&&p.catch)p.catch(function(){})}});
+})();
+</script>
+</body>
+</html>

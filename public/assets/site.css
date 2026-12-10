@@ -1,0 +1,215 @@
+/* Font: Azeret Mono (SIL Open Font License, see /assets/fonts/OFL.txt), self-hosted for speed */
+@font-face{font-family:"Azeret Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/azeret-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Azeret Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/azeret-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Azeret Mono";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/azeret-mono-latin-700-normal.woff2) format("woff2")}
+/* Sixxo shared chrome: header, burger menu, cart drawer, gift bar, WhatsApp chat, footer, content pages.
+   Design tokens match the shop page so every page looks like one site. */
+:root{--bg:#fff;--surface:#f6f6f4;--ink:#111;--muted:#6b6b66;--line:#e4e4df;--accent:#111;--accent-ink:#fff;--warn:#b42318;--ok:#157f3b;--r:6px;--wa:#25d366;--gift:#e0a526;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--surface:#1b1b1a;--ink:#f4f4f1;--muted:#a1a19b;--line:#2e2e2b;--accent:#f4f4f1;--accent-ink:#111;--warn:#ff8a7a;--ok:#5fd18a;--gift:#f2c14e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111;--surface:#1b1b1a;--ink:#f4f4f1;--muted:#a1a19b;--line:#2e2e2b;--accent:#f4f4f1;--accent-ink:#111;--warn:#ff8a7a;--ok:#5fd18a;--gift:#f2c14e;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Azeret Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+[hidden]{display:none!important}
+.sx-lock{overflow:hidden}
+
+/* Logo: the uploaded mark is used as a mask, so it is white on dark and black on light automatically. */
+.sx-mark{display:inline-block;background:currentColor;-webkit-mask:url(/assets/sixxo-logo-white.png) center/contain no-repeat;mask:url(/assets/sixxo-logo-white.png) center/contain no-repeat;aspect-ratio:240/458}
+
+/* Sticky top: optional ribbon + header */
+.sx-top{position:sticky;top:0;z-index:40;background:var(--bg)}
+.sx-top .ribbon{position:static}
+.sx-head{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;height:64px;padding:0 8px;border-bottom:1px solid var(--line);max-width:1040px;margin:0 auto}
+.sx-headwrap{border-bottom:1px solid var(--line)}
+.sx-headwrap .sx-head{border-bottom:0}
+.sx-ib{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:10px;position:relative;color:var(--ink);text-decoration:none}
+.sx-ib:hover{background:var(--surface)}
+.sx-ib svg{width:22px;height:22px;stroke-width:1.5}
+.sx-brand{justify-self:center;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.1em;font-size:15px;text-transform:uppercase}
+.sx-brand .sx-mark{height:38px}
+.sx-count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;display:grid;place-items:center;line-height:1}
+.sx-count.pop{animation:sxPop .4s ease}
+@keyframes sxPop{50%{transform:scale(1.35)}}
+
+/* Overlay + drawers */
+.sx-scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.sx-scrim.on{opacity:1;pointer-events:auto}
+.sx-drawer{position:fixed;top:0;bottom:0;z-index:61;width:min(400px,92vw);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 40px rgba(0,0,0,.3);padding-bottom:env(safe-area-inset-bottom,0px)}
+.sx-drawer.left{left:0;transform:translateX(-102%)}
+.sx-drawer.right{right:0;transform:translateX(102%)}
+.sx-drawer.on{transform:none}
+.sx-dhead{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line);font-weight:800;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.sx-dbody{flex:1;overflow-y:auto;padding:16px 20px}
+.sx-nav a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.sx-nav a[aria-current="page"]{color:var(--muted)}
+.sx-nav a::after{content:"›";color:var(--muted);font-size:18px}
+.sx-nav.small a{font-size:13px;font-weight:400;padding:10px 0;color:var(--muted);letter-spacing:.02em;text-transform:none}
+.sx-nav.small a::after{content:none}
+.sx-navlabel{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:24px 0 4px}
+
+/* Gift progress bar */
+.sx-gift{position:relative;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;background:var(--surface);overflow:hidden}
+.sx-gift.won{border-color:var(--gift)}
+.sx-gift .gtop{display:flex;align-items:center;gap:12px}
+.sx-gift .gico{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-size:20px;transition:transform .3s}
+.sx-gift.won .gico{background:var(--gift);border-color:var(--gift);animation:sxWiggle 1.2s ease .1s}
+@keyframes sxWiggle{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg) scale(1.15)}30%{transform:rotate(12deg) scale(1.15)}45%{transform:rotate(-8deg)}60%{transform:rotate(5deg)}}
+.sx-gift .gtxt{font-size:14px;line-height:1.3}
+.sx-gift .gtxt b{display:block;font-size:15px}
+.sx-gift .gtxt small{color:var(--muted)}
+.sx-gift .gbar{height:4px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden;position:relative}
+.sx-gift .gfill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--ink),var(--gift));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.sx-gift.won .gfill{background:linear-gradient(90deg,var(--gift),#ffd978,var(--gift));background-size:200% 100%;animation:sxShine 2.4s linear infinite}
+@keyframes sxShine{to{background-position:-200% 0}}
+.sx-gift .gsteps{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+.sx-confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+
+/* Cart lines (drawer + cart page) */
+.sx-line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.sx-thumb{aspect-ratio:1;border-radius:3px;background:linear-gradient(135deg,var(--surface),var(--line));display:grid;place-items:center;color:var(--muted);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.sx-line b{display:block;font-size:15px}
+.sx-line small{color:var(--muted);font-size:13px}
+.sx-qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:3px;margin-top:6px}
+.sx-qty button{width:32px;height:32px;border:0;background:none;font-weight:700}
+.sx-qty span{min-width:22px;text-align:center;font-size:14px;font-weight:700}
+.sx-rm{border:0;background:none;color:var(--muted);font-size:12px;text-decoration:underline;padding:6px 0}
+.sx-lp{text-align:right;font-weight:700;font-size:15px}
+.sx-empty{text-align:center;color:var(--muted);padding:28px 0}
+.sx-dfoot{border-top:1px solid var(--line);padding:14px 20px 16px}
+.sx-row{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.sx-row.tot{font-weight:800;font-size:17px}
+.sx-note{color:var(--muted);font-size:12px;margin:4px 0 0}
+.sx-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:3px;border:1px solid var(--accent);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:10px;text-decoration:none;background:var(--accent);color:var(--accent-ink);transition:opacity .15s,background .15s,color .15s}
+.sx-btn:hover{opacity:.88}
+.sx-btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.sx-btn.alt:hover{border-color:var(--ink);opacity:1}
+.sx-btn.wa{background:var(--wa);border-color:var(--wa);color:#073b1d}
+.sx-btn:disabled,.sx-btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
+/* Footer */
+.sx-foot{border-top:1px solid var(--line);margin-top:40px;padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:13px}
+.sx-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:12px}
+.sx-foot a{color:var(--muted);text-decoration:none;letter-spacing:.04em}
+.sx-foot a:hover{color:var(--ink);text-decoration:underline}
+
+/* WhatsApp chat widget */
+.sx-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;width:54px;height:54px;border-radius:50%;border:0;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:transform .15s}
+.sx-fab:hover{transform:scale(1.06)}
+.sx-fab svg{width:30px;height:30px}
+.sx-fab .dot{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:99px;background:#ef2d2d;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg);animation:sxPulse 2s infinite}
+@keyframes sxPulse{0%{box-shadow:0 0 0 0 rgba(239,45,45,.6)}70%{box-shadow:0 0 0 10px rgba(239,45,45,0)}100%{box-shadow:0 0 0 0 rgba(239,45,45,0)}}
+@media(max-width:480px){.sx-fab{width:50px;height:50px}.sx-fab svg{width:27px;height:27px}}
+.sx-chat{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:56;width:min(360px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 110px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.35);overflow:hidden;transform-origin:bottom right;transition:transform .2s,opacity .2s}
+.sx-chat:not(.on){transform:scale(.9) translateY(10px);opacity:0;pointer-events:none;visibility:hidden}
+@media(max-width:480px){.sx-chat{right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
+.sx-chead{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:#075e54;color:#fff}
+.sx-av{width:38px;height:38px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;flex:none;position:relative}
+.sx-av .sx-mark{height:24px}
+.sx-av::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:var(--wa);border:2px solid #075e54}
+.sx-chead .who{flex:1;line-height:1.2}
+.sx-chead .who b{display:block;font-size:15px}
+.sx-chead .who small{opacity:.85;font-size:12px}
+.sx-chead button{color:#fff;border:0;background:none;width:36px;height:36px;border-radius:8px;font-size:20px}
+.sx-chead button:hover{background:rgba(255,255,255,.12)}
+.sx-cbody{flex:1;overflow-y:auto;padding:14px;background:var(--surface);display:flex;flex-direction:column;gap:8px;min-height:200px}
+.sx-msg{max-width:85%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4;white-space:pre-wrap;word-wrap:break-word}
+.sx-msg.them{background:var(--bg);border:1px solid var(--line);align-self:flex-start;border-top-left-radius:4px}
+.sx-msg.me{background:#d9fdd3;color:#111;align-self:flex-end;border-top-right-radius:4px}
+.sx-msg.typing{color:var(--muted);font-style:italic}
+.sx-opts{display:grid;gap:8px;margin-top:4px}
+.sx-opt{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+.sx-opt:hover{border-color:var(--ink)}
+.sx-opt small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.sx-opt .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--wa);color:#fff}
+.sx-opt .ic.sam{background:#111;color:#fff}
+.sx-cform{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--bg)}
+.sx-cform input{flex:1;min-height:42px;border:1.5px solid var(--line);border-radius:99px;padding:0 14px;background:var(--bg);font-size:16px}
+.sx-cform button{width:42px;height:42px;border-radius:50%;border:0;background:#075e54;color:#fff;display:grid;place-items:center}
+.sx-cfoot{font-size:11px;color:var(--muted);text-align:center;padding:0 10px 8px;background:var(--bg)}
+.sx-cfoot a{color:inherit}
+
+/* Content pages (home, contact, shipping & returns, policies, cart) */
+.sx-wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.sx-page{max-width:760px;margin:0 auto;padding:28px 16px 8px}
+.sx-page h1{font-size:clamp(22px,4vw,30px);letter-spacing:.07em;text-transform:uppercase;font-weight:600;line-height:1.2;margin:12px 0 18px}
+.sx-page h2{font-size:14px;margin:32px 0 8px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.sx-page h3{font-size:16px;margin:20px 0 6px}
+.sx-page p,.sx-page li{color:var(--ink);opacity:.92}
+.sx-page .lead{color:var(--muted);font-size:17px;margin-top:-6px}
+.sx-page a{color:var(--ink)}
+.sx-page table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+.sx-page th,.sx-page td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+.sx-page th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sx-card{background:var(--surface);border-radius:var(--r);padding:18px;margin:14px 0}
+.sx-updated{color:var(--muted);font-size:13px}
+.sx-policies{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.sx-policies a{display:block;padding:14px;border:1px solid var(--line);border-radius:3px;text-decoration:none;font-weight:500;font-size:13px}
+.sx-policies a:hover{border-color:var(--ink)}
+
+/* Cart recommendations strip */
+.sx-recs{margin:0 -20px 12px;padding:0 0 2px}
+.sx-recs-h{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 20px 8px}
+.sx-recs-track{display:flex;gap:10px;overflow-x:auto;padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+.sx-recs-track::-webkit-scrollbar{display:none}
+.sx-rec{flex:0 0 236px;display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:3px;padding:8px;background:var(--bg)}
+.sx-rec .ri{min-width:0}
+.sx-rec b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-rec small{color:var(--muted);font-size:12px}
+.sx-rec s{opacity:.7}
+.sx-rec .rr{display:flex;gap:6px;margin-top:6px}
+.sx-rec select{min-height:30px;border:1px solid var(--line);border-radius:3px;background:var(--bg);font-size:12px;padding:0 4px}
+.sx-rec button{flex:1;min-height:30px;border:0;border-radius:3px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+/* Smoother interactions */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.sx-btn,.sx-ib,.sx-opt,.sx-rec button,.sx-qty button,.sx-fab{transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .15s,background .15s,color .15s,border-color .15s}
+.sx-btn:active,.sx-ib:active,.sx-opt:active,.sx-rec button:active,.sx-qty button:active{transform:scale(.97)}
+.sx-fab:active{transform:scale(.92)}
+.sx-line{animation:sxIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sxIn{from{opacity:0;transform:translateY(6px)}}
+/* Product thumbnails on white */
+.sx-thumb.img{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.sx-thumb img{width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+/* Drag the recommendations with the mouse */
+@media (hover:hover) and (pointer:fine){.sx-recs-track{cursor:grab}.sx-recs-track.dragging{cursor:grabbing;user-select:none}.sx-recs-track.dragging *{pointer-events:none}}
+.sx-recs-track img{-webkit-user-drag:none;user-select:none}
+/* Little gift under the subtotal */
+.sx-giftline{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:6px 0 2px}
+.sx-giftbox{position:relative;width:26px;height:26px;flex:none}
+.sx-giftbox .box{position:absolute;left:3px;right:3px;bottom:0;height:15px;background:var(--gift);border-radius:2px}
+.sx-giftbox .box::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#ef2d2d}
+.sx-giftbox .lid{position:absolute;left:1px;right:1px;top:7px;height:6px;background:var(--gift);border-radius:2px;filter:brightness(1.1);transform-origin:20% 100%;animation:sxLid 2.6s ease-in-out infinite}
+.sx-giftbox .lid::after{content:"";position:absolute;left:50%;top:-5px;width:10px;height:6px;margin-left:-5px;border:2px solid #ef2d2d;border-bottom:0;border-radius:6px 6px 0 0}
+.sx-giftbox .sp{position:absolute;font-style:normal;font-size:9px;color:var(--gift);opacity:0;animation:sxSpark 2.6s ease-out infinite}
+.sx-giftbox .s1{left:-4px;top:0}.sx-giftbox .s2{right:-5px;top:-3px;animation-delay:.15s}.sx-giftbox .s3{left:10px;top:-9px;animation-delay:.3s}
+@keyframes sxLid{0%,55%,100%{transform:none}65%{transform:translateY(-5px) rotate(-14deg)}75%{transform:translateY(-2px) rotate(-6deg)}85%{transform:none}}
+@keyframes sxSpark{0%,60%{opacity:0;transform:translateY(4px) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translateY(-8px) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.sx-giftbox *{animation:none!important}}
+/* Collapsible Help in the menu */
+.sx-help{margin-top:8px;border-bottom:1px solid var(--line)}
+.sx-help summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:14px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.sx-help summary::-webkit-details-marker{display:none}
+.sx-help summary::after{content:"+";font-size:18px;color:var(--muted);transition:transform .2s}
+.sx-help[open] summary::after{transform:rotate(45deg)}
+.sx-help nav{padding-bottom:8px;animation:sxIn .25s ease}
+.sx-help + .sx-btn{margin-top:18px}
+.sx-msg.owner{border-color:var(--ok)}
+/* Mobile polish */
+@media (max-width:480px){
+  .sx-drawer{width:100vw}
+  .sx-dbody{padding:14px 16px}.sx-dfoot{padding:12px 16px 14px}
+  .sx-recs{margin:0 -16px 10px}.sx-recs-h{padding:0 16px 8px}.sx-recs-track{padding:0 16px}
+  .sx-rec{flex-basis:220px}
+  .sx-page{padding:20px 16px 8px}
+  .sx-chat{width:calc(100vw - 16px);right:8px}
+}
+
+/* Smoother taps: a soft press-in plus a quick ripple on buttons and links that act like buttons. */
+.btn,.chip,.sx-btn,.sx-ib,.sg-open,.cm-t,.opt{-webkit-tap-highlight-color:transparent}
+.btn,.chip{transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s,border-color .2s,opacity .2s,box-shadow .2s}
+.sx-press{transform:scale(.965)!important;transition-duration:.08s!important}
+.sx-ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.18;transform:scale(0);animation:sxRipple .55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes sxRipple{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sx-ripple{display:none}.sx-press{transform:none!important}}

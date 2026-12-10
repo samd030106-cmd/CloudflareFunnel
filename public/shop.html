@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop · Sixxo</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/azeret-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/settings.js"></script>
+<script src="/assets/site.js"></script>
+<style>
+:root{--bg:#fff;--surface:#f6f6f4;--ink:#111;--muted:#6b6b66;--line:#e4e4df;--accent:#111;--accent-ink:#fff;--warn:#b42318;--ok:#157f3b;--r:6px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--surface:#1b1b1a;--ink:#f4f4f1;--muted:#a1a19b;--line:#2e2e2b;--accent:#f4f4f1;--accent-ink:#111;--warn:#ff8a7a;--ok:#5fd18a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111;--surface:#1b1b1a;--ink:#f4f4f1;--muted:#a1a19b;--line:#2e2e2b;--accent:#f4f4f1;--accent-ink:#111;--warn:#ff8a7a;--ok:#5fd18a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Azeret Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+/* ribbon */
+.ribbon{background:var(--ink);color:var(--bg);text-align:center;font-size:13px;font-weight:600;padding:9px 12px;letter-spacing:.01em}
+.ribbon b{font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);border-radius:6px;padding:1px 7px;margin-left:6px}
+header.top{display:flex;justify-content:center;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:.08em;font-size:15px;text-transform:uppercase;cursor:pointer}
+h1{font-size:clamp(20px,3.4vw,26px);line-height:1.2;margin:22px 0 6px;letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+/* shop */
+.opts{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.opts{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.opts{grid-template-columns:repeat(4,1fr)}}
+.opt{min-width:0}.opt>*{min-width:0}
+.ph.img{background:#fff;position:relative;overflow:hidden}
+.ph.img::after{content:"";position:absolute;left:18%;right:18%;bottom:7%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);z-index:0;transform:scaleX(var(--shx,1));transition:transform .1s linear}
+.spin{perspective:1100px;touch-action:pan-y;cursor:grab}
+.spin.grab{cursor:grabbing}
+.spin .obj{position:absolute;inset:6%;transform-style:preserve-3d;will-change:transform;z-index:1}
+.spin .obj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.spin .obj img.mid{filter:brightness(.3) saturate(.5);backface-visibility:visible;-webkit-backface-visibility:visible}
+.spin-hint{position:absolute;right:10px;bottom:8px;z-index:2;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#777;background:rgba(255,255,255,.85);padding:3px 7px;border-radius:2px;pointer-events:none}
+.story{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.story h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;font-weight:700}
+.story p{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6}
+.story ul{list-style:none;padding:0;margin:0 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px}
+.story li::before{content:"✦ ";color:var(--gift)}
+.story details{border:1px solid var(--line);border-radius:3px;margin-top:8px}
+.story summary{cursor:pointer;list-style:none;padding:12px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;display:flex;justify-content:space-between}
+.story summary::-webkit-details-marker{display:none}
+.story summary::after{content:"+";color:var(--muted);transition:transform .2s}
+.story details[open] summary::after{transform:rotate(45deg)}
+.story .in{padding:0 14px 14px;animation:fadeUp .3s ease}
+.story svg{display:block;width:100%;height:auto;border-radius:3px;margin:4px 0 10px}
+.cm-arc{stroke-dasharray:4 6;animation:cmDash 1.4s linear infinite}
+@keyframes cmDash{to{stroke-dashoffset:-20}}
+.cm-pulse{transform-box:fill-box;transform-origin:center;animation:cmPulse 1.8s ease-out infinite}
+@keyframes cmPulse{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+.cm-sun{transform-box:fill-box;transform-origin:center;animation:cmSun 12s linear infinite}
+@keyframes cmSun{to{transform:rotate(360deg)}}
+.cm-sway{transform-box:fill-box;transform-origin:50% 100%;animation:cmSway 3.2s ease-in-out infinite alternate}
+@keyframes cmSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.cm-water{animation:cmWater 3s linear infinite;stroke-dasharray:6 10}
+@keyframes cmWater{to{stroke-dashoffset:-32}}
+[data-view]:not([hidden]){animation:fadeUp .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.btn,.chip,.opt{transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .15s,background .15s,color .15s,opacity .15s}
+.btn:active,.chip:active{transform:scale(.97)}
+.opt:active{transform:scale(.99)}
+@media (prefers-reduced-motion:reduce){[data-view]:not([hidden]),.cm-arc,.cm-pulse,.cm-sun,.cm-sway,.cm-water{animation:none}}
+.opt.test .ph{background:repeating-linear-gradient(45deg,var(--surface) 0 10px,var(--line) 10px 20px)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:middle;color:var(--muted)}
+.opt{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);padding:10px;display:grid;gap:8px;text-align:left;transition:border-color .15s}
+.opt[aria-checked="true"]{border-color:var(--ink)}
+.opt .tick{position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);display:none;place-items:center;font-size:13px;z-index:2}
+.opt[aria-checked="true"] .tick{display:grid}
+.ph{aspect-ratio:1/1;border-radius:3px;background:linear-gradient(135deg,var(--surface),var(--line));display:grid;place-items:center;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+@media(max-width:639px){.opt{grid-template-columns:96px 1fr;align-items:center}.opt .ph{aspect-ratio:1/1}}
+.title{font-weight:600;letter-spacing:.02em;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.price{color:var(--muted);font-size:14px}
+.price s{margin-left:6px;opacity:.7}
+.label{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin:18px 0 8px;display:flex;justify-content:space-between}
+.label a{color:var(--muted);font-weight:500;text-decoration:underline;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-width:48px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:var(--bg);font-weight:500;font-size:14px}
+.chip[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:3px;border:0;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.apple{background:#000;color:#fff;border:1px solid #333}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);text-decoration:none}
+.btn.gpay{background:#fff;color:#111;border:1.5px solid #cfcfca}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin-top:10px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.trust{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:14px 0 24px}
+.shopbox{max-width:560px;margin:0 auto}
+@media(min-width:640px){.shopbox{max-width:none}.shopbox .cta{max-width:420px;margin:0 auto}}
+/* product */
+.pdp{display:grid;gap:12px;padding-top:10px}
+@media(min-width:800px){.pdp{grid-template-columns:1.1fr 1fr;gap:32px;align-items:start;padding-top:24px}}
+.back{background:none;border:0;color:var(--muted);font-size:14px;padding:6px 0}
+.car{display:flex;overflow:hidden;gap:8px;scrollbar-width:none;border-radius:var(--r)}
+.car::-webkit-scrollbar{display:none}
+.car .ph{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1;max-height:38dvh;width:100%}
+@media(min-width:800px){.car .ph{max-height:none}}
+.pdp h1{margin:2px 0;font-size:20px}
+.pdp .desc{font-size:13px;color:var(--muted);margin:2px 0 0}
+.pdp .label{margin:8px 0 6px}
+.pdp .btn{min-height:48px;margin-top:8px}
+.pdp .chip{min-height:40px}
+.stars{font-size:12px;color:var(--muted)}
+/* checkout */
+.co{display:grid;gap:20px;padding:16px 0 40px}
+.co .sum .mini{padding:8px 0;border-bottom:1px solid var(--line)}
+.co .sum .mini:last-of-type{border-bottom:0}
+.co .sum [data-gift]{margin-bottom:12px}
+.editcart{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px 0}
+@media(min-width:860px){.co{grid-template-columns:1.2fr 1fr;gap:40px}.co .sum{position:sticky;top:110px;align-self:start;order:2}}
+.co h2{font-size:13px;margin:24px 0 10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.fld{display:grid;gap:4px;margin-bottom:10px}
+.fld label{font-size:13px;font-weight:600}
+.fld input,.fld select{min-height:48px;border:1px solid var(--line);border-radius:3px;font-size:16px;padding:0 12px;background:var(--bg);width:100%}
+.row2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.row3{display:grid;gap:10px;grid-template-columns:1.2fr 1fr 1fr}
+.ship{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:3px;padding:12px;margin-bottom:8px;cursor:pointer;position:relative}
+.ship:has(input:checked){border-color:var(--ink);background:var(--surface)}
+.ship input{accent-color:var(--ink);width:20px;height:20px}
+.ship .t{flex:1}.ship .t small{display:block;color:var(--muted)}
+.badge{position:absolute;top:-9px;right:12px;background:var(--ok);color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:2px}
+.ins{display:flex;gap:12px;align-items:flex-start;border:1px dashed var(--line);border-radius:3px;padding:12px;margin:4px 0 8px;cursor:pointer}
+.ins:has(input:checked){border-style:solid;border-color:var(--ink);background:var(--surface)}
+.ins input{accent-color:var(--ink);width:20px;height:20px;margin:2px 0 0;flex:none}
+.ins .t{flex:1}.ins .t small{display:block;color:var(--muted);font-size:13px}
+.saved{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:3px;padding:12px;margin-bottom:6px;font-size:14px}
+.saved small{display:block;color:var(--muted)}
+.saved button{background:none;border:0;text-decoration:underline;color:var(--muted);font-size:13px}
+.sum{background:var(--surface);border-radius:var(--r);padding:16px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}
+.line.tot{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:800;font-size:18px}
+.mini{display:flex;gap:12px;align-items:center}.mini .ph{width:60px;flex:none;aspect-ratio:1;font-size:9px}
+.err{color:var(--warn);font-size:13px;min-height:18px}
+#whop-mount{margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
+#ac{position:absolute;left:0;right:0;top:100%;z-index:15;background:var(--bg);border:1px solid var(--line);border-radius:3px;margin-top:4px;box-shadow:0 8px 24px rgba(0,0,0,.15);overflow:hidden}
+#ac button{display:block;width:100%;text-align:left;padding:12px;border:0;border-bottom:1px solid var(--line);background:none;font-size:14px;min-height:44px}
+#ac button:hover,#ac button:focus{background:var(--surface)}
+[hidden]{display:none!important}
+#paybox{margin-top:8px;scroll-margin-top:70px}
+#ac .em{padding:12px;font-size:13px;color:var(--muted)}
+.skel{background:var(--surface);color:var(--muted);border:1px dashed var(--line);font-weight:600;font-size:14px}
+.xhost{min-height:52px;margin-top:10px;position:relative}
+.xguard{position:absolute;inset:0;z-index:3;background:transparent;border:0;cursor:pointer}
+/* Shipping insurance popup */
+.insm{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.6);animation:insFade .2s ease}
+@keyframes insFade{from{opacity:0}}
+.insm-card{position:relative;width:min(400px,100%);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:26px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:insUp .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes insUp{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.insm-rec{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:2px;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.insm-rec svg{width:12px;height:12px}
+.insm-ico{width:140px;height:92px;margin:4px auto 6px;color:var(--ink)}
+.insm-ico .van{animation:insBob .6s ease-in-out infinite alternate}
+.insm-ico .road{stroke-dasharray:10 8;animation:insRoad .5s linear infinite}
+.insm-ico .wheel{transform-box:fill-box;transform-origin:center;animation:insSpin .5s linear infinite}
+.insm-ico .shield{transform-box:fill-box;transform-origin:center;animation:insShield 2s ease-in-out infinite}
+.insm-ico .tick{stroke-dasharray:20;stroke-dashoffset:20;animation:insTick .5s .45s ease forwards}
+@keyframes insBob{to{transform:translateY(-1.5px)}}
+@keyframes insRoad{to{stroke-dashoffset:-18}}
+@keyframes insSpin{to{transform:rotate(360deg)}}
+@keyframes insShield{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes insTick{to{stroke-dashoffset:0}}
+.insm h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin:6px 0 6px;font-weight:700}
+.insm p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.insm ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px;text-align:left;font-size:13px}
+.insm li{display:flex;gap:8px;align-items:center}
+.insm li::before{content:"✓";color:var(--ok);font-weight:700}
+.insm .btn{margin-top:4px}
+.insm-no{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:12px 8px 4px;width:100%}
+@media (prefers-reduced-motion:reduce){.insm *,.insm{animation:none!important}.insm-ico .tick{stroke-dashoffset:0}}
+/* Size guide */
+.sg-open{display:inline-flex;align-items:center;gap:8px;margin:10px 0 2px;padding:6px 0;background:none;border:0;color:var(--ink);font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid transparent;transition:border-color .2s,opacity .2s}
+.sg-open:hover{border-bottom-color:currentColor}
+.sg-open svg{width:22px;height:12px}
+.sgm{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);animation:insFade .2s ease}
+.sgm[hidden]{display:none}
+.sgm-card{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:insUp .35s cubic-bezier(.2,.9,.3,1.2)}
+.sgm h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 2px;font-weight:700}
+.sgm .sub{color:var(--muted);font-size:12px;margin:0}
+.sgm-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer}
+.sg-stage{perspective:700px;display:grid;place-items:center;height:200px;margin:6px 0 4px}
+.sg-tee{width:210px;height:200px;transform-style:preserve-3d;animation:sgTurn 5s ease-in-out infinite alternate}
+@keyframes sgTurn{from{transform:rotateY(-32deg) rotateX(4deg)}to{transform:rotateY(32deg) rotateX(-2deg)}}
+.sg-tee .ar{stroke:#3b82f6;stroke-width:2.2;fill:none;stroke-dasharray:4 4;animation:sgDash 1.2s linear infinite}
+.sg-tee .hd{fill:#3b82f6}
+.sg-tee .bub circle{fill:#3b82f6}.sg-tee .bub text{fill:#fff;font:700 12px/1 "Azeret Mono",monospace;text-anchor:middle;dominant-baseline:central}
+.sg-tee .bub{transform-box:fill-box;transform-origin:center;animation:sgPop 2.4s ease-in-out infinite}
+.sg-tee .bub.b{animation-delay:.8s}.sg-tee .bub.c{animation-delay:1.6s}
+@keyframes sgDash{to{stroke-dashoffset:-16}}
+@keyframes sgPop{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.18)}}
+.sg-unit{display:flex;gap:4px;justify-content:flex-end;margin:6px 0 8px}
+.sg-unit button{border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:11px;letter-spacing:.08em;padding:5px 10px;border-radius:3px;cursor:pointer;transition:background .2s,color .2s}
+.sg-unit button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sg-tbl{width:100%;border-collapse:collapse;font-size:12px;text-align:center}
+.sg-tbl{font-variant-numeric:tabular-nums}
+.sg-tbl th,.sg-tbl td{padding:9px 3px;border-bottom:1px solid var(--line)}
+.sg-tbl th:first-child,.sg-tbl td:first-child{text-align:left}
+@media (max-width:420px){.sg-tbl{font-size:11px}.sg-tbl td:first-child{font-size:10.5px;line-height:1.3}}
+.sg-tbl thead th{font-weight:700;letter-spacing:.06em}
+.sg-tbl .on{background:var(--surface);font-weight:700}
+.sg-tbl b{float:left;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#3b82f6;color:#fff;font-size:10px;margin-right:6px}
+.sgm .note{color:var(--muted);font-size:11px;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){.sg-tee,.sg-tee *{animation:none!important}}
+/* Community mosaic */
+.cm{margin-top:26px}
+.cm-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+.cm-h h2{margin:0}
+.cm-h small{color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.cm-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(34px,7vw,52px);gap:6px}
+.cm-t{position:relative;overflow:hidden;border-radius:4px;background:var(--surface);border:0;padding:0;cursor:zoom-in;transform-style:preserve-3d;
+  opacity:0;transform:translateY(18px) scale(.96);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.cm.in .cm-t{opacity:1;transform:none}
+.cm-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:opacity .9s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.cm-t img.nx{opacity:0}
+.cm.live .cm-t img{animation:cmDrift 14s ease-in-out infinite alternate}
+.cm.live .cm-t:nth-child(2n) img{animation-duration:17s;animation-direction:alternate-reverse}
+.cm.live .cm-t:nth-child(3n) img{animation-duration:20s}
+@keyframes cmDrift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.cm-t::after{content:"View";position:absolute;left:8px;bottom:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:2px;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+@media (hover:hover){.cm-t:hover{box-shadow:0 14px 30px rgba(0,0,0,.25);z-index:2}.cm-t:hover::after{opacity:1;transform:none}.cm-t:hover img{animation-play-state:paused}}
+.cm-t:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cm-t:nth-child(1){grid-column:1/3;grid-row:1/7}
+.cm-t:nth-child(2){grid-column:3;grid-row:1/4}
+.cm-t:nth-child(3){grid-column:3;grid-row:4/7}
+.cm-t:nth-child(4){grid-column:1;grid-row:7/11}
+.cm-t:nth-child(5){grid-column:2;grid-row:7/11}
+.cm-t:nth-child(6){grid-column:3;grid-row:7/11}
+.cm-t:nth-child(7){grid-column:1/3;grid-row:11/15}
+.cm-t:nth-child(8){grid-column:3;grid-row:11/15}
+.cm-t:nth-child(1){transition-delay:0s}.cm-t:nth-child(2){transition-delay:.06s}.cm-t:nth-child(3){transition-delay:.12s}.cm-t:nth-child(4){transition-delay:.18s}
+.cm-t:nth-child(5){transition-delay:.24s}.cm-t:nth-child(6){transition-delay:.3s}.cm-t:nth-child(7){transition-delay:.36s}.cm-t:nth-child(8){transition-delay:.42s}
+.cm.done .cm-t{transition:opacity .6s,transform .25s ease-out,box-shadow .3s;transition-delay:0s!important}
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.94);display:grid;grid-template-rows:auto 1fr auto;color:#fff;animation:insFade .2s ease;touch-action:none}
+.lb[hidden]{display:none}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:12px;letter-spacing:.1em}
+.lb-x,.lb-nav{background:none;border:0;color:#fff;cursor:pointer;width:44px;height:44px;font-size:26px;line-height:1;border-radius:50%;transition:background .2s}
+.lb-x:hover,.lb-nav:hover{background:rgba(255,255,255,.12)}
+.lb-stage{position:relative;overflow:hidden;display:grid;place-items:center}
+.lb-stage img{max-width:min(92vw,900px);max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;will-change:transform}
+.lb-stage img.drag{transition:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+.lb-nav.p{left:8px}.lb-nav.n{right:8px}
+.lb-strip{display:flex;gap:6px;justify-content:center;padding:10px;overflow-x:auto;scrollbar-width:none}
+.lb-strip button{flex:0 0 auto;width:40px;height:52px;border:0;padding:0;border-radius:3px;overflow:hidden;opacity:.45;cursor:pointer;transition:opacity .2s,transform .2s;background:#222}
+.lb-strip button.on{opacity:1;transform:translateY(-3px)}
+.lb-strip img{width:100%;height:100%;object-fit:cover}
+@media (max-width:639px){.lb-nav{display:none}}
+@media (prefers-reduced-motion:reduce){.cm-t,.cm-t img,.lb-stage img{transition:none!important;animation:none!important}.cm-t{opacity:1;transform:none}}
+
+
+.xhost .xmount{width:100%;min-height:48px}
+.xnote{color:var(--muted);font-size:12px;text-align:center;margin:8px 0 0}
+.xnote a{color:inherit;text-decoration:underline}
+.payv{max-width:560px;margin:0 auto;padding:12px 0 40px}
+.res{max-width:480px;margin:40px auto;text-align:center}
+.res .big{font-size:44px}
+.popup-root{position:fixed;inset:0;z-index:50;pointer-events:none}
+</style>
+<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
+</head>
+<body>
+<div class="ribbon" role="status">Limited stock — offer ends in <b id="timer">30:00</b></div>
+
+<main class="wrap">
+<!-- VIEW 1: SHOP -->
+<section data-view="shop" class="shopbox">
+  <h1>Choose your style</h1>
+  <p class="sub">Pick one, select your size, check out in seconds. Every order unlocks a free secret gift 🎁</p>
+  <div class="opts" role="radiogroup" aria-label="Product options" id="opts"></div>
+  <div class="cta">
+    <div class="label"><span id="size-label">Size</span><a data-go="product">Details</a></div>
+    <div class="chips" role="radiogroup" aria-label="Size" data-sizes></div>
+    <button class="btn primary" data-atc>Add to cart</button>
+    <div class="or">or pay faster</div>
+    <div class="xhost" data-xhost></div>
+  </div>
+  <div class="trust"><span>🔒 Secure checkout</span><span>↩ <a href="/shipping-returns" style="color:inherit">14-day returns</a></span><span>🚚 24–48h delivery to MY, SG &amp; UK</span></div>
+</section>
+
+<!-- VIEW 2: PRODUCT -->
+<section data-view="product" hidden>
+  <div class="pdp">
+    <div>
+      <button class="back" data-go="shop">‹ Back</button>
+      <div class="car" id="car"></div>
+    </div>
+    <div>
+      <div class="stars">★★★★★ 4.9 · 1,200+ reviews</div>
+      <h1 id="p-title">Product</h1>
+      <div class="price" id="p-price"></div>
+      <p class="desc" id="p-desc">Short product description goes here. Two lines max keeps the page inside one mobile screen.</p>
+      <div class="label"><span>Size</span></div>
+      <div class="chips" role="radiogroup" aria-label="Size" data-sizes></div>
+      <button type="button" class="sg-open" id="sg-open" aria-haspopup="dialog"><svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x=".7" y=".7" width="20.6" height="10.6" rx="1.5"/><path d="M5 1v4M9 1v6M13 1v4M17 1v6"/></svg>Size guide</button>
+      <button class="btn primary" data-atc>Add to cart</button>
+      <div class="xhost" data-xhost></div>
+      <section class="story" id="story" hidden>
+        <h2>Handmade in Chelsea</h2>
+        <p>Every 01 Tee is cut, sewn and finished by hand in Chelsea, London, by Sam Dixon. The boxy fit, the contrast stitching and the distressed appliqué on the back are worked in small batches, so no two pieces are exactly alike.</p>
+        <ul><li>100% organic cotton</li><li>Sourced responsibly</li><li>Hand-cut distressed appliqué</li><li>Sewn in Chelsea, London</li></ul>
+        <details>
+          <summary>The story of the cotton</summary>
+          <div class="in">
+            <svg viewBox="0 0 320 150" role="img" aria-label="Animated map from the Nile Delta in Egypt to Chelsea, London">
+              <rect width="320" height="150" fill="var(--surface)"/>
+              <g stroke="var(--line)" stroke-width=".6" opacity=".8"><path d="M0 30H320M0 60H320M0 90H320M0 120H320M40 0V150M100 0V150M160 0V150M220 0V150M280 0V150"/></g>
+              <path d="M0 84 C40 78 70 92 110 88 C150 84 170 96 210 92 C240 89 260 96 320 92 V104 C270 108 240 100 205 104 C170 108 150 98 110 102 C70 106 40 94 0 98Z" fill="#2f6fed" opacity=".22"/>
+              <path d="M48 14 l10 -6 l8 4 l-2 10 l6 8 l-4 10 l-12 2 l-6 -8 l2 -8z" fill="var(--line)"/>
+              <path d="M70 48 C110 40 150 46 190 56 L230 70 L210 80 L150 70 L90 66 Z" fill="var(--line)" opacity=".7"/>
+              <path d="M180 112 C210 104 250 106 300 114 L300 150 L170 150 Z" fill="var(--line)" opacity=".7"/>
+              <path class="cm-water" d="M262 150 C258 136 262 126 256 116" stroke="#2f6fed" stroke-width="2" fill="none"/>
+              <path class="cm-arc" d="M258 114 C230 40 120 0 62 26" stroke="#e11d2e" stroke-width="1.8" fill="none"/>
+              <circle class="cm-pulse" cx="258" cy="114" r="5" fill="#f2c14e"/>
+              <circle cx="258" cy="114" r="3.5" fill="#f2c14e"/>
+              <circle class="cm-pulse" cx="62" cy="26" r="5" fill="#e11d2e" style="animation-delay:.9s"/>
+              <circle cx="62" cy="26" r="3.5" fill="#e11d2e"/>
+              <circle r="3" fill="#e11d2e"><animateMotion dur="4s" repeatCount="indefinite" path="M258 114 C230 40 120 0 62 26"/></circle>
+              <text x="232" y="136" font-size="8" fill="var(--ink)" font-family="Azeret Mono,monospace">NILE DELTA</text>
+              <text x="70" y="20" font-size="8" fill="var(--ink)" font-family="Azeret Mono,monospace">CHELSEA, LONDON</text>
+            </svg>
+            <p>Some of the finest cotton on earth grows in Egypt’s Nile Delta. Rich river silt, long cloudless days and humid air drifting in off the Mediterranean let the plants grow extra-long fibres, the kind spinners call extra-long staple. Longer fibres twist into smoother, stronger yarn that gets softer with every wash instead of pilling.</p>
+            <svg viewBox="0 0 320 120" role="img" aria-label="Illustration of cotton fields along the Nile">
+              <defs><linearGradient id="cmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c66a"/><stop offset="1" stop-color="#f3e2b8"/></linearGradient></defs>
+              <rect width="320" height="120" fill="url(#cmSky)"/>
+              <g class="cm-sun"><circle cx="262" cy="34" r="14" fill="#fff4cf"/><path d="M262 10v-6M262 64v-6M238 34h-6M292 34h-6M245 17l-4-4M283 55l-4-4M245 51l-4 4M283 13l-4 4" stroke="#fff4cf" stroke-width="2"/></g>
+              <path d="M0 78 C80 66 160 84 320 70 V120 H0Z" fill="#8fae5a"/>
+              <path class="cm-water" d="M0 102 C90 92 180 112 320 96" stroke="#5b8de0" stroke-width="7" fill="none" opacity=".85"/>
+              <g fill="#5d7f35">
+                <g class="cm-sway"><path d="M40 92 V70" stroke="#5d7f35" stroke-width="2"/><circle cx="40" cy="68" r="6" fill="#fff"/><circle cx="34" cy="76" r="4" fill="#fff"/><circle cx="46" cy="77" r="4" fill="#fff"/></g>
+                <g class="cm-sway" style="animation-delay:.6s"><path d="M90 90 V66" stroke="#5d7f35" stroke-width="2"/><circle cx="90" cy="64" r="6" fill="#fff"/><circle cx="84" cy="72" r="4" fill="#fff"/><circle cx="96" cy="73" r="4" fill="#fff"/></g>
+                <g class="cm-sway" style="animation-delay:1.1s"><path d="M140 88 V64" stroke="#5d7f35" stroke-width="2"/><circle cx="140" cy="62" r="6" fill="#fff"/><circle cx="134" cy="70" r="4" fill="#fff"/><circle cx="146" cy="71" r="4" fill="#fff"/></g>
+                <g class="cm-sway" style="animation-delay:.3s"><path d="M190 86 V62" stroke="#5d7f35" stroke-width="2"/><circle cx="190" cy="60" r="6" fill="#fff"/><circle cx="184" cy="68" r="4" fill="#fff"/><circle cx="196" cy="69" r="4" fill="#fff"/></g>
+              </g>
+              <g fill="#3f5a22"><path d="M236 84 l4 -26 l4 26z"/><path d="M240 60 c-10 -4 -14 2 -16 6 c6 -4 10 -4 16 -6zM240 60 c10 -4 14 2 16 6 c-6 -4 -10 -4 -16 -6z"/></g>
+            </svg>
+            <p>We hold our cotton to that standard. It is 100% organic, grown without synthetic pesticides or fertilisers, and sourced responsibly before it reaches our workroom in Chelsea, where every tee is cut, stitched and finished by hand.</p>
+          </div>
+        </details>
+        <div class="cm" id="cm">
+          <div class="cm-h"><h2>Our community</h2><small>Tap to view</small></div>
+          <div class="cm-grid" id="cm-grid"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 3: CHECKOUT -->
+<section data-view="checkout" hidden>
+  <div class="co">
+    <div class="sum">
+      <div data-gift></div>
+      <div id="s-lines"></div>
+      <button type="button" class="editcart" data-sx="cart">Edit cart</button>
+      <div style="margin-top:8px">
+        <div class="line"><span>Subtotal</span><span id="s-sub"></span></div>
+        <div class="line"><span>Shipping</span><span id="s-ship"></span></div>
+        <div class="line" id="s-ins-row" hidden><span>Shipping insurance</span><span id="s-ins"></span></div>
+        <div class="line tot"><span>Total</span><span id="s-tot"></span></div>
+      </div>
+    </div>
+    <div>
+      <!-- A real <form> with name + autocomplete on every field lets Chrome, Safari, Edge and password managers offer saved contact/address info. -->
+      <form id="details" method="post" action="#checkout" autocomplete="on" novalidate>
+      <h2 style="margin-top:0">Contact</h2>
+      <div class="fld"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" required placeholder="you@example.com"></div>
+      <div class="fld"><label for="phone">Phone (optional)</label><input id="phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="For delivery updates"></div>
+      <h2>Shipping address</h2>
+      <div class="row2">
+        <div class="fld"><label for="fn">First name *</label><input id="fn" name="given-name" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" required></div>
+        <div class="fld"><label for="ln">Last name *</label><input id="ln" name="family-name" type="text" autocomplete="family-name" autocapitalize="words" spellcheck="false" required></div>
+      </div>
+      <div class="fld"><label for="addr">Address *</label><input id="addr" name="address-line1" type="text" autocomplete="address-line1" required placeholder="Start typing your address"></div>
+      <div class="fld"><label for="addr2">Apartment, suite (optional)</label><input id="addr2" name="address-line2" type="text" autocomplete="address-line2"></div>
+      <div class="row3">
+        <div class="fld"><label for="city">City *</label><input id="city" name="address-level2" type="text" autocomplete="address-level2" required></div>
+        <div class="fld"><label for="state">State / region *</label><input id="state" name="address-level1" type="text" autocomplete="address-level1" required></div>
+        <div class="fld"><label for="zip">ZIP / postcode *</label><input id="zip" name="postal-code" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" required></div>
+      </div>
+      <div class="fld"><label for="country">Country *</label><select id="country" name="country" autocomplete="country"><option value="GB">United Kingdom</option><option value="MY">Malaysia</option><option value="SG">Singapore</option><option value="US">United States</option><option value="IE">Ireland</option><option value="FR">France</option><option value="DE">Germany</option><option value="NL">Netherlands</option><option value="BE">Belgium</option><option value="ES">Spain</option><option value="IT">Italy</option><option value="PT">Portugal</option><option value="AT">Austria</option><option value="DK">Denmark</option><option value="SE">Sweden</option><option value="FI">Finland</option><option value="PL">Poland</option><option value="CA">Canada</option><option value="AU">Australia</option></select></div>
+      <h2>Shipping method</h2>
+      <div id="ships"></div>
+      </form>
+      <div id="saved" class="saved" hidden></div>
+      <p class="xnote" style="text-align:left;margin-top:16px">Next step: secure payment with card, Apple Pay or Google Pay.</p>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn primary" id="pay" type="submit" form="details">Continue to payment</button>
+      <div id="paybox" hidden>
+        <h2>Payment</h2>
+        <div id="whop-checkout"></div>
+        <a class="btn alt" id="pv-wallet" rel="noopener">Pay with Apple Pay / Google Pay</a>
+        <p class="xnote">Opens Whop’s secure checkout page, which supports wallets on any device.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- VIEW 5: RESULT -->
+<section data-view="thanks" hidden><div class="res" id="res"></div></section>
+</main>
+<div class="popup-root" id="popups"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Community photos" hidden>
+  <div class="lb-top"><span id="lb-n"></span><button type="button" class="lb-x" data-lb-close aria-label="Close">×</button></div>
+  <div class="lb-stage" id="lb-stage"><button type="button" class="lb-nav p" data-lb="-1" aria-label="Previous">‹</button><img id="lb-img" alt=""><button type="button" class="lb-nav n" data-lb="1" aria-label="Next">›</button></div>
+  <div class="lb-strip" id="lb-strip"></div>
+</div>
+<div class="sgm" id="sgm" role="dialog" aria-modal="true" aria-labelledby="sgm-t" hidden>
+  <div class="sgm-card">
+    <button type="button" class="sgm-x" data-sg-close aria-label="Close">×</button>
+    <h3 id="sgm-t">Size guide</h3>
+    <p class="sub" id="sgm-sub"></p>
+    <div class="sg-stage" aria-hidden="true"><svg class="sg-tee" id="sg-tee" viewBox="0 0 210 200"></svg></div>
+    <div class="sg-unit" role="group" aria-label="Units"><button type="button" data-unit="cm" aria-pressed="true">CM</button><button type="button" data-unit="in" aria-pressed="false">IN</button></div>
+    <table class="sg-tbl" id="sg-tbl"></table>
+    <p class="note">Measured flat across the garment. Boxy fit: take your usual size, or size down for a closer fit.</p>
+  </div>
+</div>
+<div class="insm" id="insm" role="dialog" aria-modal="true" aria-labelledby="insm-t" hidden>
+  <div class="insm-card">
+    <span class="insm-rec"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7z"/></svg>Recommended</span>
+    <svg class="insm-ico" viewBox="0 0 140 92" fill="none" aria-hidden="true">
+      <path class="road" d="M6 84H134" stroke="currentColor" stroke-width="2" opacity=".35" stroke-linecap="round"/>
+      <g class="van">
+        <path d="M14 34h56v38H14z" fill="currentColor"/>
+        <path d="M70 44h18l12 13v15H70z" fill="currentColor" opacity=".85"/>
+        <path d="M74 48h12l8 9H74z" fill="var(--bg)" opacity=".85"/>
+        <text x="42" y="57" text-anchor="middle" font-size="9" font-weight="700" fill="var(--bg)" font-family="Azeret Mono,monospace" letter-spacing=".5">SIXXO</text>
+      </g>
+      <circle class="wheel" cx="30" cy="74" r="7" fill="var(--bg)" stroke="currentColor" stroke-width="4" stroke-dasharray="3 2"/>
+      <circle class="wheel" cx="86" cy="74" r="7" fill="var(--bg)" stroke="currentColor" stroke-width="4" stroke-dasharray="3 2"/>
+      <g class="shield">
+        <path d="M112 8l18 7v13c0 12-8 20-18 24-10-4-18-12-18-24V15z" fill="#157f3b" stroke="var(--bg)" stroke-width="3"/>
+        <path class="tick" d="M104 29l6 6 11-12" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <h3 id="insm-t">Protect your order</h3>
+    <p id="insm-note"></p>
+    <ul><li>Lost or missing parcels</li><li>Damage in transit</li><li>Theft after delivery</li></ul>
+    <button class="btn primary" type="button" data-ins="yes" id="insm-yes">Add protection</button>
+    <button class="insm-no" type="button" data-ins="no">No thanks</button>
+  </div>
+</div>
+
+<script>
+/* ==== CONFIG — edit here ==== */
+const CONFIG={
+  currency:SIXXO.currency, /* set in /assets/site.js (GBP) */
+  timerMinutes:+SIXXO.texts.timerMinutes||30,
+  ribbonText:SIXXO.texts.ribbon,
+  /* Whop: paste your Plan ID (and embed URL if you use one). Never put secret API keys in this file;
+     keep them on a server and have startWhopCheckout call that server. */
+  whop:{planId:'plan_XXXXXXXX',embedScript:'',serverEndpoint:'/api/checkout'},
+  expressShipping:'std', /* shipping used for the Apple/Google Pay buttons on page 1 (must match worker.js) */
+  products:SIXXO.products, /* catalogue lives in /assets/site.js so the cart, /cart and this page share it */
+  /* eta text gets the delivery time for the chosen country appended (see etaFor) */
+  shipping:[
+    {id:'std',name:'Standard',eta:'Tracked delivery',price:SIXXO.shipping.std},
+    {id:'exp',name:'Express',eta:'Same-day dispatch',price:SIXXO.shipping.exp},
+    {id:'pri',name:'Priority + tracking',eta:'Same-day dispatch, priority handling',price:SIXXO.shipping.pri,badge:'Most popular',default:true}
+  ],
+  insurance:{price:SIXXO.insurance,label:'Shipping insurance',note:'Covers loss, theft and damage in transit. If anything happens, we replace or refund your order.'} /* must match INSURANCE in worker.js */
+};
+/* Delivery promise by market: MY, SG, UK 24–48 hours; EU and US 3–5 days */
+const FAST=['GB','MY','SG'],EU=['IE','FR','DE','NL','BE','ES','IT','PT','AT','DK','SE','FI','PL'];
+function etaFor(cc){return FAST.includes(cc)?'24–48 hours':(cc==='US'||EU.includes(cc))?'3–5 days':'5–10 days'}
+const shipPrice=sh=>sh.price;
+/* ==== SHIPPING INSURANCE POPUP ====
+   Shown when the buyer presses "Continue to payment", or before the Apple Pay / Google Pay buttons
+   the first time. Resolves true (add) or false (no thanks). */
+function askInsurance(){
+  return new Promise(res=>{
+    const m=$('#insm'),last=document.activeElement;
+    $('#insm-note').textContent=CONFIG.insurance.note;
+    $('#insm-yes').textContent='Add protection · '+money(CONFIG.insurance.price);
+    m.hidden=false;document.documentElement.classList.add('sx-lock');setTimeout(()=>$('#insm-yes').focus(),30);
+    const done=v=>{m.hidden=true;document.documentElement.classList.remove('sx-lock');m.removeEventListener('click',onClick);document.removeEventListener('keydown',onKey);
+      Popups.emit('insurance',{added:v});try{last&&last.focus()}catch(e){}res(v)};
+    const onClick=e=>{const b=e.target.closest('[data-ins]');if(b)done(b.dataset.ins==='yes');else if(e.target===m)done(false)};
+    const onKey=e=>{if(e.key==='Escape')done(false)};
+    m.addEventListener('click',onClick);document.addEventListener('keydown',onKey);
+  });
+}
+/* ==== STATE ==== */
+const S={pid:0,size:'M',ship:CONFIG.shipping.find(s=>s.default).id,ins:false,insAsked:false,xins:undefined};
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const money=n=>CONFIG.currency+n.toFixed(2);
+const cur=()=>CONFIG.products[S.pid];
+const sizeOf=p=>p.sizes.includes(S.size)?S.size:(p.sizes.includes('M')?'M':p.sizes[0]);
+/* ==== POPUP HOOK (future): Popups.show('id') ==== */
+const Popups={registry:{},register(id,fn){this.registry[id]=fn},show(id,ctx){const f=this.registry[id];f&&f($('#popups'),ctx)},emit(ev,ctx){/* e.g. exit-intent, timer-low */}};
+/* ==== TIMER (resets every N min on the clock) ==== */
+function tick(){const L=CONFIG.timerMinutes*60,r=L-Math.floor(Date.now()/1000)%L;
+  $('#timer').textContent=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0');
+  if(r===60)Popups.emit('timer-low')}
+$('.ribbon').firstChild.textContent=CONFIG.ribbonText+' ';
+setInterval(tick,1000);tick();
+/* ==== 3D TURNTABLE ====
+   A two-sided, boxy tee: the back cut-out faces you, the front cut-out sits on the far side, and dark
+   layers in between give it thickness. It turns a full 360° on its own (only while on screen), and a
+   finger or mouse drag spins it freely; a flick keeps it spinning, then it settles back to the auto turn. */
+function spinHTML(p,size,layers,attrs,hint){
+  const back=p.img+'-'+size+'.webp',front=p.img+'-front-'+size+'.webp',lazy=size<800?'loading="lazy"':'',D=1.6;let L='';
+  L+=`<img src="${front}" alt="" aria-hidden="true" style="transform:translateZ(${-(layers-1)*D}px) rotateY(180deg)" decoding="async" ${lazy} draggable="false">`;
+  for(let k=layers-2;k>=1;k--)L+=`<img src="${back}" alt="" aria-hidden="true" class="mid" style="transform:translateZ(${-k*D}px)" decoding="async" ${lazy} draggable="false">`;
+  L+=`<img src="${back}" alt="${SIXXO.esc(p.name)}" decoding="async" ${lazy} draggable="false">`;
+  return `<div class="ph img spin" data-spin ${attrs||''}><div class="obj" style="transform-origin:50% 50% ${-(layers-1)*D/2}px">${L}</div>${hint?'<span class="spin-hint">⟲ Drag to spin</span>':''}</div>`}
+const Spin={els:new Set(),io:null,raf:0,last:0,
+  scan(){if(!this.io)this.io=new IntersectionObserver(es=>es.forEach(e=>{e.target._vis=e.isIntersecting}),{rootMargin:'60px'});
+    $$('[data-spin]').forEach((el,i)=>{if(el._spin)return;el._spin={a:i*-38,v:0,drag:null,hold:0};this.els.add(el);this.io.observe(el);this.bind(el)});
+    this.els.forEach(el=>{if(!el.isConnected){this.els.delete(el);this.io.unobserve(el)}});
+    if(!this.raf)this.raf=requestAnimationFrame(t=>this.step(t))},
+  bind(el){const st=el._spin,K=()=>360/Math.max(240,el.clientWidth*1.4);
+    el.addEventListener('pointerdown',e=>{st.drag={x:e.clientX,a:st.a,moved:false,id:e.pointerId,lx:e.clientX,lt:performance.now()}});
+    el.addEventListener('pointermove',e=>{const d=st.drag;if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x;
+      if(!d.moved&&Math.abs(dx)>6){d.moved=true;st.v=0;el.classList.add('grab');try{el.setPointerCapture(d.id)}catch(er){}}
+      if(d.moved){const now=performance.now(),k=K();st.a=d.a+dx*k;
+        st.v=.6*st.v+.4*((e.clientX-d.lx)*k/Math.max(8,now-d.lt)*1000);d.lx=e.clientX;d.lt=now;st.hold=now+700}});
+    const end=()=>{const d=st.drag;st.drag=null;el.classList.remove('grab');
+      if(d&&d.moved){st.v=Math.max(-1400,Math.min(1400,st.v));const stop=ev=>{ev.stopPropagation();ev.preventDefault()};el.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>el.removeEventListener('click',stop,true),0)}};
+    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end)},
+  step(t){this.raf=0;const dt=Math.min(.05,(t-(this.last||t))/1000);this.last=t;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.els.forEach(el=>{const st=el._spin;if(!el._vis||!el.isConnected)return;
+      if(!st.drag||!st.drag.moved){/* auto turn in degrees per second: one full turn every 8 to 10 seconds */
+        const auto=rm?0:(el.closest('.car')?45:36);st.v+=(auto-st.v)*Math.min(1,dt*(t>st.hold?2.2:.5));st.a+=st.v*dt;
+        if(st.drag)st.drag.a=st.a;else st.a=((st.a%360)+360)%360}
+      el.firstElementChild.style.transform='rotateY('+st.a.toFixed(2)+'deg)';
+      el.style.setProperty('--shx',(.55+.45*Math.abs(Math.cos(st.a*Math.PI/180))).toFixed(3))});
+    if(this.els.size)this.raf=requestAnimationFrame(t=>this.step(t))}};
+/* ==== COMMUNITY MOSAIC ====
+   Eight tiles from the photoshoot drift slowly; every few seconds one tile cross-fades to a photo that
+   isn't showing yet. Tap a tile for a full-screen viewer with swipe, arrows and keyboard. Thumbnails
+   only load when the section is near the screen; full-size photos only in the viewer. */
+const COMMUNITY=Array.from({length:10},(_,i)=>'/assets/community/c'+String(i+1).padStart(2,'0'));
+const CM={shown:[],timer:0,hover:false,vis:false,
+  init(){const g=$('#cm-grid');this.shown=COMMUNITY.slice(0,8).map((_,i)=>i);
+    g.innerHTML=this.shown.map((k,i)=>`<button type="button" class="cm-t" data-cm="${i}" aria-label="Open community photo"><img src="${COMMUNITY[k]}-s.webp" alt="Sixxo 01 Tee worn by the community" loading="lazy" decoding="async"></button>`).join('');
+    const sec=$('#cm');new IntersectionObserver(es=>es.forEach(e=>{this.vis=e.isIntersecting;
+      if(e.isIntersecting){if(!sec.classList.contains('in')){sec.classList.add('in');setTimeout(()=>sec.classList.add('done'),1200)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)sec.classList.add('live')}else sec.classList.remove('live');this.loop()}),{rootMargin:'0px 0px -10% 0px'}).observe(sec);
+    g.addEventListener('pointerenter',()=>this.hover=true);g.addEventListener('pointerleave',()=>{this.hover=false;g.querySelectorAll('.cm-t').forEach(t=>t.style.transform='')});
+    g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest('.cm-t');if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      t.style.transform=`perspective(600px) rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*10).toFixed(2)}deg) scale(1.03)`});
+    g.addEventListener('pointerout',e=>{const t=e.target.closest('.cm-t');if(t&&!t.contains(e.relatedTarget))t.style.transform=''});
+    g.addEventListener('click',e=>{const t=e.target.closest('.cm-t');if(t)LB.open(this.shown[+t.dataset.cm])})},
+  loop(){clearTimeout(this.timer);if(!this.vis||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    this.timer=setTimeout(()=>{if(!this.hover&&$('#lb').hidden)this.swap();this.loop()},3800)},
+  swap(){const hidden=COMMUNITY.map((_,i)=>i).filter(i=>!this.shown.includes(i));if(!hidden.length)return;
+    const slot=Math.floor(Math.random()*this.shown.length),k=hidden[Math.floor(Math.random()*hidden.length)];
+    const t=$('#cm-grid').children[slot],old=t.querySelector('img'),im=new Image();im.className='nx';im.alt=old.alt;im.decoding='async';
+    im.onload=()=>{t.appendChild(im);requestAnimationFrame(()=>requestAnimationFrame(()=>{im.classList.remove('nx');old.style.opacity=0}));setTimeout(()=>old.remove(),1000)};
+    im.src=COMMUNITY[k]+'-s.webp';this.shown[slot]=k}};
+const LB={i:0,last:null,
+  open(k){this.last=document.activeElement;this.i=k;const lb=$('#lb');
+    $('#lb-strip').innerHTML=COMMUNITY.map((c,i)=>`<button type="button" data-lbi="${i}" aria-label="Photo ${i+1}"><img src="${c}-s.webp" alt="" loading="lazy"></button>`).join('');
+    lb.hidden=false;document.documentElement.classList.add('sx-lock');this.show(0);setTimeout(()=>$('.lb-x').focus(),30)},
+  close(){$('#lb').hidden=true;document.documentElement.classList.remove('sx-lock');this.last&&this.last.focus&&this.last.focus()},
+  show(dir){const img=$('#lb-img'),n=COMMUNITY.length;this.i=(this.i+n)%n;
+    const set=()=>{img.src=COMMUNITY[this.i]+'.webp';img.alt='Community photo '+(this.i+1)+' of '+n;img.classList.add('drag');img.style.transform='translateX('+(dir*40)+'px)';img.style.opacity=0;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{img.classList.remove('drag');img.style.transform='';img.style.opacity=1}))};
+    if(dir){img.style.transform='translateX('+(-dir*60)+'px)';img.style.opacity=0;setTimeout(set,160)}else set();
+    $('#lb-n').textContent=(this.i+1)+' / '+n;
+    $$('#lb-strip button').forEach((b,k)=>b.classList.toggle('on',k===this.i));
+    const on=$('#lb-strip .on');on&&on.scrollIntoView({inline:'center',block:'nearest'});
+    [this.i+1,this.i-1].forEach(k=>{const im=new Image();im.src=COMMUNITY[(k+n)%n]+'.webp'})},
+  go(d){this.i+=d;this.show(d)}};
+(function(){const lb=$('#lb'),st=$('#lb-stage'),img=$('#lb-img');let sx=null,dx=0,swiped=0;
+  lb.addEventListener('click',e=>{if(e.target.closest('[data-lb-close]')||(e.target===st&&Date.now()-swiped>300))return LB.close();const b=e.target.closest('[data-lb]');if(b)return LB.go(+b.dataset.lb);
+    const t=e.target.closest('[data-lbi]');if(t){const k=+t.dataset.lbi,d=k>LB.i?1:-1;LB.i=k;LB.show(d)}});
+  document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')LB.close();if(e.key==='ArrowRight')LB.go(1);if(e.key==='ArrowLeft')LB.go(-1)});
+  st.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX;dx=0;img.classList.add('drag');try{st.setPointerCapture(e.pointerId)}catch(er){}});
+  st.addEventListener('pointermove',e=>{if(sx==null)return;dx=e.clientX-sx;img.style.transform='translateX('+dx+'px) rotate('+(dx/40).toFixed(2)+'deg)'});
+  const up=()=>{if(sx==null)return;sx=null;img.classList.remove('drag');if(Math.abs(dx)>8)swiped=Date.now();if(Math.abs(dx)>50)LB.go(dx<0?1:-1);else img.style.transform='';dx=0};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up)})();
+CM.init();
+/* ==== SIZE GUIDE ====
+   Same measurements for every 01 Tee; the little turning tee takes the colour of the one you're viewing. */
+const SIZE_CHART={sizes:['XS','S','M','L','XL'],rows:[['A','Length',[65,67,69,71,73]],['B','Chest',[49,52,55,58,61]],['C','Sleeve length',[21,22,23,24,25]]]};
+const TEE_LOOK={camo:{fill:'url(#sg-camo)',stitch:'#e9e4d6',star:'#fff'},washed:{fill:'url(#sg-wash)',stitch:'#e0322b',star:'#e0322b'},redstitch:{fill:'#141414',stitch:'#e0322b',star:'#e0322b'}};
+let sgUnit='cm';
+function teeSVG(p){const key=(p.img||'').split('/').pop(),L=TEE_LOOK[key]||TEE_LOOK.redstitch;
+  const body='M72 22 Q105 42 138 22 L176 34 L204 84 L174 98 L170 186 L40 186 L36 98 L6 84 L34 34 Z';
+  return `<defs>
+    <pattern id="sg-camo" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><rect width="56" height="56" fill="#4f4a33"/><path d="M2 6c9-5 13 6 22 1s12-4 15 3-6 9-14 7S-4 16 2 6z" fill="#7d7047"/><path d="M30 30c7-2 14 3 20-1s8 8 1 11-15 4-20-1-6-8-1-9z" fill="#2c3421"/><path d="M6 36c5 2 9 9 4 13s-10-2-9-7 1-7 5-6z" fill="#6b5a35"/><path d="M40 8l5-6 2 8 6 1-6 4-1 6-4-5-6 1 3-5z" fill="#c9a45a"/><path d="M18 22l6-3 2 6-6 3z" fill="#d8d3c2" opacity=".75"/><path d="M24 44l3-5 4 4-3 4z" fill="#d4b26a"/></pattern>
+    <radialGradient id="sg-wash" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#4a4a4a"/><stop offset=".6" stop-color="#2d2d2d"/><stop offset="1" stop-color="#1c1c1c"/></radialGradient>
+    <marker id="sg-h" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="hd" d="M0 0 10 5 0 10z"/></marker>
+  </defs>
+  <ellipse cx="105" cy="194" rx="70" ry="4" fill="rgba(0,0,0,.12)"/>
+  <path d="${body}" fill="${L.fill}" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+  <path d="M72 22 Q105 42 138 22" fill="none" stroke="${L.stitch}" stroke-width="1" stroke-dasharray="2 2"/>
+  <path d="M40 182 H170 M36 94 L8 81 M174 94 L202 81" fill="none" stroke="${L.stitch}" stroke-width="1" stroke-dasharray="2 2" opacity=".9"/>
+  <path d="M142 62l6-4 1 6 5 2-5 3 0 6-5-4-6 2 2-5-4-4z" fill="${L.star}"/>
+  <path class="ar" d="M56 34 V180" marker-start="url(#sg-h)" marker-end="url(#sg-h)"/>
+  <path class="ar" d="M46 128 H164" marker-start="url(#sg-h)" marker-end="url(#sg-h)"/>
+  <path class="ar" d="M142 28 L196 80" marker-start="url(#sg-h)" marker-end="url(#sg-h)"/>
+  <g class="bub a"><circle cx="56" cy="100" r="11"/><text x="56" y="100">A</text></g>
+  <g class="bub b"><circle cx="118" cy="128" r="11"/><text x="118" y="128">B</text></g>
+  <g class="bub c"><circle cx="169" cy="54" r="11"/><text x="169" y="54">C</text></g>`}
+function renderSizeTable(){const z=S.size,f=v=>sgUnit==='cm'?v:(v/2.54).toFixed(1);
+  $('#sg-tbl').innerHTML=`<thead><tr><th>(${sgUnit.toUpperCase()})</th>${SIZE_CHART.sizes.map(x=>`<th class="${x===z?'on':''}">${x}</th>`).join('')}</tr></thead><tbody>`+
+    SIZE_CHART.rows.map(([k,n,vals])=>`<tr><td><b>${k}</b>${n}</td>${vals.map((v,i)=>`<td class="${SIZE_CHART.sizes[i]===z?'on':''}">${f(v)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $$('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.unit===sgUnit))}
+let sgLast=null;
+function openSizeGuide(){const p=cur();sgLast=document.activeElement;
+  $('#sg-tee').innerHTML=teeSVG(p);$('#sgm-sub').textContent=p.name;renderSizeTable();
+  $('#sgm').hidden=false;document.documentElement.classList.add('sx-lock');setTimeout(()=>$('.sgm-x').focus(),30)}
+function closeSizeGuide(){$('#sgm').hidden=true;document.documentElement.classList.remove('sx-lock');sgLast&&sgLast.focus&&sgLast.focus()}
+$('#sg-open').addEventListener('click',openSizeGuide);
+$('#sgm').addEventListener('click',e=>{if(e.target.id==='sgm'||e.target.closest('[data-sg-close]'))closeSizeGuide();
+  const u=e.target.closest('[data-unit]');if(u){sgUnit=u.dataset.unit;renderSizeTable()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sgm').hidden)closeSizeGuide()});
+/* ==== RENDER ==== */
+function renderOpts(){
+  $('#opts').innerHTML=CONFIG.products.map((p,i)=>`<div class="opt" role="radio" tabindex="0" aria-checked="${i===S.pid}" data-i="${i}">
+    <span class="tick">✓</span>${p.img?spinHTML(p,360,4,`data-go="product" data-i="${i}"`):`<div class="ph" data-go="product" data-i="${i}">Image</div>`}
+    <div><button class="title" data-go="product" data-i="${i}">${p.name}</button>${p.kind==='test'?'<span class="tag">Test</span>':''}<div class="price">${p.price?money(p.price):'Free'}${p.was?`<s>${money(p.was)}</s>`:''}</div></div></div>`).join('');
+  $$('.opt').forEach((o,i)=>o.classList.toggle('test',CONFIG.products[i].kind==='test'));Spin.scan()}
+function renderSizes(){const p=cur(),z0=sizeOf(p);S.size=z0;const sl=$('#size-label');if(sl)sl.textContent=p.sizes.length>1?'Size':'Size: one size';
+  $$('[data-sizes]').forEach(w=>w.innerHTML=p.sizes.map(z=>`<button class="chip" role="radio" aria-checked="${z0===z}" data-size="${z}">${z}</button>`).join(''))}
+function renderProduct(){const p=cur();$('#p-title').textContent=p.name;$('#p-price').innerHTML=(p.price?money(p.price):'Free')+(p.was?'<s>'+money(p.was)+'</s>':'');
+  $('#p-desc').textContent=p.blurb||'Boxy fit with a distressed appliqué on the back and contrast stitching. Cut and sewn by hand in Chelsea, London, in 100% organic cotton.';renderSizes();
+  $('#car').innerHTML=p.img?spinHTML(p,800,7,'',true):'<div class="ph">Photo</div>';
+  $('#story').hidden=p.kind!=='tee';$('#sg-open').hidden=p.kind!=='tee';Spin.scan()}
+function renderShips(){const eta=etaFor($('#country').value);$('#ships').innerHTML=CONFIG.shipping.map(s=>`<label class="ship">${s.badge?`<span class="badge">${s.badge}</span>`:''}
+  <input type="radio" name="ship" value="${s.id}" ${s.id===S.ship?'checked':''}><span class="t"><b>${s.name}</b><small>${s.eta} · arrives in ${eta}</small></span><b>${shipPrice(s)?money(shipPrice(s)):'Free'}</b></label>`).join('')}
+function renderSummary(){const sh=CONFIG.shipping.find(s=>s.id===S.ship),lines=SIXXO.cart.lines(),sub=SIXXO.cart.subtotal(),sp=lines.length?shipPrice(sh):0;
+  $('#s-lines').innerHTML=lines.length?lines.map(l=>`<div class="mini">${l.product.img?`<div class="ph img"><img src="${SIXXO.imgThumb(l.product)}" alt="" style="width:88%;height:88%;object-fit:contain;position:relative;z-index:1"></div>`:`<div class="ph">${l.product.kind==='test'?'Test':'Item'}</div>`}<div style="flex:1"><b>${SIXXO.esc(l.product.name)}</b><div class="price">${l.product.sizes.length>1?'Size '+l.size:l.size} · Qty ${l.qty}</div></div><b>${money(l.total)}</b></div>`).join('')
+    +'<div class="mini"><div class="ph" style="font-size:20px">🎁</div><div style="flex:1"><b>Secret gift</b><div class="price">Free surprise, packed with your order</div></div><b>Free</b></div>'
+    :'<p class="sub" style="margin:8px 0">Your cart is empty. <a href="#shop" style="color:inherit">Choose a style</a> to continue.</p>';
+  const ins=lines.length&&S.ins?CONFIG.insurance.price:0;$('#s-ins-row').hidden=!ins;$('#s-ins').textContent=money(ins);
+  $('#s-sub').textContent=money(sub);$('#s-ship').textContent=sp?money(sp):'Free';$('#s-tot').textContent=money(sub+sp+ins);
+  $('#pay').disabled=!lines.length}
+document.addEventListener('sixxo:cart',()=>{if(!$('[data-view="checkout"]').hidden){renderShips();renderSummary();stale()}});
+/* ==== ROUTER (#shop | #product | #checkout) ==== */
+function route(){const v=(location.hash.slice(1)||'shop');const view=['shop','product','checkout','thanks'].includes(v)?v:'shop';
+  $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==view);
+  if(view==='product')renderProduct();if(view==='checkout'){renderShips();renderSummary();resetPay()}
+  if(view==='shop'||view==='product')refreshExpress();
+  window.scrollTo(0,0);Popups.emit('view',view)}
+const go=v=>{location.hash=v};
+window.addEventListener('hashchange',route);
+/* ==== ACTIONS ==== */
+function needSize(){if(!S.size){S.size='M'}return true} /* default size keeps friction low; change to block if preferred */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){if(g.dataset.i!==undefined){S.pid=+g.dataset.i;renderOpts();renderSizes()}go(g.dataset.go);return}
+  const o=e.target.closest('.opt');if(o){S.pid=+o.dataset.i;renderOpts();renderSizes();return}
+  const z=e.target.closest('[data-size]');if(z){S.size=z.dataset.size;renderSizes();return}
+  /* Add to cart: item goes in the cart, the cart pops up (gift bar unlocks), buyer picks Checkout or View cart */
+  if(e.target.closest('[data-atc]')){needSize();SIXXO.cart.add(cur().id,sizeOf(cur()));Popups.emit('add_to_cart',{...S});SIXXO.openCart();return}
+  const x=e.target.closest('[data-express]');if(x){needSize();S.express=x.dataset.express;go('checkout');return}
+});
+document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('.opt');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.pid=+o.dataset.i;renderOpts();renderSizes()}});
+document.addEventListener('change',e=>{if(e.target.name==='ship'){S.ship=e.target.value;renderSummary()}if(e.target.id==='country')renderShips()});
+
+/* ==== WHOP ==== */
+async function createWhopCheckout(order){
+  const ep=CONFIG.whop.serverEndpoint;
+  if(!ep)throw new Error('Checkout is not connected yet.');
+  let r,j={};
+  try{r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)});}
+  catch(e){throw new Error('Network error. Check your connection and try again.')}
+  try{j=await r.json()}catch(e){throw new Error('Server error ('+r.status+'). Please try again.')}
+  if(j.id)return j;
+  throw new Error((j.error||'Could not start checkout')+(j.detail?' — '+j.detail:''))
+}
+/* Express buttons (page 1 + product page): Whop picks Apple Pay, Google Pay or Whop Pay for the device */
+const XC={};let xTimer,xHandle;
+function refreshExpress(){
+  const host=$$('[data-xhost]').find(h=>!h.closest('[data-view]').hidden);if(!host)return;
+  const key=cur().id+'|'+sizeOf(cur())+'|'+(S.xins===undefined?'ask':S.xins?'ins':'no');
+  if(host.dataset.key===key&&host.firstChild)return;
+  /* Apple/Google Pay can't run a £0.00 payment: free test items go through Add to cart */
+  if(!cur().price){try{xHandle&&xHandle.destroy()}catch(e){}xHandle=null;clearTimeout(xTimer);host.dataset.key=key;
+    host.innerHTML='<p class="xnote">Free test item: tap Add to cart, then Checkout, to run it through Whop.</p>';return}
+  host.dataset.key=key;host.innerHTML='<div class="btn skel">Loading express checkout…</div>';
+  try{xHandle&&xHandle.destroy()}catch(e){}xHandle=null;
+  clearTimeout(xTimer);
+  xTimer=setTimeout(async()=>{
+    try{
+      let id=XC[key];
+      if(!id){const j=await createWhopCheckout({express:true,product:cur().id,size:sizeOf(cur()),insurance:S.xins===true});id=XC[key]=j.id}
+      if(host.dataset.key!==key)return;
+      host.innerHTML='<div class="xmount"></div>';
+      const mountEl=host.firstChild;
+      xHandle=window.WhopElements().checkout.create({checkoutConfiguration:id,returnUrl:location.origin+'/shop',
+        onComplete:c=>{if(c&&c.result==='payment')showResult('succeeded',c.paymentId)}});
+      xHandle.create('expressCheckout').mount(mountEl);
+      const sh=CONFIG.shipping.find(x=>x.id===CONFIG.expressShipping);
+      host.insertAdjacentHTML('beforeend','<p class="xnote">Express checkout includes '+sh.name+' shipping ('+money(sh.price)+')'+(S.xins?' and shipping insurance ('+money(CONFIG.insurance.price)+')':'')+'.'+(S.xins!==undefined&&S.xjust?' Tap the button again to pay.':'')+'</p>');
+      if(S.xins===undefined){const g=document.createElement('button');g.type='button';g.className='xguard';g.setAttribute('aria-label','Pay with Apple Pay or Google Pay');
+        g.addEventListener('click',async()=>{S.xins=await askInsurance();S.xjust=true;refreshExpress()});host.appendChild(g)}
+      /* Whop renders nothing when the device has no wallet or the domain isn't verified */
+      setTimeout(()=>{if(host.dataset.key===key&&mountEl.offsetHeight<20){host.innerHTML='<p class="xnote">No Apple Pay or Google Pay on this device. Tap Add to cart to pay by card.</p>'}},5000);
+    }catch(e){host.innerHTML=''}
+  },500);
+}
+document.addEventListener('click',()=>setTimeout(refreshExpress,0));
+/* ==== CARRY DETAILS INTO WHOP ====
+   Whop Elements accepts buyerEmail + defaultValues (phone, shippingAddress, billingDetails), so the
+   buyer doesn't retype what they entered above. The billing address defaults to the shipping address;
+   the buyer can still edit it inside Whop. */
+const DIAL={US:'1',CA:'1',GB:'44',AU:'61',MY:'60',SG:'65',IE:'353',FR:'33',DE:'49',NL:'31',BE:'32',ES:'34',IT:'39',PT:'351',AT:'43',DK:'45',SE:'46',FI:'358',PL:'48'};
+function toE164(raw,cc){
+  const t=String(raw||'').trim();if(!t)return '';
+  let d=t.replace(/[^\d]/g,'');
+  if(t.startsWith('+'))return /^\d{8,15}$/.test(d)?'+'+d:'';
+  if(t.startsWith('00'))d=d.slice(2);
+  else{const code=DIAL[cc];if(!code)return '';
+    if(code==='1'&&d.length===11&&d[0]==='1')d=d.slice(1);
+    d=code+d.replace(/^0+/,'')}
+  return /^\d{8,15}$/.test(d)?'+'+d:''}
+function whopPrefill(o){
+  if(!o)return {};
+  const a=o.address||{},name=[o.firstName,o.lastName].filter(Boolean).join(' ');
+  const addr={line1:a.line1||'',line2:a.line2||'',city:a.city||'',state:a.state||'',postal_code:a.zip||'',country:a.country_code||''};
+  const phone=toE164(o.phone,a.country_code);
+  const dv={shippingAddress:Object.assign({name},addr),billingDetails:Object.assign({name,address:addr},phone?{phone}:{})};
+  if(phone)dv.phone=phone;
+  return {buyerEmail:o.email||'',defaultValues:dv}}
+/* Inline Whop checkout: mounts on THIS page, below the details */
+let payHandle;
+function resetPay(){
+  try{payHandle&&payHandle.destroy()}catch(e){}
+  payHandle=null;S.cfg=null;
+  $('#whop-checkout').innerHTML='';$('#paybox').hidden=true;$('#pay').hidden=false;
+  $('#details').hidden=false;$('#saved').hidden=true;
+}
+function collapseDetails(o){
+  const a=o.address;const esc=SIXXO.esc;
+  $('#saved').innerHTML='<div><b>'+esc(o.firstName+' '+o.lastName)+'</b><small>'+esc(o.email)+(o.phone?' · '+esc(o.phone):'')+'</small><small>'+esc([a.line1,a.line2,a.city,a.zip,a.country].filter(Boolean).join(', '))+'</small></div><button type="button" id="edit-details">Edit</button>';
+  $('#details').hidden=true;$('#saved').hidden=false;
+}
+document.addEventListener('click',e=>{if(e.target.id==='edit-details'){resetPay();$('#email').focus()}});
+function mountPay(){
+  const box=$('#whop-checkout');box.innerHTML='';$('#pv-wallet').href=S.cfg.url;
+  $('#paybox').hidden=false;$('#pay').hidden=true;
+  try{
+    payHandle=window.WhopElements().checkout.create(Object.assign({checkoutConfiguration:S.cfg.id,returnUrl:location.origin+'/shop?cart=1',
+      onComplete:c=>{if(c&&c.result==='payment'){SIXXO.cart.clear();showResult('succeeded',c.paymentId)}}},whopPrefill(S.order)));
+    payHandle.create('checkout').mount('#whop-checkout');
+  }catch(e){box.innerHTML='<a class="btn primary" href="'+S.cfg.url+'">Continue to secure payment</a>'}
+  setTimeout(()=>$('#paybox').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+/* Editing details after payment opened = payment is re-created so the amount/metadata stay correct */
+function stale(){if(payHandle||S.cfg)resetPay()}
+$('#details').addEventListener('input',stale);
+$('#details').addEventListener('change',stale);
+/* Result page */
+function renderResult(status){
+  const ok=status==='succeeded',pend=!ok&&status!=='failed'&&status!=='canceled';
+  $('#res').innerHTML=ok?'<div class="big">✓</div><h1>Thank you!</h1><p class="sub">Your order is confirmed. A receipt is on its way to your email, and your secret gift is packed with it 🎁</p><a class="btn alt" href="/home">Back to home</a>'
+   :pend?'<h1>Confirming your payment</h1><p class="sub">Your payment is still processing. We’ll email you once it’s confirmed.</p>'
+   :'<h1>Payment didn’t go through</h1><p class="sub">You weren’t charged. You can try again.</p><button class="btn primary" data-go="checkout">Back to checkout</button>';
+}
+function showResult(status){renderResult(status);go('thanks')}
+/* Browsers only save typed contact details after a real form submission. Once checkout is ready we
+   submit the form for real into a hidden frame, so Chrome/Safari/Edge offer it next time. */
+let afPass=false;
+function saveToBrowser(){const f=$('#details');
+  if(!document.getElementById('af-sink')){const i=document.createElement('iframe');i.name=i.id='af-sink';i.hidden=true;i.setAttribute('aria-hidden','true');i.tabIndex=-1;document.body.appendChild(i)}
+  f.action='/api/autofill-ok';f.target='af-sink';afPass=true;
+  try{f.requestSubmit?f.requestSubmit():f.submit()}catch(e){}
+  afPass=false;f.removeAttribute('target');f.action='#checkout'}
+$('#details').addEventListener('submit',async e=>{
+  if(afPass)return;
+  e.preventDefault();
+  const err=$('#err'),btn=$('#pay');if(btn.disabled)return;err.textContent='';
+  const show=m=>{err.textContent=m;err.scrollIntoView({block:'center',behavior:'smooth'})};
+  const req=['email','fn','ln','addr','city','state','zip'].filter(id=>!$('#'+id).value.trim());
+  if(req.length){show('Please complete the required fields.');$('#'+req[0]).focus();return}
+  if(!/^\S+@\S+\.\S+$/.test($('#email').value)){show('Enter a valid email address.');return}
+  if(!S.insAsked){S.ins=await askInsurance();S.insAsked=true;renderSummary()}
+  const items=SIXXO.cart.items();if(!items.length){show('Your cart is empty.');return}
+  const sh=CONFIG.shipping.find(s=>s.id===S.ship);
+  const c=$('#country'),v=id=>$('#'+id).value.trim();
+  const order={items:items.map(l=>({product:l.id,size:l.size,qty:l.qty})),shipping:sh.id,insurance:!!S.ins,
+    email:v('email'),phone:v('phone'),firstName:v('fn'),lastName:v('ln'),
+    address:{line1:v('addr'),line2:v('addr2'),city:v('city'),state:v('state'),zip:v('zip'),
+      country:c.selectedOptions[0]?c.selectedOptions[0].text:c.value,country_code:/^[A-Z]{2}$/.test(c.value)?c.value:''}};
+  saveDetails();S.order=order;
+  btn.disabled=true;const t=btn.textContent;btn.textContent='Preparing secure payment…';
+  try{S.cfg=await createWhopCheckout(order);rememberValues();saveToBrowser();collapseDetails(order);mountPay()}catch(e){show(e.message)}
+  btn.disabled=false;btn.textContent=t;
+});
+/* ==== ADDRESS AUTOCOMPLETE (server-side search via /api/address) ==== */
+(function(){
+  const inp=$('#addr'),box=document.createElement('div');
+  box.id='ac';box.setAttribute('role','listbox');box.hidden=true;
+  inp.parentNode.style.position='relative';inp.parentNode.appendChild(box);
+  /* Keep autocomplete="address-line1" so the browser can still offer saved addresses; our search only runs on typing. */
+  inp.setAttribute('aria-autocomplete','list');inp.setAttribute('aria-controls','ac');
+  let timer,ctl,items=[],seq=0;
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const close=()=>{box.hidden=true;inp.setAttribute('aria-expanded','false')};
+  inp.addEventListener('input',e=>{
+    clearTimeout(timer);const q=inp.value.trim();
+    /* Browser autofill / paste fill the whole address at once: don't cover it with suggestions */
+    if(!e.inputType||e.inputType==='insertReplacementText'||e.inputType==='insertFromPaste'){close();return}
+    if(q.length<3){close();return}
+    timer=setTimeout(async()=>{
+      const my=++seq;
+      try{ctl&&ctl.abort();ctl=new AbortController();
+        const cc=($('#country').value||'').toLowerCase();
+        const r=await fetch('/api/address?q='+encodeURIComponent(q)+(cc?'&country='+cc:''),{signal:ctl.signal});
+        const j=await r.json();if(my!==seq)return;
+        items=j.results||[];
+        box.innerHTML=items.length?items.map((p,i)=>'<button type="button" role="option" data-i="'+i+'">'+esc(p.label)+'</button>').join(''):'<div class="em">No matches. You can type your address manually.</div>';
+        box.hidden=false;inp.setAttribute('aria-expanded','true');
+      }catch(e){}
+    },250)});
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowDown'&&!box.hidden){const b=box.querySelector('button');if(b){e.preventDefault();b.focus()}}});
+  box.addEventListener('keydown',e=>{
+    const b=document.activeElement;
+    if(e.key==='ArrowDown'&&b.nextElementSibling){e.preventDefault();b.nextElementSibling.focus()}
+    if(e.key==='ArrowUp'){e.preventDefault();(b.previousElementSibling||inp).focus()}
+    if(e.key==='Escape'){close();inp.focus()}});
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const p=items[+b.dataset.i];
+    inp.value=p.line1||'';$('#city').value=p.city||'';$('#state').value=p.state||'';$('#zip').value=p.zip||'';
+    const c=$('#country');if(p.country){let o=[...c.options].find(o=>o.text===p.country);if(!o){o=new Option(p.country,p.country);c.add(o)}c.value=o.value}
+    close();stale();saveDetails();$('#addr2').focus()});
+  document.addEventListener('click',e=>{if(!e.target.closest('#ac')&&e.target!==inp)close()});
+})();
+/* ==== REMEMBER DETAILS (this device only) ====
+   Keeps what the buyer typed if they reload, go back to the shop, or return later. */
+const DKEY='checkout-details-v1',DFIELDS=['email','phone','fn','ln','addr','addr2','city','state','zip','country'];
+function saveDetails(){try{const d={};DFIELDS.forEach(id=>d[id]=$('#'+id).value);localStorage.setItem(DKEY,JSON.stringify(d))}catch(e){}}
+function loadDetails(){try{const d=JSON.parse(localStorage.getItem(DKEY)||'null');if(!d)return;
+  DFIELDS.forEach(id=>{const el=$('#'+id);if(d[id]==null||(el.tagName!=='SELECT'&&el.value))return;
+    if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===d[id]))return;el.value=d[id]})}catch(e){}}
+/* Past values are kept for restoring the form; suggestions come from the browser's own autofill. */
+const HKEY='checkout-history-v1',HFIELDS=['email','phone','fn','ln'];
+function readHist(){try{return JSON.parse(localStorage.getItem(HKEY)||'{}')||{}}catch(e){return {}}}
+function rememberValues(){const h=readHist();HFIELDS.forEach(id=>{const v=$('#'+id).value.trim();if(!v)return;
+  h[id]=[v].concat((h[id]||[]).filter(x=>x!==v)).slice(0,5)});try{localStorage.setItem(HKEY,JSON.stringify(h))}catch(e){}}
+$('#details').addEventListener('focusout',e=>{if(HFIELDS.includes(e.target.id)&&e.target.value.trim())rememberValues()});
+let saveT;
+$('#details').addEventListener('input',()=>{clearTimeout(saveT);saveT=setTimeout(saveDetails,300)});
+$('#details').addEventListener('change',saveDetails);
+loadDetails();
+/* ==== INIT ==== */
+renderOpts();renderSizes();
+(function(){const q=new URLSearchParams(location.search);if(q.get('status')){if(q.get('status')==='succeeded'&&q.get('cart'))SIXXO.cart.clear();renderResult(q.get('status'));history.replaceState(null,'',location.pathname+'#thanks')}})();
+route();
+</script>
+</body>
+</html>

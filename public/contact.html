@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · Sixxo</title>
+<meta name="description" content="Contact Sixxo on WhatsApp at +44 7414 164435.">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/azeret-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/settings.js"></script>
+<script src="/assets/site.js"></script>
+</head>
+<body>
+<main class="sx-page">
+  <h1>Contact</h1>
+  <p class="lead">Questions about sizing, an order or a return? Message us on WhatsApp and it goes straight to Sam, the brand owner.</p>
+
+  <div class="sx-card">
+    <h2 style="margin-top:0">WhatsApp</h2>
+    <p style="margin:0 0 4px"><a href="https://wa.me/447414164435" target="_blank" rel="noopener"><b>+44 7414 164435</b></a></p>
+    <p class="sx-updated" style="margin:0">Works from any country. Tap below to open a chat in WhatsApp.</p>
+    <a class="sx-btn wa" href="https://wa.me/447414164435?text=Hi%20Sixxo%20%F0%9F%91%8B" target="_blank" rel="noopener">Start WhatsApp chat</a>
+    <button class="sx-btn alt" data-sx="open-sam">Chat with Sam – Brand Owner (instant answers)</button>
+  </div>
+
+  <h2>Send us a message</h2>
+  <p class="sx-updated">Fill this in and we’ll open WhatsApp with your message ready to send.</p>
+  <form id="cf" class="cf" novalidate>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Order email or number (optional)<input name="order" autocomplete="email"></label>
+    <label>Topic<select name="topic"><option>Sizing</option><option>My order</option><option>Returns or exchanges</option><option>Wholesale or collabs</option><option>Something else</option></select></label>
+    <label>Message<textarea name="msg" rows="4" required></textarea></label>
+    <p class="cf-err" role="alert"></p>
+    <button class="sx-btn wa" type="submit">Send on WhatsApp</button>
+  </form>
+
+  <h2>Before you message</h2>
+  <p>Delivery takes 24–48 hours to Malaysia, Singapore and the UK, and 3–5 days to the EU and US. Returns and refunds are explained on our <a href="/shipping-returns">Shipping &amp; Returns</a> page.</p>
+  <div class="sx-policies"><a href="/policies/refund-policy">Refund policy</a><a href="/policies/privacy-policy">Privacy policy</a><a href="/policies/terms-of-service">Terms of service</a><a href="/policies/shipping-policy">Shipping policy</a></div>
+</main>
+<style>
+.cf{display:grid;gap:12px}
+.cf label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.cf input,.cf select,.cf textarea{min-height:48px;border:1px solid var(--line);border-radius:3px;padding:10px 12px;background:var(--bg);font-size:16px;font-weight:400}
+.cf-err{color:var(--warn);font-size:13px;min-height:18px;margin:0}
+</style>
+<script>
+document.getElementById('cf').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,err=f.querySelector('.cf-err');
+  if(!f.name.value.trim()||!f.msg.value.trim()){err.textContent='Please add your name and a message.';return}
+  err.textContent='';
+  var t='Hi Sixxo 👋\nName: '+f.name.value.trim()+(f.order.value.trim()?'\nOrder: '+f.order.value.trim():'')+'\nTopic: '+f.topic.value+'\n\n'+f.msg.value.trim();
+  window.open(SIXXO.waLink(t),'_blank','noopener');
+});
+</script>
+</body>
+</html>
