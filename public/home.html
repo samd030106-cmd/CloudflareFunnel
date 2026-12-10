@@ -11,21 +11,31 @@
 </head>
 <body data-no-footer>
 <style>
-.hm{min-height:calc(100dvh - 61px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px 40px;gap:8px}
-.hm .sx-mark{height:clamp(200px,42vh,380px);color:var(--ink);animation:hmIn .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes hmIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
-.hm .word{font-weight:800;letter-spacing:.32em;text-transform:uppercase;font-size:clamp(20px,4vw,28px);margin:14px 0 0;padding-left:.32em}
-.hm .tag{color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 22px}
-.hm nav{display:grid;gap:10px;width:100%;max-width:400px}
-.hm nav a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:12px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px;transition:background .15s,color .15s}
-.hm nav a:hover{background:var(--ink);color:var(--bg)}
-.hm nav a.primary{background:var(--ink);color:var(--bg)}
-.hm nav a.primary:hover{opacity:.9}
-.hm .gift{margin-top:18px;font-size:13px;color:var(--muted)}
+.hm{position:relative;min-height:calc(100dvh - 65px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px 56px;gap:6px;overflow:hidden;isolation:isolate;color:#f4f4f1}
+.hm-bg{position:absolute;inset:0;z-index:-2;background:#111 url(/assets/home-bg.jpg) center/cover no-repeat}
+.hm-bg video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(3px) saturate(.9);transform:scale(1.06);opacity:0;transition:opacity .8s}
+.hm-bg video.on{opacity:1}
+.hm::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.62) 60%,rgba(0,0,0,.8))}
+.hm .sx-mark{height:clamp(180px,38vh,340px);color:#fff;filter:drop-shadow(0 4px 24px rgba(0,0,0,.5));animation:hmIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hmIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.hm .tag{color:rgba(255,255,255,.75);font-size:11px;letter-spacing:.32em;text-transform:uppercase;margin:22px 0 26px;padding-left:.32em}
+.hm nav{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hm nav a{color:#fff;text-decoration:none;font-weight:500;letter-spacing:.24em;text-transform:uppercase;font-size:13px;padding:10px 4px 8px;padding-left:calc(4px + .24em);border-bottom:1px solid transparent;transition:border-color .2s,opacity .2s;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hm nav a:hover,.hm nav a:focus-visible{border-color:#fff}
+.hm nav a.primary{font-weight:700;border-color:rgba(255,255,255,.7);margin-top:8px}
+.hm .gift{margin-top:26px;font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.7)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.hm-bg video{display:none}}
 </style>
 <main class="hm">
+  <div class="hm-bg" aria-hidden="true">
+    <video muted playsinline loop preload="none" poster="/assets/home-bg.jpg" disablepictureinpicture>
+      <source src="/assets/home-bg.webm" type="video/webm">
+      <source src="/assets/home-bg.mp4" type="video/mp4">
+    </video>
+  </div>
+  <h1 class="sr">Sixxo</h1>
   <span class="sx-mark" role="img" aria-label="Sixxo logo"></span>
-  <h1 class="word">Sixxo</h1>
   <p class="tag">Malaysia · Singapore · Worldwide</p>
   <nav aria-label="Home">
     <a href="/contact">Contact us</a>
@@ -34,5 +44,13 @@
   </nav>
   <p class="gift">🎁 Every order unlocks a free secret gift</p>
 </main>
+<script>
+/* Start the muted background video only after the page has loaded, and skip it for reduced motion or data saver. */
+(function(){var v=document.querySelector('.hm-bg video');if(!v)return;
+  var c=navigator.connection;if((c&&c.saveData)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  function go(){v.muted=true;v.preload='auto';v.addEventListener('playing',function(){v.classList.add('on')},{once:true});var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  if(document.readyState==='complete')go();else window.addEventListener('load',go);
+})();
+</script>
 </body>
 </html>

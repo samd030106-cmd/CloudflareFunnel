@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
 <style>
-:root{--bg:#fff;--surface:#f6f6f4;--ink:#111;--muted:#6b6b66;--line:#e4e4df;--accent:#111;--accent-ink:#fff;--warn:#b42318;--ok:#157f3b;--r:14px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#fff;--surface:#f6f6f4;--ink:#111;--muted:#6b6b66;--line:#e4e4df;--accent:#111;--accent-ink:#fff;--warn:#b42318;--ok:#157f3b;--r:6px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--surface:#1b1b1a;--ink:#f4f4f1;--muted:#a1a19b;--line:#2e2e2b;--accent:#f4f4f1;--accent-ink:#111;--warn:#ff8a7a;--ok:#5fd18a;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#111;--surface:#1b1b1a;--ink:#f4f4f1;--muted:#a1a19b;--line:#2e2e2b;--accent:#f4f4f1;--accent-ink:#111;--warn:#ff8a7a;--ok:#5fd18a;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -24,7 +24,7 @@ button{cursor:pointer}
 .ribbon b{font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);border-radius:6px;padding:1px 7px;margin-left:6px}
 header.top{display:flex;justify-content:center;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .logo{font-weight:800;letter-spacing:.14em;font-size:15px;text-transform:uppercase;cursor:pointer}
-h1{font-size:clamp(22px,4vw,32px);line-height:1.15;margin:18px 0 4px;letter-spacing:-.02em}
+h1{font-size:clamp(20px,3.4vw,26px);line-height:1.2;margin:22px 0 6px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
 .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
 /* shop */
 .opts{display:grid;gap:12px;grid-template-columns:1fr}
@@ -33,24 +33,24 @@ h1{font-size:clamp(22px,4vw,32px);line-height:1.15;margin:18px 0 4px;letter-spac
 .opt{min-width:0}.opt>*{min-width:0}
 .opt.test .ph{background:repeating-linear-gradient(45deg,var(--surface) 0 10px,var(--line) 10px 20px)}
 .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:middle;color:var(--muted)}
-.opt{position:relative;border:2px solid var(--line);border-radius:var(--r);background:var(--bg);padding:10px;display:grid;gap:8px;text-align:left;transition:border-color .15s}
+.opt{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);padding:10px;display:grid;gap:8px;text-align:left;transition:border-color .15s}
 .opt[aria-checked="true"]{border-color:var(--ink)}
 .opt .tick{position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);display:none;place-items:center;font-size:13px;z-index:2}
 .opt[aria-checked="true"] .tick{display:grid}
-.ph{aspect-ratio:1/1;border-radius:10px;background:linear-gradient(135deg,var(--surface),var(--line));display:grid;place-items:center;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.ph{aspect-ratio:1/1;border-radius:3px;background:linear-gradient(135deg,var(--surface),var(--line));display:grid;place-items:center;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 @media(max-width:639px){.opt{grid-template-columns:96px 1fr;align-items:center}.opt .ph{aspect-ratio:1/1}}
-.title{font-weight:700;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.title{font-weight:600;letter-spacing:.02em;cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .price{color:var(--muted);font-size:14px}
 .price s{margin-left:6px;opacity:.7}
-.label{font-size:13px;font-weight:700;margin:18px 0 8px;display:flex;justify-content:space-between}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px;display:flex;justify-content:space-between}
 .label a{color:var(--muted);font-weight:500;text-decoration:underline;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-width:48px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600}
+.chip{min-width:48px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:var(--bg);font-weight:500;font-size:14px}
 .chip[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:12px;border:0;font-weight:700;font-size:16px;margin-top:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:3px;border:0;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn.apple{background:#000;color:#fff;border:1px solid #333}
-.btn.alt{background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);text-decoration:none}
 .btn.gpay{background:#fff;color:#111;border:1.5px solid #cfcfca}
 .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin-top:10px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -81,17 +81,24 @@ h1{font-size:clamp(22px,4vw,32px);line-height:1.15;margin:18px 0 4px;letter-spac
 .co .sum [data-gift]{margin-bottom:12px}
 .editcart{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px 0}
 @media(min-width:860px){.co{grid-template-columns:1.2fr 1fr;gap:40px}.co .sum{position:sticky;top:110px;align-self:start;order:2}}
-.co h2{font-size:17px;margin:22px 0 10px}
+.co h2{font-size:13px;margin:24px 0 10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 .fld{display:grid;gap:4px;margin-bottom:10px}
 .fld label{font-size:13px;font-weight:600}
-.fld input,.fld select{min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:100%}
+.fld input,.fld select{min-height:48px;border:1px solid var(--line);border-radius:3px;font-size:16px;padding:0 12px;background:var(--bg);width:100%}
 .row2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
 .row3{display:grid;gap:10px;grid-template-columns:1.2fr 1fr 1fr}
-.ship{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;position:relative}
+.ship{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:3px;padding:12px;margin-bottom:8px;cursor:pointer;position:relative}
 .ship:has(input:checked){border-color:var(--ink);background:var(--surface)}
 .ship input{accent-color:var(--ink);width:20px;height:20px}
 .ship .t{flex:1}.ship .t small{display:block;color:var(--muted)}
-.badge{position:absolute;top:-9px;right:12px;background:var(--ok);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.badge{position:absolute;top:-9px;right:12px;background:var(--ok);color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:2px}
+.ins{display:flex;gap:12px;align-items:flex-start;border:1px dashed var(--line);border-radius:3px;padding:12px;margin:4px 0 8px;cursor:pointer}
+.ins:has(input:checked){border-style:solid;border-color:var(--ink);background:var(--surface)}
+.ins input{accent-color:var(--ink);width:20px;height:20px;margin:2px 0 0;flex:none}
+.ins .t{flex:1}.ins .t small{display:block;color:var(--muted);font-size:13px}
+.saved{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:3px;padding:12px;margin-bottom:6px;font-size:14px}
+.saved small{display:block;color:var(--muted)}
+.saved button{background:none;border:0;text-decoration:underline;color:var(--muted);font-size:13px}
 .sum{background:var(--surface);border-radius:var(--r);padding:16px}
 .line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}
 .line.tot{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:800;font-size:18px}
@@ -99,7 +106,7 @@ h1{font-size:clamp(22px,4vw,32px);line-height:1.15;margin:18px 0 4px;letter-spac
 .err{color:var(--warn);font-size:13px;min-height:18px}
 #whop-mount{margin-top:12px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
-#ac{position:absolute;left:0;right:0;top:100%;z-index:15;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;margin-top:4px;box-shadow:0 8px 24px rgba(0,0,0,.15);overflow:hidden}
+#ac{position:absolute;left:0;right:0;top:100%;z-index:15;background:var(--bg);border:1px solid var(--line);border-radius:3px;margin-top:4px;box-shadow:0 8px 24px rgba(0,0,0,.15);overflow:hidden}
 #ac button{display:block;width:100%;text-align:left;padding:12px;border:0;border-bottom:1px solid var(--line);background:none;font-size:14px;min-height:44px}
 #ac button:hover,#ac button:focus{background:var(--surface)}
 [hidden]{display:none!important}
@@ -166,6 +173,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
       <div style="margin-top:8px">
         <div class="line"><span>Subtotal</span><span id="s-sub"></span></div>
         <div class="line"><span>Shipping</span><span id="s-ship"></span></div>
+        <div class="line" id="s-ins-row" hidden><span>Shipping insurance</span><span id="s-ins"></span></div>
         <div class="line tot"><span>Total</span><span id="s-tot"></span></div>
       </div>
     </div>
@@ -190,7 +198,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
       <div class="fld"><label for="country">Country *</label><select id="country" name="country" autocomplete="country"><option value="GB">United Kingdom</option><option value="MY">Malaysia</option><option value="SG">Singapore</option><option value="US">United States</option><option value="IE">Ireland</option><option value="FR">France</option><option value="DE">Germany</option><option value="NL">Netherlands</option><option value="BE">Belgium</option><option value="ES">Spain</option><option value="IT">Italy</option><option value="PT">Portugal</option><option value="AT">Austria</option><option value="DK">Denmark</option><option value="SE">Sweden</option><option value="FI">Finland</option><option value="PL">Poland</option><option value="CA">Canada</option><option value="AU">Australia</option></select></div>
       <h2>Shipping method</h2>
       <div id="ships"></div>
+      <label class="ins"><input type="checkbox" id="ins" name="insurance"><span class="t"><b id="ins-label">Shipping insurance</b><small id="ins-note"></small></span><b id="ins-price"></b></label>
       </form>
+      <div id="saved" class="saved" hidden></div>
       <p class="xnote" style="text-align:left;margin-top:16px">Next step: secure payment with card, Apple Pay or Google Pay.</p>
       <div class="err" id="err" role="alert"></div>
       <button class="btn primary" id="pay" type="submit" form="details">Continue to payment</button>
@@ -223,17 +233,16 @@ const CONFIG={
   shipping:[
     {id:'std',name:'Standard',eta:'Tracked delivery',price:4.99},
     {id:'exp',name:'Express',eta:'Same-day dispatch',price:9.99},
-    {id:'pri',name:'Priority + tracking',eta:'Same-day dispatch, insured',price:14.99,badge:'Most popular',default:true}
-  ]
+    {id:'pri',name:'Priority + tracking',eta:'Same-day dispatch, priority handling',price:14.99,badge:'Most popular',default:true}
+  ],
+  insurance:{price:2.49,label:'Shipping insurance',note:'Covers loss, theft and damage in transit. If anything happens, we replace or refund your order.'} /* must match INSURANCE in worker.js */
 };
 /* Delivery promise by market: MY, SG, UK 24–48 hours; EU and US 3–5 days */
 const FAST=['GB','MY','SG'],EU=['IE','FR','DE','NL','BE','ES','IT','PT','AT','DK','SE','FI','PL'];
 function etaFor(cc){return FAST.includes(cc)?'24–48 hours':(cc==='US'||EU.includes(cc))?'3–5 days':'5–10 days'}
-/* An order made only of free test items ships free (the worker applies the same rule) */
-const freeOrder=()=>SIXXO.cart.count()>0&&SIXXO.cart.subtotal()===0;
-const shipPrice=sh=>freeOrder()?0:sh.price;
+const shipPrice=sh=>sh.price;
 /* ==== STATE ==== */
-const S={pid:0,size:'M',ship:CONFIG.shipping.find(s=>s.default).id};
+const S={pid:0,size:'M',ship:CONFIG.shipping.find(s=>s.default).id,ins:false};
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const money=n=>CONFIG.currency+n.toFixed(2);
 const cur=()=>CONFIG.products[S.pid];
@@ -264,7 +273,8 @@ function renderSummary(){const sh=CONFIG.shipping.find(s=>s.id===S.ship),lines=S
   $('#s-lines').innerHTML=lines.length?lines.map(l=>`<div class="mini"><div class="ph">${l.product.kind==='test'?'Test':'Item'}</div><div style="flex:1"><b>${SIXXO.esc(l.product.name)}</b><div class="price">${l.product.sizes.length>1?'Size '+l.size:l.size} · Qty ${l.qty}</div></div><b>${money(l.total)}</b></div>`).join('')
     +'<div class="mini"><div class="ph" style="font-size:20px">🎁</div><div style="flex:1"><b>Secret gift</b><div class="price">Free surprise, packed with your order</div></div><b>Free</b></div>'
     :'<p class="sub" style="margin:8px 0">Your cart is empty. <a href="#shop" style="color:inherit">Choose a style</a> to continue.</p>';
-  $('#s-sub').textContent=money(sub);$('#s-ship').textContent=sp?money(sp):'Free';$('#s-tot').textContent=money(sub+sp);
+  const ins=lines.length&&S.ins?CONFIG.insurance.price:0;$('#s-ins-row').hidden=!ins;$('#s-ins').textContent=money(ins);
+  $('#s-sub').textContent=money(sub);$('#s-ship').textContent=sp?money(sp):'Free';$('#s-tot').textContent=money(sub+sp+ins);
   $('#pay').disabled=!lines.length}
 document.addEventListener('sixxo:cart',()=>{if(!$('[data-view="checkout"]').hidden){renderShips();renderSummary();stale()}});
 /* ==== ROUTER (#shop | #product | #checkout) ==== */
@@ -287,7 +297,8 @@ document.addEventListener('click',e=>{
   const x=e.target.closest('[data-express]');if(x){needSize();S.express=x.dataset.express;go('checkout');return}
 });
 document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('.opt');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.pid=+o.dataset.i;renderOpts();renderSizes()}});
-document.addEventListener('change',e=>{if(e.target.name==='ship'){S.ship=e.target.value;renderSummary()}if(e.target.id==='country')renderShips()});
+document.addEventListener('change',e=>{if(e.target.name==='ship'){S.ship=e.target.value;renderSummary()}if(e.target.id==='ins'){S.ins=e.target.checked;renderSummary()}if(e.target.id==='country')renderShips()});
+$('#ins-note').textContent=CONFIG.insurance.note;$('#ins-price').textContent='+'+money(CONFIG.insurance.price);
 $('#car').addEventListener('scroll',e=>{const c=e.target,i=Math.round(c.scrollLeft/c.clientWidth);$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))});
 /* ==== WHOP ==== */
 async function createWhopCheckout(order){
@@ -358,7 +369,14 @@ function resetPay(){
   try{payHandle&&payHandle.destroy()}catch(e){}
   payHandle=null;S.cfg=null;
   $('#whop-checkout').innerHTML='';$('#paybox').hidden=true;$('#pay').hidden=false;
+  $('#details').hidden=false;$('#saved').hidden=true;
 }
+function collapseDetails(o){
+  const a=o.address;const esc=SIXXO.esc;
+  $('#saved').innerHTML='<div><b>'+esc(o.firstName+' '+o.lastName)+'</b><small>'+esc(o.email)+(o.phone?' · '+esc(o.phone):'')+'</small><small>'+esc([a.line1,a.line2,a.city,a.zip,a.country].filter(Boolean).join(', '))+'</small></div><button type="button" id="edit-details">Edit</button>';
+  $('#details').hidden=true;$('#saved').hidden=false;
+}
+document.addEventListener('click',e=>{if(e.target.id==='edit-details'){resetPay();$('#email').focus()}});
 function mountPay(){
   const box=$('#whop-checkout');box.innerHTML='';$('#pv-wallet').href=S.cfg.url;
   $('#paybox').hidden=false;$('#pay').hidden=true;
@@ -391,13 +409,13 @@ $('#details').addEventListener('submit',async e=>{
   const items=SIXXO.cart.items();if(!items.length){show('Your cart is empty.');return}
   const sh=CONFIG.shipping.find(s=>s.id===S.ship);
   const c=$('#country'),v=id=>$('#'+id).value.trim();
-  const order={items:items.map(l=>({product:l.id,size:l.size,qty:l.qty})),shipping:sh.id,
+  const order={items:items.map(l=>({product:l.id,size:l.size,qty:l.qty})),shipping:sh.id,insurance:!!S.ins,
     email:v('email'),phone:v('phone'),firstName:v('fn'),lastName:v('ln'),
     address:{line1:v('addr'),line2:v('addr2'),city:v('city'),state:v('state'),zip:v('zip'),
       country:c.selectedOptions[0]?c.selectedOptions[0].text:c.value,country_code:/^[A-Z]{2}$/.test(c.value)?c.value:''}};
   saveDetails();S.order=order;
   btn.disabled=true;const t=btn.textContent;btn.textContent='Preparing secure payment…';
-  try{S.cfg=await createWhopCheckout(order);mountPay()}catch(e){show(e.message)}
+  try{S.cfg=await createWhopCheckout(order);rememberValues();collapseDetails(order);mountPay()}catch(e){show(e.message)}
   btn.disabled=false;btn.textContent=t;
 });
 /* ==== ADDRESS AUTOCOMPLETE (server-side search via /api/address) ==== */
@@ -448,6 +466,16 @@ function saveDetails(){try{const d={};DFIELDS.forEach(id=>d[id]=$('#'+id).value)
 function loadDetails(){try{const d=JSON.parse(localStorage.getItem(DKEY)||'null');if(!d)return;
   DFIELDS.forEach(id=>{const el=$('#'+id);if(d[id]==null||(el.tagName!=='SELECT'&&el.value))return;
     if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===d[id]))return;el.value=d[id]})}catch(e){}}
+/* Past values (up to 5 per field) appear as suggestions when the buyer taps a field, alongside the browser's own autofill. */
+const HKEY='checkout-history-v1',HFIELDS=['email','phone','fn','ln'];
+function readHist(){try{return JSON.parse(localStorage.getItem(HKEY)||'{}')||{}}catch(e){return {}}}
+function paintHist(){const h=readHist();HFIELDS.forEach(id=>{let dl=document.getElementById('dl-'+id);
+  if(!dl){dl=document.createElement('datalist');dl.id='dl-'+id;document.body.appendChild(dl);$('#'+id).setAttribute('list',dl.id)}
+  dl.innerHTML=(h[id]||[]).map(v=>'<option value="'+SIXXO.esc(v)+'"></option>').join('')})}
+function rememberValues(){const h=readHist();HFIELDS.forEach(id=>{const v=$('#'+id).value.trim();if(!v)return;
+  h[id]=[v].concat((h[id]||[]).filter(x=>x!==v)).slice(0,5)});try{localStorage.setItem(HKEY,JSON.stringify(h))}catch(e){}paintHist()}
+paintHist();
+$('#details').addEventListener('focusout',e=>{if(HFIELDS.includes(e.target.id)&&e.target.value.trim())rememberValues()});
 let saveT;
 $('#details').addEventListener('input',()=>{clearTimeout(saveT);saveT=setTimeout(saveDetails,300)});
 $('#details').addEventListener('change',saveDetails);

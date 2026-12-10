@@ -11,6 +11,7 @@ const PRODUCTS = {
 };
 const CURRENCY = 'gbp'; // Whop currency code; the site shows £ (SIXXO.currency in site.js)
 const SHIPPING = { std: 4.99, exp: 9.99, pri: 14.99 };
+const INSURANCE = 2.49; // optional shipping insurance add-on (keep in sync with CONFIG.insurance in shop.html)
 const EXPRESS_SHIPPING = 'std'; // shipping used for Apple/Google Pay on the shop page (keep in sync with shop.html)
 const MAX_QTY = 10, MAX_LINES = 10;
 
@@ -94,8 +95,8 @@ const handlePost = async (request, env) => {
     if (!express && !/^\S+@\S+\.\S+$/.test(String(o.email || ''))) return json({ error: 'Invalid email' }, 400);
     const subtotal = items.reduce((n, l) => n + l.p.price * l.qty, 0);
     if (express && subtotal === 0) return json({ error: 'Free items go through the cart checkout' }, 400);
-    // An order made only of free test items ships free, so the whole test order is £0.00.
-    const ship = subtotal === 0 ? 0 : SHIPPING[shipId];
+    const ship = SHIPPING[shipId];
+    const insured = !express && o.insurance === true;
 
     const key = (env.WHOP_API_KEY || '').trim();
     const company = (env.WHOP_COMPANY_ID || '').trim();
@@ -103,7 +104,7 @@ const handlePost = async (request, env) => {
     const product = (env.WHOP_PRODUCT_ID || '').trim();
     if (!key || !company || !site) return json({ error: 'Server settings missing', detail: 'Add WHOP_API_KEY, WHOP_COMPANY_ID and SITE_URL in Cloudflare.' }, 500);
 
-    const total = Math.round((subtotal + ship) * 100) / 100;
+    const total = Math.round((subtotal + ship + (insured ? INSURANCE : 0)) * 100) / 100;
     const summary = items.map((l) => l.p.name + ' (' + l.size + ')' + (l.qty > 1 ? ' x' + l.qty : '')).join(', ');
     const a = o.address || {};
     const r = await fetch((env.WHOP_API_BASE || 'https://api.whop.com/api/v1') + '/checkout_configurations', {
@@ -125,7 +126,8 @@ const handlePost = async (request, env) => {
           items: summary.slice(0, 480),
           item_count: String(items.reduce((n, l) => n + l.qty, 0)),
           secret_gift: 'yes', // every order includes the free secret gift
-          shipping_method: subtotal === 0 ? 'free (test order)' : shipId,
+          shipping_method: shipId,
+          shipping_insurance: insured ? 'yes' : 'no',
           name: [o.firstName, o.lastName].filter(Boolean).map(String).join(' ').slice(0, 120),
           email: String(o.email || ''), phone: String(o.phone || ''),
           ship_to: [a.line1, a.line2, a.city, a.state, a.zip, a.country].filter(Boolean).join(', ')
@@ -152,7 +154,8 @@ const WHATSAPP = '+44 7414 164435';
 const SHOP_FACTS = `Sixxo is a streetwear brand from Malaysia and Singapore that also sells to the UK, US and EU.
 Products: three t-shirts (Option One, Option Two, Option Three), £49 each (usually £79), sizes XS–XL, plus a free test item.
 Delivery: 24–48 hours to Malaysia, Singapore and the UK; 3–5 days to the EU and US. Orders are dispatched the same or next working day. Tracking is emailed when the order ships.
-Shipping options at checkout: Standard £4.99, Express £9.99, Priority + tracking £14.99.
+Shipping options at checkout: Standard £4.99, Express £9.99, Priority + tracking £14.99. Optional shipping insurance £2.49 covers loss, theft and damage in transit.
+Tracking: customers can check delivery progress at /tracking with their tracking number.
 Secret gift: every order gets a free surprise gift packed in the parcel, unlocked as soon as anything is added to the cart. No code needed. It's a secret, so don't reveal what it is.
 Returns: 14 days from delivery for unworn items with tags. Wrong or faulty items are replaced or refunded free. Refunds go back to the original payment method within 5–10 working days of the return arriving.
 Sizing: regular fit; size up for an oversized look. If between sizes, message on WhatsApp for advice.
@@ -161,7 +164,7 @@ Contact: WhatsApp ${WHATSAPP} (https://wa.me/447414164435). Pages: /shop, /cart,
 const SAM_PROMPT = `You are "Sam – Brand Owner", the automated shop assistant on the Sixxo website, speaking on behalf of Sam, who owns Sixxo.
 Be warm, upbeat and brief: at most 3 short sentences, plain text, no markdown. Use British spelling.
 Only use the facts below. If you don't know something (order status, stock, discounts, anything personal), say so and suggest messaging Sam on WhatsApp at ${WHATSAPP}.
-If asked whether you are a human or a bot, say honestly that you are an automated assistant and Sam reads WhatsApp messages personally.
+If asked whether you are a human or a bot, say honestly that instant replies here are automated and Sam answers WhatsApp messages personally.
 Never invent prices, dates, discount codes or policies. Never ask for card details or passwords.
 
 FACTS:
@@ -174,12 +177,12 @@ const FAQ = [
   [/(gift|secret|free|surprise)/i, 'Every order unlocks a free secret gift, packed right in your parcel. Just add anything to your cart. No code needed, and it stays a surprise 🎁'],
   [/(pay|card|apple|google|whop|checkout)/i, 'Checkout is secured by Whop and takes card, Apple Pay and Google Pay. Prices are in GBP.'],
   [/(track|order status|where is my order|my order)/i, 'For order updates, message Sam on WhatsApp with your order email and we’ll check it for you.'],
-  [/(human|real person|bot|ai|robot)/i, 'I’m Sixxo’s automated assistant. For Sam personally, tap “Continue on WhatsApp” below.'],
-  [/(hi|hello|hey|yo|hiya)\b/i, 'Hey! 👋 Ask me about sizing, delivery, returns or the secret gift. Or tap “Continue on WhatsApp” to message Sam directly.']
+  [/\b(human|real person|bot|ai|robot)\b/i, 'I’m Sixxo’s automated assistant. For Sam personally, tap “Message Sam on WhatsApp” below.'],
+  [/^\s*(hi|hello|hey|yo|hiya)\b/i, 'Hey! 👋 Ask me about sizing, delivery, returns or the secret gift. Or tap “Message Sam on WhatsApp” below.']
 ];
 const faqReply = (text) => {
   const hit = FAQ.find(([re]) => re.test(text));
-  return hit ? hit[1] : 'Good question! I don’t have the answer to that one here. Tap “Continue on WhatsApp” below and Sam will get back to you.';
+  return hit ? hit[1] : 'Good question! I don’t have the answer to that one here. Tap “Message Sam on WhatsApp” below and Sam will get back to you.';
 };
 
 const handleChat = async (request, env) => {

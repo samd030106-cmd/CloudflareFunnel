@@ -27,19 +27,19 @@
 </main>
 <style>
 .cartpg{padding-top:24px}
-.cartpg h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.02em;margin:0 0 14px}
+.cartpg h1{font-size:clamp(22px,4vw,30px);letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin:0 0 14px}
 .cp-gift{margin-bottom:18px}
 .cp-grid{display:grid;gap:24px}
 @media(min-width:860px){.cp-grid{grid-template-columns:1.4fr 1fr;gap:40px}.cp-sum{position:sticky;top:80px;align-self:start}}
 .cp-sum{background:var(--surface);border-radius:var(--r);padding:18px}
 .cp-coll{margin-top:28px}
 .cp-ch{display:flex;align-items:center;gap:10px}
-.cp-ch h2{font-size:20px;margin:0;letter-spacing:-.01em}
+.cp-ch h2{font-size:14px;margin:0;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 .cp-pill{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:99px}
 .cp-sub{color:var(--muted);margin:6px 0 14px;font-size:14px}
 .cp-cards{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:560px){.cp-cards{grid-template-columns:repeat(3,1fr)}}
-.cp-card{border:1.5px solid var(--line);border-radius:var(--r);padding:10px;display:grid;gap:8px;position:relative}
+.cp-card{border:1px solid var(--line);border-radius:var(--r);padding:10px;display:grid;gap:8px;position:relative}
 .cp-card.in{border-color:var(--ink)}
 @media(max-width:559px){.cp-card{grid-template-columns:84px 1fr;align-items:center}.cp-card .sx-thumb{grid-row:span 3}}
 .cp-card b{font-size:15px}
@@ -48,9 +48,9 @@
 .cp-card .incart{position:absolute;top:8px;left:8px;font-size:10px;font-weight:800;background:var(--ink);color:var(--bg);padding:2px 7px;border-radius:99px;letter-spacing:.04em}
 .cp-card .incart{z-index:1}
 .cp-sizes{display:flex;flex-wrap:wrap;gap:6px}
-.cp-sizes button{min-width:38px;min-height:36px;padding:0 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;font-size:13px}
+.cp-sizes button{min-width:38px;min-height:36px;padding:0 8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);font-weight:600;font-size:13px}
 .cp-sizes button[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cp-add{min-height:42px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700}
+.cp-add{min-height:42px;border-radius:3px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .cp-add.done{background:var(--ok);color:#fff}
 @media(max-width:559px){.cp-sizes,.cp-add{grid-column:2}}
 </style>

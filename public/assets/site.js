@@ -131,7 +131,7 @@
   SIXXO.icons = I;
 
   /* ==== LINKS ==== */
-  const NAV = [['/home', 'Home'], ['/shop', 'Shop'], ['/cart', 'Cart'], ['/contact', 'Contact us'], ['/shipping-returns', 'Shipping & Returns']];
+  const NAV = [['/home', 'Home'], ['/shop', 'Shop'], ['/cart', 'Cart'], ['/tracking', 'Track order'], ['/contact', 'Contact us'], ['/shipping-returns', 'Shipping & Returns']];
   const POLICIES = [['/policies/refund-policy', 'Refund policy'], ['/policies/privacy-policy', 'Privacy policy'],
     ['/policies/terms-of-service', 'Terms of service'], ['/policies/shipping-policy', 'Shipping policy']];
   SIXXO.policies = POLICIES;
@@ -145,7 +145,7 @@
     const top = document.createElement('div'); top.className = 'sx-top';
     top.innerHTML = '<div class="sx-headwrap"><header class="sx-head">' +
       '<button class="sx-ib" data-sx="menu" aria-label="Open menu" aria-controls="sx-menu" aria-expanded="false">' + I.burger + '</button>' +
-      '<a class="sx-brand" href="/home" aria-label="Sixxo home"><span class="sx-mark" aria-hidden="true"></span><span>Sixxo</span></a>' +
+      '<a class="sx-brand" href="/home" aria-label="Sixxo home"><span class="sx-mark" aria-hidden="true"></span></a>' +
       '<button class="sx-ib" data-sx="cart" aria-label="Open cart" aria-controls="sx-cart" aria-expanded="false">' + I.bag +
       '<span class="sx-count" data-sx-count hidden>0</span></button></header></div>';
     const ribbon = $('.ribbon'); if (ribbon) top.insertBefore(ribbon, top.firstChild);
@@ -157,7 +157,7 @@
     b.insertAdjacentHTML('beforeend',
       '<div class="sx-scrim" data-sx="close"></div>' +
       '<aside class="sx-drawer left" id="sx-menu" role="dialog" aria-modal="true" aria-label="Menu" inert>' +
-        '<div class="sx-dhead"><span class="sx-brand"><span class="sx-mark" aria-hidden="true"></span><span>Sixxo</span></span><button class="sx-ib" data-sx="close" aria-label="Close menu">' + I.close + '</button></div>' +
+        '<div class="sx-dhead"><span class="sx-brand"><span class="sx-mark" aria-hidden="true"></span></span><button class="sx-ib" data-sx="close" aria-label="Close menu">' + I.close + '</button></div>' +
         '<div class="sx-dbody"><nav class="sx-nav" aria-label="Main">' + navHTML + '</nav>' +
         '<div class="sx-navlabel">Help</div><nav class="sx-nav small" aria-label="Policies">' + polHTML + '</nav>' +
         '<a class="sx-btn wa" href="' + SIXXO.waLink('Hi Sixxo 👋') + '" target="_blank" rel="noopener">' + I.wa.replace('<svg', '<svg width="22" height="22"') + ' WhatsApp ' + SIXXO.whatsappDisplay + '</a></div>' +
@@ -221,7 +221,7 @@
         : '<div class="sx-empty"><p>Your cart is empty.</p><a class="sx-btn alt" href="/shop">Shop the collection</a></div>';
       $('[data-sx-foot]').innerHTML = lines.length ?
         '<div class="sx-row tot"><span>Subtotal</span><span>' + money(cart.subtotal()) + '</span></div>' +
-        '<p class="sx-note">Shipping is chosen at checkout. Your secret gift ships free.</p>' +
+        '<p class="sx-note">Shipping is chosen at checkout. Your secret gift is included free.</p>' +
         '<a class="sx-btn" href="/shop#checkout" data-sx="checkout">Checkout</a>' +
         '<a class="sx-btn alt" href="/cart">View cart</a>' : '';
     }
@@ -266,7 +266,7 @@
       '<a class="sx-opt" href="' + SIXXO.waLink('Hi Sixxo 👋 I have a question: ') + '" target="_blank" rel="noopener" data-sx="wa-open">' +
         '<span class="ic">' + I.wa.replace('<svg', '<svg width="20" height="20"') + '</span><span>Message us on WhatsApp<small>Opens WhatsApp chat with ' + SIXXO.whatsappDisplay + '</small></span></a>' +
       '<button class="sx-opt" data-sx="chat-sam"><span class="ic sam"><span class="sx-mark" style="height:20px" aria-hidden="true"></span></span>' +
-        '<span>Chat with ' + esc(SIXXO.assistantName) + '<small>Instant answers on sizing, delivery and returns</small></span></button>';
+        '<span>Chat with ' + esc(SIXXO.assistantName) + '<small>Owner online · sizing, delivery and returns</small></span></button>';
     body.appendChild(o);
     $('[data-chat-foot]').innerHTML = 'Replies on WhatsApp come from the Sixxo team.';
   }
@@ -277,10 +277,10 @@
   function showSam() {
     chatMode = 'sam';
     $('[data-chat-title]').textContent = SIXXO.assistantName;
-    $('[data-chat-sub]').textContent = 'AI assistant · replies instantly';
+    $('[data-chat-sub]').textContent = 'Owner online';
     $('[data-sx="chat-back"]').hidden = false; $('[data-chat-form]').hidden = false;
     const body = chatBody(); body.innerHTML = '';
-    bubble('them', 'Hey, welcome to Sixxo! I’m Sam’s shop assistant. Ask me about sizing, delivery, returns or your secret gift. Want Sam personally? Tap “Continue on WhatsApp” below.');
+    bubble('them', 'Hey, welcome to Sixxo! 👋 Ask me anything about sizing, delivery, returns or your secret gift.');
     hist.forEach((m) => bubble(m.role === 'user' ? 'me' : 'them', m.content));
     if (!hist.length) {
       const q = document.createElement('div'); q.className = 'sx-opts';
@@ -291,20 +291,20 @@
     setTimeout(() => { const i = $('[data-chat-form] input'); i && innerWidth > 640 && i.focus(); }, 60);
   }
   function paintChatFoot() {
-    $('[data-chat-foot]').innerHTML = 'Automated assistant. <a href="' + SIXXO.waLink(waSummary()) + '" target="_blank" rel="noopener">Continue on WhatsApp ↗</a>';
+    $('[data-chat-foot]').innerHTML = 'Instant replies are automated · <a href="' + SIXXO.waLink(waSummary()) + '" target="_blank" rel="noopener">Message Sam on WhatsApp ↗</a>';
   }
   let busy = false;
   async function ask(text) {
     text = String(text || '').trim().slice(0, 500); if (!text || busy) return;
     busy = true; $$('[data-chat-q]').forEach((b) => b.closest('.sx-opts') && b.closest('.sx-opts').remove());
     bubble('me', text); hist.push({ role: 'user', content: text });
-    const t = bubble('them', 'Sam is typing…', 'typing');
+    const t = bubble('them', 'typing…', 'typing');
     let reply;
     try {
       const r = await fetch(SIXXO.chatEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-10), page: here() }) });
       const j = await r.json(); reply = j.reply;
     } catch (e) {}
-    if (!reply) reply = 'Sorry, I can’t reply right now. Tap “Continue on WhatsApp” below and the Sixxo team will help you there.';
+    if (!reply) reply = 'Sorry, I can’t reply right now. Tap “Message Sam on WhatsApp” below and Sam will help you there.';
     t.remove(); bubble('them', reply); hist.push({ role: 'assistant', content: reply });
     hist = hist.slice(-20);
     try { sessionStorage.setItem(HKEY, JSON.stringify(hist)); } catch (e) {}
