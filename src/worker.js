@@ -102,9 +102,14 @@ const handlePost = async (request, env) => {
 
     const key = (env.WHOP_API_KEY || '').trim();
     const company = (env.WHOP_COMPANY_ID || '').trim();
-    const site = (env.SITE_URL || '').trim().replace(/\/$/, '');
+    // SITE_URL is optional: without it, Whop sends buyers back to whichever address they're on (live site or preview).
+    const site = (env.SITE_URL || new URL(request.url).origin).trim().replace(/\/$/, '');
     const product = (env.WHOP_PRODUCT_ID || '').trim();
-    if (!key || !company || !site) return json({ error: 'Server settings missing', detail: 'Add WHOP_API_KEY, WHOP_COMPANY_ID and SITE_URL in Cloudflare.' }, 500);
+    const missing = [!key && 'WHOP_API_KEY', !company && 'WHOP_COMPANY_ID'].filter(Boolean);
+    if (missing.length) {
+      const preview = /\.workers\.dev$/.test(new URL(request.url).hostname) && /-/.test(new URL(request.url).hostname.split('.')[0]);
+      return json({ error: 'Payments are not set up yet', detail: 'Add ' + missing.join(' and ') + ' in Cloudflare → Workers → this worker → Settings → Variables and secrets' + (preview ? ' (for preview links, add them under "Previews" too).' : '.') }, 500);
+    }
 
     const total = Math.round((subtotal + ship + (insured ? cfg.insurance : 0)) * 100) / 100;
     const summary = items.map((l) => l.p.name + ' (' + l.size + ')' + (l.qty > 1 ? ' x' + l.qty : '')).join(', ');
@@ -403,6 +408,9 @@ export default {
       if (request.method === 'POST') return handlePost(request, env);
       return json({ error: 'Method not allowed' }, 405);
     }
+    // Target of a hidden form post after checkout starts: a real form submission is what makes
+    // browsers offer to save the email, phone and name for next time. Nothing is stored.
+    if (url.pathname === '/api/autofill-ok') return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
     if (url.pathname === '/api/address' && request.method === 'GET') return handleAddress(url, env);
     return env.ASSETS.fetch(request);
   }

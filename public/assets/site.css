@@ -205,3 +205,11 @@ button{cursor:pointer}
   .sx-page{padding:20px 16px 8px}
   .sx-chat{width:calc(100vw - 16px);right:8px}
 }
+
+/* Smoother taps: a soft press-in plus a quick ripple on buttons and links that act like buttons. */
+.btn,.chip,.sx-btn,.sx-ib,.sg-open,.cm-t,.opt{-webkit-tap-highlight-color:transparent}
+.btn,.chip{transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s,border-color .2s,opacity .2s,box-shadow .2s}
+.sx-press{transform:scale(.965)!important;transition-duration:.08s!important}
+.sx-ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.18;transform:scale(0);animation:sxRipple .55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes sxRipple{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sx-ripple{display:none}.sx-press{transform:none!important}}

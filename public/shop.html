@@ -38,10 +38,9 @@ h1{font-size:clamp(20px,3.4vw,26px);line-height:1.2;margin:22px 0 6px;letter-spa
 .spin{perspective:1100px;touch-action:pan-y;cursor:grab}
 .spin.grab{cursor:grabbing}
 .spin .obj{position:absolute;inset:6%;transform-style:preserve-3d;will-change:transform;z-index:1}
-.spin .obj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;backface-visibility:hidden}
-.spin .obj img.back{filter:brightness(.35) saturate(.6)}
+.spin .obj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.spin .obj img.mid{filter:brightness(.3) saturate(.5);backface-visibility:visible;-webkit-backface-visibility:visible}
 .spin-hint{position:absolute;right:10px;bottom:8px;z-index:2;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#777;background:rgba(255,255,255,.85);padding:3px 7px;border-radius:2px;pointer-events:none}
-.ph.photo{background:#fff}.ph.photo img{width:100%;height:100%;object-fit:cover;border-radius:3px}
 .story{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
 .story h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;font-weight:700}
 .story p{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6}
@@ -100,14 +99,10 @@ h1{font-size:clamp(20px,3.4vw,26px);line-height:1.2;margin:22px 0 6px;letter-spa
 .pdp{display:grid;gap:12px;padding-top:10px}
 @media(min-width:800px){.pdp{grid-template-columns:1.1fr 1fr;gap:32px;align-items:start;padding-top:24px}}
 .back{background:none;border:0;color:var(--muted);font-size:14px;padding:6px 0}
-.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;scrollbar-width:none;border-radius:var(--r)}
+.car{display:flex;overflow:hidden;gap:8px;scrollbar-width:none;border-radius:var(--r)}
 .car::-webkit-scrollbar{display:none}
 .car .ph{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1;max-height:38dvh;width:100%}
 @media(min-width:800px){.car .ph{max-height:none}}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:background .2s,transform .2s}
-.dots i.on{transform:scale(1.25)}
-.dots i.on{background:var(--ink)}
 .pdp h1{margin:2px 0;font-size:20px}
 .pdp .desc{font-size:13px;color:var(--muted);margin:2px 0 0}
 .pdp .label{margin:8px 0 6px}
@@ -181,6 +176,87 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
 .insm .btn{margin-top:4px}
 .insm-no{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:12px 8px 4px;width:100%}
 @media (prefers-reduced-motion:reduce){.insm *,.insm{animation:none!important}.insm-ico .tick{stroke-dashoffset:0}}
+/* Size guide */
+.sg-open{display:inline-flex;align-items:center;gap:8px;margin:10px 0 2px;padding:6px 0;background:none;border:0;color:var(--ink);font:inherit;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-bottom:1px solid transparent;transition:border-color .2s,opacity .2s}
+.sg-open:hover{border-bottom-color:currentColor}
+.sg-open svg{width:22px;height:12px}
+.sgm{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55);animation:insFade .2s ease}
+.sgm[hidden]{display:none}
+.sgm-card{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:insUp .35s cubic-bezier(.2,.9,.3,1.2)}
+.sgm h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 2px;font-weight:700}
+.sgm .sub{color:var(--muted);font-size:12px;margin:0}
+.sgm-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer}
+.sg-stage{perspective:700px;display:grid;place-items:center;height:200px;margin:6px 0 4px}
+.sg-tee{width:210px;height:200px;transform-style:preserve-3d;animation:sgTurn 5s ease-in-out infinite alternate}
+@keyframes sgTurn{from{transform:rotateY(-32deg) rotateX(4deg)}to{transform:rotateY(32deg) rotateX(-2deg)}}
+.sg-tee .ar{stroke:#3b82f6;stroke-width:2.2;fill:none;stroke-dasharray:4 4;animation:sgDash 1.2s linear infinite}
+.sg-tee .hd{fill:#3b82f6}
+.sg-tee .bub circle{fill:#3b82f6}.sg-tee .bub text{fill:#fff;font:700 12px/1 "Azeret Mono",monospace;text-anchor:middle;dominant-baseline:central}
+.sg-tee .bub{transform-box:fill-box;transform-origin:center;animation:sgPop 2.4s ease-in-out infinite}
+.sg-tee .bub.b{animation-delay:.8s}.sg-tee .bub.c{animation-delay:1.6s}
+@keyframes sgDash{to{stroke-dashoffset:-16}}
+@keyframes sgPop{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.18)}}
+.sg-unit{display:flex;gap:4px;justify-content:flex-end;margin:6px 0 8px}
+.sg-unit button{border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:11px;letter-spacing:.08em;padding:5px 10px;border-radius:3px;cursor:pointer;transition:background .2s,color .2s}
+.sg-unit button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sg-tbl{width:100%;border-collapse:collapse;font-size:12px;text-align:center}
+.sg-tbl{font-variant-numeric:tabular-nums}
+.sg-tbl th,.sg-tbl td{padding:9px 3px;border-bottom:1px solid var(--line)}
+.sg-tbl th:first-child,.sg-tbl td:first-child{text-align:left}
+@media (max-width:420px){.sg-tbl{font-size:11px}.sg-tbl td:first-child{font-size:10.5px;line-height:1.3}}
+.sg-tbl thead th{font-weight:700;letter-spacing:.06em}
+.sg-tbl .on{background:var(--surface);font-weight:700}
+.sg-tbl b{float:left;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#3b82f6;color:#fff;font-size:10px;margin-right:6px}
+.sgm .note{color:var(--muted);font-size:11px;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){.sg-tee,.sg-tee *{animation:none!important}}
+/* Community mosaic */
+.cm{margin-top:26px}
+.cm-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+.cm-h h2{margin:0}
+.cm-h small{color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.cm-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(34px,7vw,52px);gap:6px}
+.cm-t{position:relative;overflow:hidden;border-radius:4px;background:var(--surface);border:0;padding:0;cursor:zoom-in;transform-style:preserve-3d;
+  opacity:0;transform:translateY(18px) scale(.96);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.cm.in .cm-t{opacity:1;transform:none}
+.cm-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:opacity .9s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.cm-t img.nx{opacity:0}
+.cm.live .cm-t img{animation:cmDrift 14s ease-in-out infinite alternate}
+.cm.live .cm-t:nth-child(2n) img{animation-duration:17s;animation-direction:alternate-reverse}
+.cm.live .cm-t:nth-child(3n) img{animation-duration:20s}
+@keyframes cmDrift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.cm-t::after{content:"View";position:absolute;left:8px;bottom:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:2px;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+@media (hover:hover){.cm-t:hover{box-shadow:0 14px 30px rgba(0,0,0,.25);z-index:2}.cm-t:hover::after{opacity:1;transform:none}.cm-t:hover img{animation-play-state:paused}}
+.cm-t:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cm-t:nth-child(1){grid-column:1/3;grid-row:1/7}
+.cm-t:nth-child(2){grid-column:3;grid-row:1/4}
+.cm-t:nth-child(3){grid-column:3;grid-row:4/7}
+.cm-t:nth-child(4){grid-column:1;grid-row:7/11}
+.cm-t:nth-child(5){grid-column:2;grid-row:7/11}
+.cm-t:nth-child(6){grid-column:3;grid-row:7/11}
+.cm-t:nth-child(7){grid-column:1/3;grid-row:11/15}
+.cm-t:nth-child(8){grid-column:3;grid-row:11/15}
+.cm-t:nth-child(1){transition-delay:0s}.cm-t:nth-child(2){transition-delay:.06s}.cm-t:nth-child(3){transition-delay:.12s}.cm-t:nth-child(4){transition-delay:.18s}
+.cm-t:nth-child(5){transition-delay:.24s}.cm-t:nth-child(6){transition-delay:.3s}.cm-t:nth-child(7){transition-delay:.36s}.cm-t:nth-child(8){transition-delay:.42s}
+.cm.done .cm-t{transition:opacity .6s,transform .25s ease-out,box-shadow .3s;transition-delay:0s!important}
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(10,10,10,.94);display:grid;grid-template-rows:auto 1fr auto;color:#fff;animation:insFade .2s ease;touch-action:none}
+.lb[hidden]{display:none}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:12px;letter-spacing:.1em}
+.lb-x,.lb-nav{background:none;border:0;color:#fff;cursor:pointer;width:44px;height:44px;font-size:26px;line-height:1;border-radius:50%;transition:background .2s}
+.lb-x:hover,.lb-nav:hover{background:rgba(255,255,255,.12)}
+.lb-stage{position:relative;overflow:hidden;display:grid;place-items:center}
+.lb-stage img{max-width:min(92vw,900px);max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;will-change:transform}
+.lb-stage img.drag{transition:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+.lb-nav.p{left:8px}.lb-nav.n{right:8px}
+.lb-strip{display:flex;gap:6px;justify-content:center;padding:10px;overflow-x:auto;scrollbar-width:none}
+.lb-strip button{flex:0 0 auto;width:40px;height:52px;border:0;padding:0;border-radius:3px;overflow:hidden;opacity:.45;cursor:pointer;transition:opacity .2s,transform .2s;background:#222}
+.lb-strip button.on{opacity:1;transform:translateY(-3px)}
+.lb-strip img{width:100%;height:100%;object-fit:cover}
+@media (max-width:639px){.lb-nav{display:none}}
+@media (prefers-reduced-motion:reduce){.cm-t,.cm-t img,.lb-stage img{transition:none!important;animation:none!important}.cm-t{opacity:1;transform:none}}
+
+
 .xhost .xmount{width:100%;min-height:48px}
 .xnote{color:var(--muted);font-size:12px;text-align:center;margin:8px 0 0}
 .xnote a{color:inherit;text-decoration:underline}
@@ -215,7 +291,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
   <div class="pdp">
     <div>
       <button class="back" data-go="shop">‹ Back</button>
-      <div class="car" id="car"></div><div class="dots" id="dots"></div>
+      <div class="car" id="car"></div>
     </div>
     <div>
       <div class="stars">★★★★★ 4.9 · 1,200+ reviews</div>
@@ -224,6 +300,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
       <p class="desc" id="p-desc">Short product description goes here. Two lines max keeps the page inside one mobile screen.</p>
       <div class="label"><span>Size</span></div>
       <div class="chips" role="radiogroup" aria-label="Size" data-sizes></div>
+      <button type="button" class="sg-open" id="sg-open" aria-haspopup="dialog"><svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x=".7" y=".7" width="20.6" height="10.6" rx="1.5"/><path d="M5 1v4M9 1v6M13 1v4M17 1v6"/></svg>Size guide</button>
       <button class="btn primary" data-atc>Add to cart</button>
       <div class="xhost" data-xhost></div>
       <section class="story" id="story" hidden>
@@ -268,6 +345,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
             <p>We hold our cotton to that standard. It is 100% organic, grown without synthetic pesticides or fertilisers, and sourced responsibly before it reaches our workroom in Chelsea, where every tee is cut, stitched and finished by hand.</p>
           </div>
         </details>
+        <div class="cm" id="cm">
+          <div class="cm-h"><h2>Our community</h2><small>Tap to view</small></div>
+          <div class="cm-grid" id="cm-grid"></div>
+        </div>
       </section>
     </div>
   </div>
@@ -326,6 +407,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 0 28px}
 <section data-view="thanks" hidden><div class="res" id="res"></div></section>
 </main>
 <div class="popup-root" id="popups"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Community photos" hidden>
+  <div class="lb-top"><span id="lb-n"></span><button type="button" class="lb-x" data-lb-close aria-label="Close">×</button></div>
+  <div class="lb-stage" id="lb-stage"><button type="button" class="lb-nav p" data-lb="-1" aria-label="Previous">‹</button><img id="lb-img" alt=""><button type="button" class="lb-nav n" data-lb="1" aria-label="Next">›</button></div>
+  <div class="lb-strip" id="lb-strip"></div>
+</div>
+<div class="sgm" id="sgm" role="dialog" aria-modal="true" aria-labelledby="sgm-t" hidden>
+  <div class="sgm-card">
+    <button type="button" class="sgm-x" data-sg-close aria-label="Close">×</button>
+    <h3 id="sgm-t">Size guide</h3>
+    <p class="sub" id="sgm-sub"></p>
+    <div class="sg-stage" aria-hidden="true"><svg class="sg-tee" id="sg-tee" viewBox="0 0 210 200"></svg></div>
+    <div class="sg-unit" role="group" aria-label="Units"><button type="button" data-unit="cm" aria-pressed="true">CM</button><button type="button" data-unit="in" aria-pressed="false">IN</button></div>
+    <table class="sg-tbl" id="sg-tbl"></table>
+    <p class="note">Measured flat across the garment. Boxy fit: take your usual size, or size down for a closer fit.</p>
+  </div>
+</div>
 <div class="insm" id="insm" role="dialog" aria-modal="true" aria-labelledby="insm-t" hidden>
   <div class="insm-card">
     <span class="insm-rec"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7z"/></svg>Recommended</span>
@@ -406,31 +503,118 @@ function tick(){const L=CONFIG.timerMinutes*60,r=L-Math.floor(Date.now()/1000)%L
 $('.ribbon').firstChild.textContent=CONFIG.ribbonText+' ';
 setInterval(tick,1000);tick();
 /* ==== 3D TURNTABLE ====
-   The product cut-out is stacked in thin layers so it turns like a boxy, solid tee. It sways on its own
-   (only while on screen) and follows a finger or mouse drag, then eases back to the sway. */
+   A two-sided, boxy tee: the back cut-out faces you, the front cut-out sits on the far side, and dark
+   layers in between give it thickness. It turns a full 360° on its own (only while on screen), and a
+   finger or mouse drag spins it freely; a flick keeps it spinning, then it settles back to the auto turn. */
 function spinHTML(p,size,layers,attrs,hint){
-  const src=p.img+'-'+size+'.webp';let L='';
-  for(let k=layers-1;k>=0;k--)L+=`<img src="${src}" alt="${k?'':SIXXO.esc(p.name)}" ${k?'aria-hidden="true" class="back"':''} style="transform:translateZ(${-k*1.6}px)" decoding="async" ${size<800?'loading="lazy"':''} draggable="false">`;
-  return `<div class="ph img spin" data-spin ${attrs||''}><div class="obj">${L}</div>${hint?'<span class="spin-hint">⟲ Drag to turn</span>':''}</div>`}
-const Spin={els:new Set(),io:null,raf:0,
+  const back=p.img+'-'+size+'.webp',front=p.img+'-front-'+size+'.webp',lazy=size<800?'loading="lazy"':'',D=1.6;let L='';
+  L+=`<img src="${front}" alt="" aria-hidden="true" style="transform:translateZ(${-(layers-1)*D}px) rotateY(180deg)" decoding="async" ${lazy} draggable="false">`;
+  for(let k=layers-2;k>=1;k--)L+=`<img src="${back}" alt="" aria-hidden="true" class="mid" style="transform:translateZ(${-k*D}px)" decoding="async" ${lazy} draggable="false">`;
+  L+=`<img src="${back}" alt="${SIXXO.esc(p.name)}" decoding="async" ${lazy} draggable="false">`;
+  return `<div class="ph img spin" data-spin ${attrs||''}><div class="obj" style="transform-origin:50% 50% ${-(layers-1)*D/2}px">${L}</div>${hint?'<span class="spin-hint">⟲ Drag to spin</span>':''}</div>`}
+const Spin={els:new Set(),io:null,raf:0,last:0,
   scan(){if(!this.io)this.io=new IntersectionObserver(es=>es.forEach(e=>{e.target._vis=e.isIntersecting}),{rootMargin:'60px'});
-    $$('[data-spin]').forEach((el,i)=>{if(el._spin)return;el._spin={a:0,drag:null,hold:0,ph:i*1.3};this.els.add(el);this.io.observe(el);this.bind(el)});
+    $$('[data-spin]').forEach((el,i)=>{if(el._spin)return;el._spin={a:i*-38,v:0,drag:null,hold:0};this.els.add(el);this.io.observe(el);this.bind(el)});
     this.els.forEach(el=>{if(!el.isConnected){this.els.delete(el);this.io.unobserve(el)}});
     if(!this.raf)this.raf=requestAnimationFrame(t=>this.step(t))},
-  bind(el){const st=el._spin;
-    el.addEventListener('pointerdown',e=>{st.drag={x:e.clientX,a:st.a,moved:false,id:e.pointerId}});
+  bind(el){const st=el._spin,K=()=>360/Math.max(240,el.clientWidth*1.4);
+    el.addEventListener('pointerdown',e=>{st.drag={x:e.clientX,a:st.a,moved:false,id:e.pointerId,lx:e.clientX,lt:performance.now()}});
     el.addEventListener('pointermove',e=>{const d=st.drag;if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x;
-      if(!d.moved&&Math.abs(dx)>6){d.moved=true;el.classList.add('grab');try{el.setPointerCapture(d.id)}catch(er){}}
-      if(d.moved){st.a=Math.max(-70,Math.min(70,d.a+dx*.5));st.hold=performance.now()+1800}});
+      if(!d.moved&&Math.abs(dx)>6){d.moved=true;st.v=0;el.classList.add('grab');try{el.setPointerCapture(d.id)}catch(er){}}
+      if(d.moved){const now=performance.now(),k=K();st.a=d.a+dx*k;
+        st.v=.6*st.v+.4*((e.clientX-d.lx)*k/Math.max(8,now-d.lt)*1000);d.lx=e.clientX;d.lt=now;st.hold=now+700}});
     const end=()=>{const d=st.drag;st.drag=null;el.classList.remove('grab');
-      if(d&&d.moved){const stop=ev=>{ev.stopPropagation();ev.preventDefault()};el.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>el.removeEventListener('click',stop,true),0)}};
+      if(d&&d.moved){st.v=Math.max(-1400,Math.min(1400,st.v));const stop=ev=>{ev.stopPropagation();ev.preventDefault()};el.addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>el.removeEventListener('click',stop,true),0)}};
     el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end)},
-  step(t){this.raf=0;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  step(t){this.raf=0;const dt=Math.min(.05,(t-(this.last||t))/1000);this.last=t;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.els.forEach(el=>{const st=el._spin;if(!el._vis||!el.isConnected)return;
-      if(!st.drag&&t>st.hold){const amp=el.closest('.car')?32:20,target=rm?0:amp*Math.sin(t/1400+st.ph);st.a+=(target-st.a)*.06}
-      const o=el.firstElementChild;o.style.transform='rotateY('+st.a.toFixed(2)+'deg)';
-      el.style.setProperty('--shx',(1-Math.abs(st.a)/160).toFixed(3))});
+      if(!st.drag||!st.drag.moved){/* auto turn in degrees per second: one full turn every 8 to 10 seconds */
+        const auto=rm?0:(el.closest('.car')?45:36);st.v+=(auto-st.v)*Math.min(1,dt*(t>st.hold?2.2:.5));st.a+=st.v*dt;
+        if(st.drag)st.drag.a=st.a;else st.a=((st.a%360)+360)%360}
+      el.firstElementChild.style.transform='rotateY('+st.a.toFixed(2)+'deg)';
+      el.style.setProperty('--shx',(.55+.45*Math.abs(Math.cos(st.a*Math.PI/180))).toFixed(3))});
     if(this.els.size)this.raf=requestAnimationFrame(t=>this.step(t))}};
+/* ==== COMMUNITY MOSAIC ====
+   Eight tiles from the photoshoot drift slowly; every few seconds one tile cross-fades to a photo that
+   isn't showing yet. Tap a tile for a full-screen viewer with swipe, arrows and keyboard. Thumbnails
+   only load when the section is near the screen; full-size photos only in the viewer. */
+const COMMUNITY=Array.from({length:10},(_,i)=>'/assets/community/c'+String(i+1).padStart(2,'0'));
+const CM={shown:[],timer:0,hover:false,vis:false,
+  init(){const g=$('#cm-grid');this.shown=COMMUNITY.slice(0,8).map((_,i)=>i);
+    g.innerHTML=this.shown.map((k,i)=>`<button type="button" class="cm-t" data-cm="${i}" aria-label="Open community photo"><img src="${COMMUNITY[k]}-s.webp" alt="Sixxo 01 Tee worn by the community" loading="lazy" decoding="async"></button>`).join('');
+    const sec=$('#cm');new IntersectionObserver(es=>es.forEach(e=>{this.vis=e.isIntersecting;
+      if(e.isIntersecting){if(!sec.classList.contains('in')){sec.classList.add('in');setTimeout(()=>sec.classList.add('done'),1200)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)sec.classList.add('live')}else sec.classList.remove('live');this.loop()}),{rootMargin:'0px 0px -10% 0px'}).observe(sec);
+    g.addEventListener('pointerenter',()=>this.hover=true);g.addEventListener('pointerleave',()=>{this.hover=false;g.querySelectorAll('.cm-t').forEach(t=>t.style.transform='')});
+    g.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest('.cm-t');if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      t.style.transform=`perspective(600px) rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*10).toFixed(2)}deg) scale(1.03)`});
+    g.addEventListener('pointerout',e=>{const t=e.target.closest('.cm-t');if(t&&!t.contains(e.relatedTarget))t.style.transform=''});
+    g.addEventListener('click',e=>{const t=e.target.closest('.cm-t');if(t)LB.open(this.shown[+t.dataset.cm])})},
+  loop(){clearTimeout(this.timer);if(!this.vis||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    this.timer=setTimeout(()=>{if(!this.hover&&$('#lb').hidden)this.swap();this.loop()},3800)},
+  swap(){const hidden=COMMUNITY.map((_,i)=>i).filter(i=>!this.shown.includes(i));if(!hidden.length)return;
+    const slot=Math.floor(Math.random()*this.shown.length),k=hidden[Math.floor(Math.random()*hidden.length)];
+    const t=$('#cm-grid').children[slot],old=t.querySelector('img'),im=new Image();im.className='nx';im.alt=old.alt;im.decoding='async';
+    im.onload=()=>{t.appendChild(im);requestAnimationFrame(()=>requestAnimationFrame(()=>{im.classList.remove('nx');old.style.opacity=0}));setTimeout(()=>old.remove(),1000)};
+    im.src=COMMUNITY[k]+'-s.webp';this.shown[slot]=k}};
+const LB={i:0,last:null,
+  open(k){this.last=document.activeElement;this.i=k;const lb=$('#lb');
+    $('#lb-strip').innerHTML=COMMUNITY.map((c,i)=>`<button type="button" data-lbi="${i}" aria-label="Photo ${i+1}"><img src="${c}-s.webp" alt="" loading="lazy"></button>`).join('');
+    lb.hidden=false;document.documentElement.classList.add('sx-lock');this.show(0);setTimeout(()=>$('.lb-x').focus(),30)},
+  close(){$('#lb').hidden=true;document.documentElement.classList.remove('sx-lock');this.last&&this.last.focus&&this.last.focus()},
+  show(dir){const img=$('#lb-img'),n=COMMUNITY.length;this.i=(this.i+n)%n;
+    const set=()=>{img.src=COMMUNITY[this.i]+'.webp';img.alt='Community photo '+(this.i+1)+' of '+n;img.classList.add('drag');img.style.transform='translateX('+(dir*40)+'px)';img.style.opacity=0;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{img.classList.remove('drag');img.style.transform='';img.style.opacity=1}))};
+    if(dir){img.style.transform='translateX('+(-dir*60)+'px)';img.style.opacity=0;setTimeout(set,160)}else set();
+    $('#lb-n').textContent=(this.i+1)+' / '+n;
+    $$('#lb-strip button').forEach((b,k)=>b.classList.toggle('on',k===this.i));
+    const on=$('#lb-strip .on');on&&on.scrollIntoView({inline:'center',block:'nearest'});
+    [this.i+1,this.i-1].forEach(k=>{const im=new Image();im.src=COMMUNITY[(k+n)%n]+'.webp'})},
+  go(d){this.i+=d;this.show(d)}};
+(function(){const lb=$('#lb'),st=$('#lb-stage'),img=$('#lb-img');let sx=null,dx=0,swiped=0;
+  lb.addEventListener('click',e=>{if(e.target.closest('[data-lb-close]')||(e.target===st&&Date.now()-swiped>300))return LB.close();const b=e.target.closest('[data-lb]');if(b)return LB.go(+b.dataset.lb);
+    const t=e.target.closest('[data-lbi]');if(t){const k=+t.dataset.lbi,d=k>LB.i?1:-1;LB.i=k;LB.show(d)}});
+  document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')LB.close();if(e.key==='ArrowRight')LB.go(1);if(e.key==='ArrowLeft')LB.go(-1)});
+  st.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX;dx=0;img.classList.add('drag');try{st.setPointerCapture(e.pointerId)}catch(er){}});
+  st.addEventListener('pointermove',e=>{if(sx==null)return;dx=e.clientX-sx;img.style.transform='translateX('+dx+'px) rotate('+(dx/40).toFixed(2)+'deg)'});
+  const up=()=>{if(sx==null)return;sx=null;img.classList.remove('drag');if(Math.abs(dx)>8)swiped=Date.now();if(Math.abs(dx)>50)LB.go(dx<0?1:-1);else img.style.transform='';dx=0};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up)})();
+CM.init();
+/* ==== SIZE GUIDE ====
+   Same measurements for every 01 Tee; the little turning tee takes the colour of the one you're viewing. */
+const SIZE_CHART={sizes:['XS','S','M','L','XL'],rows:[['A','Length',[65,67,69,71,73]],['B','Chest',[49,52,55,58,61]],['C','Sleeve length',[21,22,23,24,25]]]};
+const TEE_LOOK={camo:{fill:'url(#sg-camo)',stitch:'#e9e4d6',star:'#fff'},washed:{fill:'url(#sg-wash)',stitch:'#e0322b',star:'#e0322b'},redstitch:{fill:'#141414',stitch:'#e0322b',star:'#e0322b'}};
+let sgUnit='cm';
+function teeSVG(p){const key=(p.img||'').split('/').pop(),L=TEE_LOOK[key]||TEE_LOOK.redstitch;
+  const body='M72 22 Q105 42 138 22 L176 34 L204 84 L174 98 L170 186 L40 186 L36 98 L6 84 L34 34 Z';
+  return `<defs>
+    <pattern id="sg-camo" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><rect width="56" height="56" fill="#4f4a33"/><path d="M2 6c9-5 13 6 22 1s12-4 15 3-6 9-14 7S-4 16 2 6z" fill="#7d7047"/><path d="M30 30c7-2 14 3 20-1s8 8 1 11-15 4-20-1-6-8-1-9z" fill="#2c3421"/><path d="M6 36c5 2 9 9 4 13s-10-2-9-7 1-7 5-6z" fill="#6b5a35"/><path d="M40 8l5-6 2 8 6 1-6 4-1 6-4-5-6 1 3-5z" fill="#c9a45a"/><path d="M18 22l6-3 2 6-6 3z" fill="#d8d3c2" opacity=".75"/><path d="M24 44l3-5 4 4-3 4z" fill="#d4b26a"/></pattern>
+    <radialGradient id="sg-wash" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#4a4a4a"/><stop offset=".6" stop-color="#2d2d2d"/><stop offset="1" stop-color="#1c1c1c"/></radialGradient>
+    <marker id="sg-h" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="hd" d="M0 0 10 5 0 10z"/></marker>
+  </defs>
+  <ellipse cx="105" cy="194" rx="70" ry="4" fill="rgba(0,0,0,.12)"/>
+  <path d="${body}" fill="${L.fill}" stroke="currentColor" stroke-opacity=".35" stroke-width="1.2"/>
+  <path d="M72 22 Q105 42 138 22" fill="none" stroke="${L.stitch}" stroke-width="1" stroke-dasharray="2 2"/>
+  <path d="M40 182 H170 M36 94 L8 81 M174 94 L202 81" fill="none" stroke="${L.stitch}" stroke-width="1" stroke-dasharray="2 2" opacity=".9"/>
+  <path d="M142 62l6-4 1 6 5 2-5 3 0 6-5-4-6 2 2-5-4-4z" fill="${L.star}"/>
+  <path class="ar" d="M56 34 V180" marker-start="url(#sg-h)" marker-end="url(#sg-h)"/>
+  <path class="ar" d="M46 128 H164" marker-start="url(#sg-h)" marker-end="url(#sg-h)"/>
+  <path class="ar" d="M142 28 L196 80" marker-start="url(#sg-h)" marker-end="url(#sg-h)"/>
+  <g class="bub a"><circle cx="56" cy="100" r="11"/><text x="56" y="100">A</text></g>
+  <g class="bub b"><circle cx="118" cy="128" r="11"/><text x="118" y="128">B</text></g>
+  <g class="bub c"><circle cx="169" cy="54" r="11"/><text x="169" y="54">C</text></g>`}
+function renderSizeTable(){const z=S.size,f=v=>sgUnit==='cm'?v:(v/2.54).toFixed(1);
+  $('#sg-tbl').innerHTML=`<thead><tr><th>(${sgUnit.toUpperCase()})</th>${SIZE_CHART.sizes.map(x=>`<th class="${x===z?'on':''}">${x}</th>`).join('')}</tr></thead><tbody>`+
+    SIZE_CHART.rows.map(([k,n,vals])=>`<tr><td><b>${k}</b>${n}</td>${vals.map((v,i)=>`<td class="${SIZE_CHART.sizes[i]===z?'on':''}">${f(v)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $$('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.unit===sgUnit))}
+let sgLast=null;
+function openSizeGuide(){const p=cur();sgLast=document.activeElement;
+  $('#sg-tee').innerHTML=teeSVG(p);$('#sgm-sub').textContent=p.name;renderSizeTable();
+  $('#sgm').hidden=false;document.documentElement.classList.add('sx-lock');setTimeout(()=>$('.sgm-x').focus(),30)}
+function closeSizeGuide(){$('#sgm').hidden=true;document.documentElement.classList.remove('sx-lock');sgLast&&sgLast.focus&&sgLast.focus()}
+$('#sg-open').addEventListener('click',openSizeGuide);
+$('#sgm').addEventListener('click',e=>{if(e.target.id==='sgm'||e.target.closest('[data-sg-close]'))closeSizeGuide();
+  const u=e.target.closest('[data-unit]');if(u){sgUnit=u.dataset.unit;renderSizeTable()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sgm').hidden)closeSizeGuide()});
 /* ==== RENDER ==== */
 function renderOpts(){
   $('#opts').innerHTML=CONFIG.products.map((p,i)=>`<div class="opt" role="radio" tabindex="0" aria-checked="${i===S.pid}" data-i="${i}">
@@ -441,10 +625,8 @@ function renderSizes(){const p=cur(),z0=sizeOf(p);S.size=z0;const sl=$('#size-la
   $$('[data-sizes]').forEach(w=>w.innerHTML=p.sizes.map(z=>`<button class="chip" role="radio" aria-checked="${z0===z}" data-size="${z}">${z}</button>`).join(''))}
 function renderProduct(){const p=cur();$('#p-title').textContent=p.name;$('#p-price').innerHTML=(p.price?money(p.price):'Free')+(p.was?'<s>'+money(p.was)+'</s>':'');
   $('#p-desc').textContent=p.blurb||'Boxy fit with a distressed appliqué on the back and contrast stitching. Cut and sewn by hand in Chelsea, London, in 100% organic cotton.';renderSizes();
-  const slides=p.img?[spinHTML(p,800,7,'',true),`<div class="ph photo"><img src="${p.img}-photo.webp" alt="${SIXXO.esc(p.name)}, back view photo" loading="lazy" decoding="async" width="900" height="900"></div>`]:['<div class="ph">Photo</div>'];
-  $('#car').innerHTML=slides.join('');$('#car').scrollLeft=0;
-  $('#dots').innerHTML=slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
-  $('#story').hidden=p.kind!=='tee';Spin.scan()}
+  $('#car').innerHTML=p.img?spinHTML(p,800,7,'',true):'<div class="ph">Photo</div>';
+  $('#story').hidden=p.kind!=='tee';$('#sg-open').hidden=p.kind!=='tee';Spin.scan()}
 function renderShips(){const eta=etaFor($('#country').value);$('#ships').innerHTML=CONFIG.shipping.map(s=>`<label class="ship">${s.badge?`<span class="badge">${s.badge}</span>`:''}
   <input type="radio" name="ship" value="${s.id}" ${s.id===S.ship?'checked':''}><span class="t"><b>${s.name}</b><small>${s.eta} · arrives in ${eta}</small></span><b>${shipPrice(s)?money(shipPrice(s)):'Free'}</b></label>`).join('')}
 function renderSummary(){const sh=CONFIG.shipping.find(s=>s.id===S.ship),lines=SIXXO.cart.lines(),sub=SIXXO.cart.subtotal(),sp=lines.length?shipPrice(sh):0;
@@ -477,8 +659,6 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('.opt');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.pid=+o.dataset.i;renderOpts();renderSizes()}});
 document.addEventListener('change',e=>{if(e.target.name==='ship'){S.ship=e.target.value;renderSummary()}if(e.target.id==='country')renderShips()});
 
-$('#dots').addEventListener('click',e=>{const d=e.target.closest('i');if(!d)return;const i=[...d.parentNode.children].indexOf(d),c=$('#car');c.scrollTo({left:i*c.clientWidth,behavior:'smooth'})});
-$('#car').addEventListener('scroll',e=>{const c=e.target,i=Math.round(c.scrollLeft/c.clientWidth);$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))});
 /* ==== WHOP ==== */
 async function createWhopCheckout(order){
   const ep=CONFIG.whop.serverEndpoint;
@@ -580,7 +760,16 @@ function renderResult(status){
    :'<h1>Payment didn’t go through</h1><p class="sub">You weren’t charged. You can try again.</p><button class="btn primary" data-go="checkout">Back to checkout</button>';
 }
 function showResult(status){renderResult(status);go('thanks')}
+/* Browsers only save typed contact details after a real form submission. Once checkout is ready we
+   submit the form for real into a hidden frame, so Chrome/Safari/Edge offer it next time. */
+let afPass=false;
+function saveToBrowser(){const f=$('#details');
+  if(!document.getElementById('af-sink')){const i=document.createElement('iframe');i.name=i.id='af-sink';i.hidden=true;i.setAttribute('aria-hidden','true');i.tabIndex=-1;document.body.appendChild(i)}
+  f.action='/api/autofill-ok';f.target='af-sink';afPass=true;
+  try{f.requestSubmit?f.requestSubmit():f.submit()}catch(e){}
+  afPass=false;f.removeAttribute('target');f.action='#checkout'}
 $('#details').addEventListener('submit',async e=>{
+  if(afPass)return;
   e.preventDefault();
   const err=$('#err'),btn=$('#pay');if(btn.disabled)return;err.textContent='';
   const show=m=>{err.textContent=m;err.scrollIntoView({block:'center',behavior:'smooth'})};
@@ -597,7 +786,7 @@ $('#details').addEventListener('submit',async e=>{
       country:c.selectedOptions[0]?c.selectedOptions[0].text:c.value,country_code:/^[A-Z]{2}$/.test(c.value)?c.value:''}};
   saveDetails();S.order=order;
   btn.disabled=true;const t=btn.textContent;btn.textContent='Preparing secure payment…';
-  try{S.cfg=await createWhopCheckout(order);rememberValues();collapseDetails(order);mountPay()}catch(e){show(e.message)}
+  try{S.cfg=await createWhopCheckout(order);rememberValues();saveToBrowser();collapseDetails(order);mountPay()}catch(e){show(e.message)}
   btn.disabled=false;btn.textContent=t;
 });
 /* ==== ADDRESS AUTOCOMPLETE (server-side search via /api/address) ==== */
@@ -648,15 +837,11 @@ function saveDetails(){try{const d={};DFIELDS.forEach(id=>d[id]=$('#'+id).value)
 function loadDetails(){try{const d=JSON.parse(localStorage.getItem(DKEY)||'null');if(!d)return;
   DFIELDS.forEach(id=>{const el=$('#'+id);if(d[id]==null||(el.tagName!=='SELECT'&&el.value))return;
     if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===d[id]))return;el.value=d[id]})}catch(e){}}
-/* Past values (up to 5 per field) appear as suggestions when the buyer taps a field, alongside the browser's own autofill. */
+/* Past values are kept for restoring the form; suggestions come from the browser's own autofill. */
 const HKEY='checkout-history-v1',HFIELDS=['email','phone','fn','ln'];
 function readHist(){try{return JSON.parse(localStorage.getItem(HKEY)||'{}')||{}}catch(e){return {}}}
-function paintHist(){const h=readHist();HFIELDS.forEach(id=>{let dl=document.getElementById('dl-'+id);
-  if(!dl){dl=document.createElement('datalist');dl.id='dl-'+id;document.body.appendChild(dl);$('#'+id).setAttribute('list',dl.id)}
-  dl.innerHTML=(h[id]||[]).map(v=>'<option value="'+SIXXO.esc(v)+'"></option>').join('')})}
 function rememberValues(){const h=readHist();HFIELDS.forEach(id=>{const v=$('#'+id).value.trim();if(!v)return;
-  h[id]=[v].concat((h[id]||[]).filter(x=>x!==v)).slice(0,5)});try{localStorage.setItem(HKEY,JSON.stringify(h))}catch(e){}paintHist()}
-paintHist();
+  h[id]=[v].concat((h[id]||[]).filter(x=>x!==v)).slice(0,5)});try{localStorage.setItem(HKEY,JSON.stringify(h))}catch(e){}}
 $('#details').addEventListener('focusout',e=>{if(HFIELDS.includes(e.target.id)&&e.target.value.trim())rememberValues()});
 let saveT;
 $('#details').addEventListener('input',()=>{clearTimeout(saveT);saveT=setTimeout(saveDetails,300)});

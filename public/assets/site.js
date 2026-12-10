@@ -476,6 +476,59 @@
     if (opened) closeDrawer(); else if ($('#sx-chat.on')) { toggleChat(false); $('.sx-fab').focus(); }
   });
 
+
+  /* ==== SMOOTH FEEL ====
+     1) Press feedback + ripple on buttons (pointer down, so it responds instantly on phones).
+     2) Mouse-wheel smoothing on desktop: wheel notches glide instead of jumping. Trackpads, touch,
+        inner scroll areas (cart, chat, menus) and pop-ups keep the browser's own scrolling. */
+  (function () {
+    var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var SEL = '.btn,.chip,.sx-btn,.sx-ib,.sg-open';
+    document.addEventListener('pointerdown', function (e) {
+      var b = e.target.closest && e.target.closest(SEL);
+      if (!b || b.disabled || rm) return;
+      b.classList.add('sx-press');
+      var lift = function () { b.classList.remove('sx-press'); window.removeEventListener('pointerup', lift); window.removeEventListener('pointercancel', lift); };
+      window.addEventListener('pointerup', lift); window.addEventListener('pointercancel', lift);
+      var cs = getComputedStyle(b);
+      if (cs.position === 'static') b.style.position = 'relative';
+      if (cs.overflow !== 'hidden') b.style.overflow = 'hidden';
+      var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement('span');
+      s.className = 'sx-ripple'; s.style.width = s.style.height = d + 'px';
+      s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
+      b.appendChild(s); setTimeout(function () { s.remove(); }, 600);
+    }, { passive: true });
+
+    if (rm || !(window.matchMedia && matchMedia('(pointer: fine)').matches)) return;
+    var target = null, raf = 0;
+    function scrollableParent(el) {
+      for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+        var oy = getComputedStyle(el).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return el;
+      }
+      return null;
+    }
+    function step() {
+      var y = window.scrollY, d = target - y;
+      if (Math.abs(d) < 0.6) { window.scrollTo(0, target); raf = 0; target = null; document.documentElement.style.scrollBehavior = ''; return; }
+      window.scrollTo(0, y + d * 0.14);
+      raf = requestAnimationFrame(step);
+    }
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.defaultPrevented || document.documentElement.classList.contains('sx-lock')) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      var dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      if (e.deltaMode === 0 && Math.abs(dy) < 50) { target = null; return; } /* trackpad: leave it native */
+      if (scrollableParent(e.target)) return;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      e.preventDefault();
+      document.documentElement.style.scrollBehavior = 'auto';
+      target = Math.max(0, Math.min(max, (target == null ? window.scrollY : target) + dy));
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: false });
+    window.addEventListener('keydown', function () { target = null; if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+    window.addEventListener('mousedown', function () { target = null; if (raf) { cancelAnimationFrame(raf); raf = 0; } });
+  })();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountChrome);
   else mountChrome();
 })();

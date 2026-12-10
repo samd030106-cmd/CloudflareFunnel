@@ -15,7 +15,8 @@
 <style>
 .hm{position:relative;min-height:calc(100dvh - 65px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px 56px;gap:6px;overflow:hidden;isolation:isolate;color:#f4f4f1}
 .hm-bg{position:absolute;inset:0;z-index:-2;background:#111 url(/assets/home-bg.jpg) center/cover no-repeat}
-.hm-bg video{width:100%;height:100%;object-fit:cover;display:block;filter:blur(3px) saturate(.9);transform:scale(1.06);opacity:0;transition:opacity .8s}
+/* No CSS filter or scale on the video: the blur is baked into the file, and a live blur on a full-screen video is what made desktops lag. */
+.hm-bg video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .8s}
 .hm-bg video.on{opacity:1}
 .hm::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.62) 60%,rgba(0,0,0,.8))}
 .hm .sx-mark{height:clamp(180px,38vh,340px);color:#fff;filter:drop-shadow(0 4px 24px rgba(0,0,0,.5));animation:hmIn .9s cubic-bezier(.2,.8,.2,1) both}
@@ -32,8 +33,8 @@
 <main class="hm">
   <div class="hm-bg" aria-hidden="true">
     <video muted playsinline loop preload="none" poster="/assets/home-bg.jpg" disablepictureinpicture>
-      <source src="/assets/home-bg.webm" type="video/webm">
       <source src="/assets/home-bg.mp4" type="video/mp4">
+      <source src="/assets/home-bg.webm" type="video/webm">
     </video>
   </div>
   <h1 class="sr">Sixxo</h1>
@@ -52,6 +53,8 @@
   var c=navigator.connection;if((c&&c.saveData)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
   function go(){v.muted=true;v.preload='auto';v.addEventListener('playing',function(){v.classList.add('on')},{once:true});var p=v.play();if(p&&p.catch)p.catch(function(){})}
   if(document.readyState==='complete')go();else window.addEventListener('load',go);
+  /* Pause while the tab is in the background so it isn't decoding frames nobody sees. */
+  document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else if(v.preload==='auto'){var p=v.play();if(p&&p.catch)p.catch(function(){})}});
 })();
 </script>
 </body>
